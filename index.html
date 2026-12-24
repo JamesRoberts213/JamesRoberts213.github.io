@@ -234,7 +234,7 @@
             border-bottom: 1px solid var(--border);
             margin-bottom: 3rem;
             display: grid;
-            grid-template-columns: 1.45fr 0.75fr;
+            grid-template-columns: 1.35fr 0.85fr;
             gap: 3rem;
             align-items: end;
         }
@@ -328,13 +328,13 @@
             color: var(--accent);
         }
 
-        /* Grounded "Currently" Index Note */
+        /* Hero Right Note: How I Approach Engineering */
         .hero-note {
             background-color: var(--surface-bg);
             border: 1px solid var(--border);
             border-top: 2px solid var(--accent);
             border-radius: var(--radius);
-            padding: 1.25rem 1.35rem;
+            padding: 1.35rem 1.45rem;
         }
 
         .hero-note-title {
@@ -347,27 +347,11 @@
             font-weight: 600;
         }
 
-        .hero-note ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .hero-note li {
-            font-size: 0.87rem;
+        .hero-note p {
+            font-size: 0.91rem;
             color: var(--text-muted);
-            line-height: 1.45;
-            padding-left: 0.95rem;
-            position: relative;
-        }
-
-        .hero-note li::before {
-            content: "—";
-            position: absolute;
-            left: 0;
-            color: var(--accent-pastel);
-            font-weight: 700;
+            line-height: 1.62;
+            margin-bottom: 0;
         }
 
         /* Section Header */
@@ -686,7 +670,7 @@
             width: 18px;
         }
 
-        /* Grounded About / Working Style Band */
+        /* Currently Band (swapped with How I Approach Engineering) */
         .about-band {
             margin-top: 4.5rem;
             padding: 2.5rem 0;
@@ -704,12 +688,28 @@
             }
         }
 
-        .about-band p {
+        .currently-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-top: 0.85rem;
+        }
+
+        .currently-list li {
+            font-size: 0.96rem;
             color: var(--text-muted);
-            font-size: 0.98rem;
-            line-height: 1.68;
-            margin-top: 0.65rem;
-            max-width: 580px;
+            line-height: 1.55;
+            padding-left: 1.15rem;
+            position: relative;
+        }
+
+        .currently-list li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
         }
 
         .spec-grid {
@@ -855,12 +855,8 @@
             </div>
 
             <aside class="hero-note">
-                <div class="hero-note-title">Currently</div>
-                <ul>
-                    <li>Final-year MEng Engineering student in Lancaster, UK</li>
-                    <li>Building a real-time ML Active Noise Control rig on Speedgoat &amp; PyTorch</li>
-                    <li>Working towards a UK Private Pilot Licence (PPL)</li>
-                </ul>
+                <div class="hero-note-title">How I Approach Engineering</div>
+                <p>I do my best work as part of a team—sharing ideas, listening to different perspectives, and leaning on each other's strengths to get a project over the line. Personally, I spend most of my time researching and really understanding how something works from the ground up, so I can iterate thoughtfully and keep making the design better.</p>
             </aside>
         </header>
 
@@ -870,8 +866,8 @@
                 <div style="display: flex; align-items: baseline; gap: 1.25rem; flex-wrap: wrap;">
                     <h2 class="section-title">Featured Showcase</h2>
                     <span class="tier-legend">
-                        <span><span class="legend-dot" style="background: var(--accent);"></span>Flagship</span>
-                        <span><span class="legend-dot" style="background: var(--accent-pastel);"></span>Selected</span>
+                        <span><span class="legend-dot" style="background: var(--accent);"></span>Top Projects</span>
+                        <span><span class="legend-dot" style="background: var(--accent-pastel);"></span>Notable Work</span>
                     </span>
                 </div>
                 <a href="projects.html" class="view-all-link">View All (15) &rarr;</a>
@@ -1194,11 +1190,15 @@
             </div>
         </main>
 
-        <!-- About / How I Work -->
+        <!-- Currently Band (swapped with How I Approach Engineering) -->
         <section class="about-band" id="about">
             <div>
-                <h2 class="section-title">How I Approach Engineering</h2>
-                <p>I like projects that bridge theory and hardware — taking a problem from governing equations or CFD simulations all the way to a soldered board, a wind tunnel rig, or a real-time controller running on a bench. Most of my time goes into debugging node by node with a multimeter, checking assumptions against measurements, and writing up clear documentation so the work stands on its own.</p>
+                <h2 class="section-title">Currently</h2>
+                <ul class="currently-list">
+                    <li>Final-year MEng Engineering student in Lancaster, UK</li>
+                    <li>Building a real-time ML Active Noise Control rig on Speedgoat &amp; PyTorch</li>
+                    <li>Working towards a UK Private Pilot Licence (PPL)</li>
+                </ul>
             </div>
             <div class="spec-grid">
                 <div class="spec-cell">
