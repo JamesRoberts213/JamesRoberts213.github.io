@@ -234,15 +234,15 @@
             border-bottom: 1px solid var(--border);
             margin-bottom: 3rem;
             display: grid;
-            grid-template-columns: 1.35fr 0.85fr;
-            gap: 3rem;
+            grid-template-columns: 1.25fr 0.95fr;
+            gap: 3.5rem;
             align-items: end;
         }
 
         @media (max-width: 900px) {
             .hero {
                 grid-template-columns: 1fr;
-                gap: 2rem;
+                gap: 2.25rem;
                 padding: 3.5rem 0 2.75rem;
             }
         }
@@ -277,10 +277,10 @@
             color: var(--text-main);
         }
 
-        .hero p {
+        .hero-lead {
             font-size: 1.12rem;
             color: var(--text-muted);
-            max-width: 660px;
+            max-width: 640px;
             margin-bottom: 2rem;
         }
 
@@ -328,30 +328,37 @@
             color: var(--accent);
         }
 
-        /* Hero Right Note: How I Approach Engineering */
-        .hero-note {
-            background-color: var(--surface-bg);
-            border: 1px solid var(--border);
-            border-top: 2px solid var(--accent);
-            border-radius: var(--radius);
-            padding: 1.35rem 1.45rem;
+        /* Hero Right Text: Open Editorial Style (No Box) */
+        .hero-approach {
+            border-left: 2px solid var(--accent-pastel);
+            padding-left: 1.5rem;
+            margin-bottom: 0.15rem;
         }
 
-        .hero-note-title {
+        .hero-approach-title {
             font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             color: var(--accent);
-            margin-bottom: 0.65rem;
+            margin-bottom: 0.7rem;
             font-weight: 600;
         }
 
-        .hero-note p {
-            font-size: 0.91rem;
+        .hero-approach p {
+            font-size: 0.94rem;
             color: var(--text-muted);
-            line-height: 1.62;
+            line-height: 1.68;
+            margin-bottom: 0.85rem;
+        }
+
+        .hero-approach p:last-child {
             margin-bottom: 0;
+        }
+
+        .hero-approach strong {
+            color: var(--text-main);
+            font-weight: 600;
         }
 
         /* Section Header */
@@ -670,7 +677,7 @@
             width: 18px;
         }
 
-        /* Currently Band (swapped with How I Approach Engineering) */
+        /* Currently Band */
         .about-band {
             margin-top: 4.5rem;
             padding: 2.5rem 0;
@@ -847,17 +854,18 @@
             <div>
                 <div class="hero-eyebrow">MEng Engineering &bull; Lancaster University</div>
                 <h1>Engineering &amp; Computational Portfolio</h1>
-                <p>Fluid-structure interaction, transient CFD, embedded microcontrollers, machine learning active noise control, and structural failure mechanics.</p>
+                <p class="hero-lead">Fluid-structure interaction, transient CFD, embedded microcontrollers, machine learning active noise control, and structural failure mechanics.</p>
                 <div class="hero-actions">
                     <a href="projects.html" class="cta-btn">Explore All Projects &rarr;</a>
                     <a href="#contact" class="cta-secondary">Get in Touch</a>
                 </div>
             </div>
 
-            <aside class="hero-note">
-                <div class="hero-note-title">How I Approach Engineering</div>
+            <div class="hero-approach">
+                <div class="hero-approach-title">How I Approach Engineering</div>
                 <p>I do my best work as part of a team—sharing ideas, listening to different perspectives, and leaning on each other's strengths to get a project over the line. Personally, I spend most of my time researching and really understanding how something works from the ground up, so I can iterate thoughtfully and keep making the design better.</p>
-            </aside>
+                <p>Across projects, I lean on <strong>ANSYS Fluent</strong> for meshing and transient CFD, <strong>MATLAB &amp; Simulink</strong> for control theory, thermodynamic modelling, and real-time target interfacing, <strong>PyTorch</strong> for ML signal-processing architectures, and <strong>STM32 / Arduino</strong> for embedded C++ and hardware prototyping.</p>
+            </div>
         </header>
 
         <!-- Featured Projects Showcase Slider -->
@@ -1190,13 +1198,14 @@
             </div>
         </main>
 
-        <!-- Currently Band (swapped with How I Approach Engineering) -->
+        <!-- Currently Band -->
         <section class="about-band" id="about">
             <div>
                 <h2 class="section-title">Currently</h2>
                 <ul class="currently-list">
                     <li>Final-year MEng Engineering student in Lancaster, UK</li>
                     <li>Building a real-time ML Active Noise Control rig on Speedgoat &amp; PyTorch</li>
+                    <li>Contributing to the Airbus SAF Sustainability Taxonomy &amp; FT-SPK lifecycle assessment</li>
                     <li>Working towards a UK Private Pilot Licence (PPL)</li>
                 </ul>
             </div>
