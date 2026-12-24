@@ -11,7 +11,7 @@
     <!-- Google Fonts & Font Awesome Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- MathJax for Rendering LaTeX Math Equations -->
@@ -27,20 +27,27 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     
     <style>
-        /* Precision Dark Engineering Palette */
         :root {
-            --bg-color: #0b1120;
-            --card-bg: #162032;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-hover: #0284c7;
-            --emerald: #10b981;
-            --violet: #c084fc;
-            --amber: #f59e0b;
-            --coral: #f472b6;
-            --border: #26354d;
-            --code-bg: #1e1e1e; /* Authentic VS Code / MATLAB Dark Editor Surface */
+            --bg-color: #f6f4ef;        /* Warm off-white */
+            --surface-bg: #ffffff;      /* Clean card surface */
+            --surface-subtle: #ede9e0;  /* Soft warm stone fill */
+            --text-main: #1f1c19;       /* Deep warm charcoal */
+            --text-muted: #5f5850;      /* Warm stone gray */
+            --text-soft: #81786e;       /* Muted caption gray */
+            --accent: #c85a17;          /* Primary burnt orange */
+            --accent-hover: #a64810;
+            --accent-pastel: #e6b394;   /* Pastel of accent */
+            --accent-pastel-ink: #9e5f38;
+            --accent-tint: #f9efe7;
+            --border: #e2ddd3;          /* Hairline warm border */
+            --border-strong: #cec7b9;
+            --radius: 2px;              /* Crisp sharp corners */
+            --ok: #2e6f40;              /* Muted engineering green */
+            --ok-tint: #eef5f0;
+            --warn: #a64810;
+            --danger: #9f1239;
+            --danger-tint: #fff1f2;
+            --code-bg: #1e1e1e;         /* Authentic VS Code / MATLAB Dark Editor */
         }
 
         * {
@@ -54,17 +61,130 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-color);
+            background-image:
+                linear-gradient(to right, rgba(120, 113, 108, 0.055) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(120, 113, 108, 0.055) 1px, transparent 1px);
+            background-size: 32px 32px;
             color: var(--text-main);
             line-height: 1.6;
-            padding: 0 1.5rem;
+            padding: 0 2rem;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
-            max-width: 950px;
+            max-width: 1320px;
             margin: 0 auto;
+        }
+
+        /* Sticky Scroll Info Bar */
+        .sticky-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background-color: rgba(246, 244, 239, 0.94);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-strong);
+            transform: translateY(-100%);
+            opacity: 0;
+            transition: transform 0.24s ease, opacity 0.24s ease;
+            pointer-events: none;
+        }
+
+        .sticky-bar.visible {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .sticky-bar-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0.7rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sticky-id {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.88rem;
+            white-space: nowrap;
+        }
+
+        .sticky-id strong {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .sticky-meta {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-soft);
+            padding-left: 0.75rem;
+            border-left: 1px solid var(--border-strong);
+        }
+
+        .sticky-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            font-size: 0.84rem;
+        }
+
+        .sticky-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+
+        .sticky-links a:hover {
+            color: var(--accent);
+        }
+
+        .sticky-top-btn {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-main);
+            background-color: var(--surface-bg);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            padding: 0.28rem 0.6rem;
+            text-decoration: none;
+        }
+
+        .sticky-top-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .scroll-progress-track {
+            width: 100%;
+            height: 2px;
+            background-color: transparent;
+        }
+
+        .scroll-progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--accent);
+            transition: width 0.08s linear;
+        }
+
+        @media (max-width: 780px) {
+            .sticky-meta { display: none; }
+            .sticky-bar-inner { padding: 0.65rem 1.25rem; }
+            .sticky-links { gap: 0.85rem; font-size: 0.8rem; }
+            body { padding: 0 1.25rem; }
         }
 
         /* Navigation */
@@ -72,25 +192,44 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 2rem 0;
+            padding: 1.75rem 0;
             border-bottom: 1px solid var(--border);
         }
 
         .logo {
             font-weight: 700;
-            font-size: 1.25rem;
-            color: var(--accent);
+            font-size: 1.12rem;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
             text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .logo-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            background-color: var(--text-main);
+            color: #ffffff;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border-radius: var(--radius);
         }
 
         .back-btn {
             color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+            font-weight: 500;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            transition: color 0.2s;
+            transition: color 0.15s;
         }
 
         .back-btn:hover {
@@ -99,125 +238,148 @@
 
         /* Header Badges & Title */
         .project-header {
-            padding: 3rem 0 2rem;
+            padding: 3.5rem 0 2.25rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2.25rem;
         }
 
         .badges {
             display: flex;
-            gap: 0.75rem;
+            gap: 0.5rem;
             align-items: center;
             flex-wrap: wrap;
             margin-bottom: 1rem;
         }
 
         .badge-research {
-            background-color: rgba(245, 158, 11, 0.14);
-            color: var(--amber);
-            border: 1px solid rgba(245, 158, 11, 0.35);
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
+            background-color: var(--accent-tint);
+            color: var(--accent);
+            border: 1px solid var(--accent-pastel);
+            padding: 0.22rem 0.65rem;
+            border-radius: var(--radius);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
             font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
         }
 
         .badge-ml {
-            background-color: rgba(56, 189, 248, 0.14);
-            color: var(--accent);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
-            font-weight: 600;
+            background-color: var(--surface-bg);
+            color: var(--accent-pastel-ink);
+            border: 1px solid var(--accent-pastel);
+            padding: 0.22rem 0.65rem;
+            border-radius: var(--radius);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 500;
         }
 
         .badge-type {
-            background-color: var(--card-bg);
+            background-color: var(--surface-subtle);
             color: var(--text-muted);
             border: 1px solid var(--border);
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
+            padding: 0.22rem 0.65rem;
+            border-radius: var(--radius);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
         }
 
         .project-header h1 {
-            font-size: 2.25rem;
+            font-size: clamp(2rem, 3.8vw, 2.75rem);
             font-weight: 700;
-            line-height: 1.3;
-            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            margin-bottom: 0.9rem;
+            max-width: 900px;
         }
 
         .project-header p {
             color: var(--text-muted);
-            font-size: 1.08rem;
+            font-size: 1.06rem;
+            max-width: 860px;
         }
 
         /* Key Metrics Banner */
         .metrics-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 1.25rem;
-            margin: 2rem 0;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 0 0 2.25rem;
         }
 
         .metric-card {
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(22, 32, 50, 0.7) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.28);
-            border-radius: 12px;
-            padding: 1.35rem;
+            background-color: var(--surface-bg);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.35rem;
         }
 
         .metric-label {
-            font-size: 0.78rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
             color: var(--accent);
             font-weight: 600;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.3rem;
         }
 
         .metric-value {
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             font-weight: 700;
             color: var(--text-main);
+            letter-spacing: -0.02em;
         }
 
         .metric-sub {
             font-size: 0.82rem;
-            color: var(--text-muted);
+            color: var(--text-soft);
+            margin-top: 0.2rem;
         }
 
         /* Content Sections */
         .section {
-            background-color: var(--card-bg);
+            background-color: var(--surface-bg);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 2rem;
+            border-radius: var(--radius);
+            padding: 2.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        @media (max-width: 640px) {
+            .section { padding: 1.35rem; }
         }
 
         .section h2 {
-            font-size: 1.35rem;
-            margin-bottom: 1.25rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            margin-bottom: 1.15rem;
             color: var(--text-main);
             display: flex;
             align-items: center;
             gap: 0.6rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
         }
 
         .section h2 i {
             color: var(--accent);
+            font-size: 1.05rem;
         }
 
         /* Research Overview Split */
         .overview-grid {
             display: grid;
-            grid-template-columns: 1.15fr 1fr;
-            gap: 1.75rem;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 2rem;
             align-items: center;
-            margin-top: 0.5rem;
+            margin-top: 0.75rem;
         }
 
-        @media (max-width: 740px) {
+        @media (max-width: 820px) {
             .overview-grid {
                 grid-template-columns: 1fr;
             }
@@ -226,11 +388,10 @@
         .cover-photo-frame {
             width: 100%;
             aspect-ratio: 16 / 10;
-            background-color: #060a13;
+            background-color: var(--surface-subtle);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: var(--radius);
             overflow: hidden;
-            position: relative;
         }
 
         .cover-photo-frame img {
@@ -249,23 +410,24 @@
 
         .design-list li {
             position: relative;
-            padding-left: 1.5rem;
+            padding-left: 1.25rem;
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 0.94rem;
         }
 
         .design-list li::before {
-            content: "▸";
+            content: "—";
             position: absolute;
             left: 0;
             color: var(--accent);
+            font-weight: 700;
         }
 
         .design-list strong {
             color: var(--text-main);
         }
 
-        /* How Hybrid SFANC-FLANN Works (4-Step Architecture Breakdown) */
+        /* 4-Step Architecture Breakdown */
         .workflow-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -273,18 +435,16 @@
             margin-top: 1.25rem;
         }
 
-        @media (max-width: 720px) {
-            .workflow-grid {
-                grid-template-columns: 1fr;
-            }
+        @media (max-width: 780px) {
+            .workflow-grid { grid-template-columns: 1fr; }
         }
 
         .workflow-step {
-            background-color: rgba(6, 10, 19, 0.65);
+            background-color: var(--bg-color);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-left: 3px solid var(--accent-pastel);
+            border-radius: var(--radius);
             padding: 1.35rem;
-            position: relative;
         }
 
         .step-header {
@@ -295,14 +455,14 @@
         }
 
         .step-num {
-            background-color: rgba(56, 189, 248, 0.16);
+            background-color: var(--accent-tint);
             color: var(--accent);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            font-family: 'Fira Code', monospace;
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 0.2rem 0.55rem;
-            border-radius: 5px;
+            border: 1px solid var(--accent-pastel);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.16rem 0.5rem;
+            border-radius: var(--radius);
         }
 
         .workflow-step h3 {
@@ -315,7 +475,7 @@
             color: var(--text-muted);
         }
 
-        /* Interactive Acoustic Cancellation & Phase Margin Simulator */
+        /* Interactive Acoustic Cancellation Simulator */
         .sim-grid {
             display: grid;
             grid-template-columns: 1.35fr 1fr;
@@ -324,17 +484,15 @@
             margin-top: 1.25rem;
         }
 
-        @media (max-width: 780px) {
-            .sim-grid {
-                grid-template-columns: 1fr;
-            }
+        @media (max-width: 860px) {
+            .sim-grid { grid-template-columns: 1fr; }
         }
 
         .canvas-box {
-            background-color: #060a13;
+            background-color: var(--bg-color);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 0.85rem;
+            border-radius: var(--radius);
+            padding: 0.95rem;
             display: flex;
             flex-direction: column;
             gap: 0.75rem;
@@ -342,9 +500,10 @@
 
         #anc-waveform-canvas {
             width: 100%;
-            height: 295px;
-            border-radius: 6px;
-            background-color: #080d19;
+            height: 300px;
+            border-radius: var(--radius);
+            background-color: #1c1917;
+            border: 1px solid var(--border-strong);
             display: block;
         }
 
@@ -354,20 +513,20 @@
             align-items: center;
             gap: 0.65rem;
             flex-wrap: wrap;
-            background-color: rgba(22, 32, 50, 0.65);
+            background-color: var(--surface-bg);
             border: 1px solid var(--border);
-            border-radius: 6px;
+            border-radius: var(--radius);
             padding: 0.55rem 0.75rem;
         }
 
         .audio-btn {
-            background-color: rgba(16, 185, 129, 0.14);
-            color: var(--emerald);
-            border: 1px solid rgba(16, 185, 129, 0.4);
-            border-radius: 6px;
+            background-color: var(--surface-subtle);
+            color: var(--text-main);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
             padding: 0.38rem 0.75rem;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.75rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
@@ -377,22 +536,24 @@
         }
 
         .audio-btn:hover {
-            background-color: rgba(16, 185, 129, 0.25);
+            border-color: var(--accent);
+            color: var(--accent);
         }
 
         .audio-btn.playing {
-            background-color: var(--emerald);
-            color: #060a13;
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
         }
 
         .cycle-btn {
-            background-color: rgba(245, 158, 11, 0.14);
-            color: var(--amber);
-            border: 1px solid rgba(245, 158, 11, 0.4);
-            border-radius: 6px;
+            background-color: var(--accent-tint);
+            color: var(--accent);
+            border: 1px solid var(--accent-pastel);
+            border-radius: var(--radius);
             padding: 0.38rem 0.75rem;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.75rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
@@ -402,32 +563,33 @@
         }
 
         .cycle-btn.active {
-            background-color: var(--amber);
-            color: #060a13;
+            background-color: var(--text-main);
+            border-color: var(--text-main);
+            color: #ffffff;
         }
 
         .telemetry-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background-color: rgba(22, 32, 50, 0.85);
+            background-color: var(--surface-bg);
             border: 1px solid var(--border);
-            border-radius: 6px;
+            border-radius: var(--radius);
             padding: 0.55rem 0.85rem;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.74rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
             flex-wrap: wrap;
             gap: 0.5rem;
         }
 
         .sim-controls-box {
-            background-color: rgba(6, 10, 19, 0.65);
+            background-color: var(--bg-color);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.15rem;
+            border-radius: var(--radius);
+            padding: 1.2rem;
             display: flex;
             flex-direction: column;
-            gap: 0.9rem;
+            gap: 0.95rem;
         }
 
         .preset-row {
@@ -437,12 +599,12 @@
         }
 
         .preset-btn {
-            background-color: var(--card-bg);
+            background-color: var(--surface-bg);
             color: var(--text-muted);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 0.35rem 0.6rem;
-            font-family: 'Fira Code', monospace;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            padding: 0.35rem 0.62rem;
+            font-family: 'IBM Plex Mono', monospace;
             font-size: 0.72rem;
             cursor: pointer;
             transition: all 0.15s;
@@ -450,20 +612,20 @@
 
         .preset-btn:hover, .preset-btn.active {
             border-color: var(--accent);
-            color: var(--accent);
-            background-color: rgba(56, 189, 248, 0.1);
+            color: #ffffff;
+            background-color: var(--accent);
         }
 
         .preset-btn.regime-btn.active {
-            border-color: var(--emerald);
-            color: var(--emerald);
-            background-color: rgba(16, 185, 129, 0.12);
+            border-color: var(--text-main);
+            color: #ffffff;
+            background-color: var(--text-main);
         }
 
         .preset-btn.warn-btn:hover, .preset-btn.warn-btn.active {
-            border-color: var(--coral);
-            color: var(--coral);
-            background-color: rgba(244, 114, 182, 0.1);
+            border-color: var(--danger);
+            color: #ffffff;
+            background-color: var(--danger);
         }
 
         .slider-group {
@@ -484,7 +646,7 @@
         }
 
         .slider-label-row span:last-child {
-            font-family: 'Fira Code', monospace;
+            font-family: 'IBM Plex Mono', monospace;
             color: var(--accent);
         }
 
@@ -501,34 +663,34 @@
         }
 
         .mini-pill {
-            background-color: var(--card-bg);
+            background-color: var(--surface-bg);
             border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 0.42rem 0.6rem;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.72rem;
+            border-radius: var(--radius);
+            padding: 0.45rem 0.6rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.71rem;
             display: flex;
             justify-content: space-between;
+            gap: 0.4rem;
         }
 
         /* Hybrid Signal Flow Block Diagram */
         .block-diagram {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
+            gap: 1.15rem;
             margin-top: 1rem;
         }
 
-        @media (max-width: 720px) {
-            .block-diagram {
-                grid-template-columns: 1fr;
-            }
+        @media (max-width: 820px) {
+            .block-diagram { grid-template-columns: 1fr; }
         }
 
         .diag-col {
-            background-color: rgba(6, 10, 19, 0.6);
+            background-color: var(--bg-color);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-top: 2px solid var(--accent);
+            border-radius: var(--radius);
             padding: 1.15rem;
             display: flex;
             flex-direction: column;
@@ -536,21 +698,22 @@
         }
 
         .diag-col-title {
-            font-size: 0.8rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: var(--accent);
-            font-weight: 700;
+            font-weight: 600;
             border-bottom: 1px solid var(--border);
-            padding-bottom: 0.4rem;
+            padding-bottom: 0.45rem;
         }
 
         .diag-node {
-            background-color: var(--card-bg);
+            background-color: var(--surface-bg);
             border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 0.75rem;
-            font-size: 0.85rem;
+            border-radius: var(--radius);
+            padding: 0.85rem;
+            font-size: 0.86rem;
             color: var(--text-muted);
         }
 
@@ -561,49 +724,51 @@
         }
 
         .diag-bus {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.72rem;
-            color: var(--emerald);
-            background: rgba(16, 185, 129, 0.12);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-pastel-ink);
+            background: var(--accent-tint);
+            border: 1px solid var(--accent-pastel);
             padding: 2px 6px;
-            border-radius: 4px;
+            border-radius: var(--radius);
             display: inline-block;
-            margin-top: 0.35rem;
+            margin-top: 0.4rem;
         }
 
         /* Governing Equations Box */
         .eq-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 1.25rem;
             margin-top: 1rem;
         }
 
         .eq-card {
-            background-color: rgba(6, 10, 19, 0.65);
+            background-color: var(--bg-color);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: var(--radius);
             padding: 1.25rem;
         }
 
         .eq-card h3 {
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             color: var(--accent);
             margin-bottom: 0.5rem;
         }
 
         .eq-math {
-            background-color: #060a13;
-            border: 1px solid #1e293b;
-            border-radius: 6px;
+            background-color: var(--surface-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
             padding: 0.75rem;
             margin: 0.65rem 0;
             overflow-x: auto;
             font-size: 0.92rem;
+            color: var(--text-main);
         }
 
         .eq-card p {
-            font-size: 0.86rem;
+            font-size: 0.87rem;
             color: var(--text-muted);
         }
 
@@ -618,15 +783,15 @@
         }
 
         .eng-tab-btn {
-            background: rgba(6, 10, 19, 0.65);
-            border: 1px solid var(--border);
+            background: var(--bg-color);
+            border: 1px solid var(--border-strong);
             color: var(--text-muted);
-            padding: 0.6rem 1.1rem;
-            font-size: 0.95rem;
+            padding: 0.55rem 1.05rem;
+            font-size: 0.88rem;
             font-weight: 600;
             cursor: pointer;
-            border-radius: 8px;
-            transition: all 0.2s;
+            border-radius: var(--radius);
+            transition: all 0.15s;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
@@ -638,44 +803,37 @@
         }
 
         .eng-tab-btn.active {
-            color: var(--bg-color);
-            background-color: var(--accent);
-            border-color: var(--accent);
+            color: #ffffff;
+            background-color: var(--text-main);
+            border-color: var(--text-main);
         }
 
         .eng-panel {
             display: none;
-            animation: fadeIn 0.25s ease;
         }
 
         .eng-panel.active {
             display: block;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         /* VS Code Dark+ & MATLAB Dark Editor Code Windows */
         .code-window {
             background-color: #1e1e1e;
             border: 1px solid #333333;
-            border-radius: 8px;
+            border-radius: var(--radius);
             overflow: hidden;
-            margin-top: 1rem;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            margin-top: 0.75rem;
         }
 
         .code-header {
             background-color: #252526;
-            padding: 0.65rem 1rem;
+            padding: 0.6rem 1rem;
             border-bottom: 1px solid #3c3c3c;
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-family: 'Fira Code', monospace;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: #cccccc;
             gap: 1rem;
             flex-wrap: wrap;
@@ -684,48 +842,48 @@
         .editor-badge {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.5rem;
         }
 
         .lang-pill {
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             padding: 0.12rem 0.45rem;
-            border-radius: 4px;
+            border-radius: var(--radius);
             font-weight: 700;
             text-transform: uppercase;
         }
 
         .lang-py {
-            background-color: rgba(86, 156, 214, 0.2);
-            color: #569cd6;
-            border: 1px solid rgba(86, 156, 214, 0.4);
+            background-color: rgba(200, 90, 23, 0.25);
+            color: #e6b394;
+            border: 1px solid rgba(230, 179, 148, 0.4);
         }
 
         .lang-mat {
-            background-color: rgba(217, 119, 6, 0.2);
-            color: #f59e0b;
+            background-color: rgba(217, 119, 6, 0.22);
+            color: #fbbf24;
             border: 1px solid rgba(245, 158, 11, 0.4);
         }
 
         .copy-code-btn {
             background-color: #333333;
             color: #d4d4d4;
-            border: 1px solid #454545;
-            padding: 0.3rem 0.7rem;
-            border-radius: 5px;
+            border: 1px solid #4a4a4a;
+            padding: 0.28rem 0.68rem;
+            border-radius: var(--radius);
             font-family: 'Inter', sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            transition: all 0.2s;
+            transition: all 0.15s;
         }
 
         .copy-code-btn:hover {
-            background-color: #0e639c;
-            border-color: #1177bb;
+            background-color: var(--accent);
+            border-color: var(--accent);
             color: #ffffff;
         }
 
@@ -740,14 +898,14 @@
             background-color: #1e1e1e;
         }
 
-        /* VS Code Dark+ & MATLAB Dark Syntax Token Palette */
-        .vsc-ctrl    { color: #c586c0; } /* import, from, return, if, elif, else, for, with, raise */
-        .vsc-kw      { color: #569cd6; } /* def, class, function, persistent, end, true, false, None */
-        .vsc-type    { color: #4ec9b0; } /* nn, Module, Tensor, torch, np, F, zeros, sin, tanh, max, abs, double */
-        .vsc-func    { color: #dcdcaa; } /* function & method identifiers */
-        .vsc-str     { color: #ce9178; } /* strings & docstrings */
-        .vsc-num     { color: #b5cea8; } /* numeric literals */
-        .vsc-comment { color: #6a9955; font-style: italic; } /* # and % comments */
+        /* VS Code Dark+ Syntax Tokens */
+        .vsc-ctrl    { color: #c586c0; }
+        .vsc-kw      { color: #569cd6; }
+        .vsc-type    { color: #4ec9b0; }
+        .vsc-func    { color: #dcdcaa; }
+        .vsc-str     { color: #ce9178; }
+        .vsc-num     { color: #b5cea8; }
+        .vsc-comment { color: #6a9955; font-style: italic; }
 
         /* Spec Table */
         .spec-table {
@@ -764,9 +922,13 @@
         }
 
         .spec-table th {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
             color: var(--accent);
             font-weight: 600;
-            background-color: rgba(6, 10, 19, 0.55);
+            background-color: var(--bg-color);
         }
 
         .spec-table td {
@@ -779,32 +941,32 @@
 
         .status-pill {
             display: inline-block;
-            padding: 0.18rem 0.55rem;
-            border-radius: 999px;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.72rem;
+            padding: 0.16rem 0.5rem;
+            border-radius: var(--radius);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
             font-weight: 600;
         }
 
         .status-done {
-            background-color: rgba(16, 185, 129, 0.14);
-            color: var(--emerald);
-            border: 1px solid rgba(16, 185, 129, 0.35);
+            background-color: var(--ok-tint);
+            color: var(--ok);
+            border: 1px solid rgba(46, 111, 64, 0.3);
         }
 
         .status-active {
-            background-color: rgba(56, 189, 248, 0.14);
+            background-color: var(--accent-tint);
             color: var(--accent);
-            border: 1px solid rgba(56, 189, 248, 0.35);
+            border: 1px solid var(--accent-pastel);
         }
 
         .status-next {
-            background-color: rgba(245, 158, 11, 0.14);
-            color: var(--amber);
-            border: 1px solid rgba(245, 158, 11, 0.35);
+            background-color: var(--surface-subtle);
+            color: var(--text-muted);
+            border: 1px solid var(--border-strong);
         }
 
-        /* Future Directions Grid (Alternative ML-ANC Paradigms) */
+        /* Future Directions Grid */
         .future-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -812,28 +974,28 @@
             margin-top: 1.25rem;
         }
 
-        @media (max-width: 720px) {
-            .future-grid {
-                grid-template-columns: 1fr;
-            }
+        @media (max-width: 780px) {
+            .future-grid { grid-template-columns: 1fr; }
         }
 
         .future-card {
-            background: linear-gradient(180deg, rgba(245, 158, 11, 0.05) 0%, rgba(6, 10, 19, 0.7) 100%);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            border-radius: 10px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--accent-pastel);
+            border-radius: var(--radius);
             padding: 1.35rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 0.75rem;
+            gap: 0.85rem;
         }
 
         .future-tag {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.74rem;
-            color: var(--amber);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent);
             font-weight: 600;
+            letter-spacing: 0.04em;
         }
 
         .future-card h3 {
@@ -843,111 +1005,108 @@
         }
 
         .future-card p {
-            font-size: 0.89rem;
+            font-size: 0.9rem;
             color: var(--text-muted);
         }
 
         .future-tradeoff {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.75rem;
-            color: var(--accent);
-            background-color: rgba(56, 189, 248, 0.08);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            border-radius: 6px;
-            padding: 0.45rem 0.65rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--accent-pastel-ink);
+            background-color: var(--accent-tint);
+            border: 1px solid var(--accent-pastel);
+            border-radius: var(--radius);
+            padding: 0.5rem 0.7rem;
         }
 
-        /* Strict 2x2 Software & Skills Grid */
+        /* 2x2 Software & Skills Grid */
         .skills-matrix {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 1.25rem;
+            gap: 1.15rem;
             margin-top: 1rem;
         }
 
-        @media (max-width: 680px) {
-            .skills-matrix {
-                grid-template-columns: 1fr;
-            }
+        @media (max-width: 720px) {
+            .skills-matrix { grid-template-columns: 1fr; }
         }
 
         .skill-domain-card {
-            background-color: rgba(6, 10, 19, 0.6);
+            background-color: var(--bg-color);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: var(--radius);
             padding: 1.25rem;
         }
 
         .skill-domain-card h3 {
-            font-size: 1rem;
-            color: var(--accent);
+            font-size: 0.98rem;
+            color: var(--text-main);
             margin-bottom: 0.75rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
+        .skill-domain-card h3 i {
+            color: var(--accent);
+        }
+
         .skill-pill-group {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.45rem;
+            gap: 0.4rem;
         }
 
         .skill-pill {
-            background-color: rgba(56, 189, 248, 0.1);
-            color: var(--text-main);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            font-size: 0.8rem;
-            padding: 0.25rem 0.6rem;
-            border-radius: 5px;
-            font-family: 'Fira Code', monospace;
+            background-color: var(--surface-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 0.76rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: var(--radius);
+            font-family: 'IBM Plex Mono', monospace;
         }
 
-        /* Key Research Insights (4-Card Grid) */
+        /* Key Research Insights Grid */
         .learned-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.25rem;
+            gap: 1.15rem;
             margin-top: 1rem;
         }
 
         .learned-card {
-            background-color: rgba(6, 10, 19, 0.6);
+            background-color: var(--bg-color);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: var(--radius);
             padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            min-width: 0;
         }
 
         .learned-card h3 {
-            font-size: 1rem;
-            color: var(--accent);
-            margin-bottom: 0.65rem;
+            font-size: 0.98rem;
+            color: var(--text-main);
+            margin-bottom: 0.55rem;
             display: flex;
             align-items: flex-start;
-            gap: 0.6rem;
-            line-height: 1.4;
+            gap: 0.55rem;
+            line-height: 1.38;
         }
 
         .learned-card h3 i {
+            color: var(--accent);
             margin-top: 0.2rem;
             flex-shrink: 0;
         }
 
         .learned-card p {
-            font-size: 0.9rem;
+            font-size: 0.89rem;
             color: var(--text-muted);
-            overflow-wrap: break-word;
-            word-wrap: break-word;
         }
 
         /* Action Buttons */
         .actions {
             display: flex;
-            gap: 1rem;
+            gap: 0.85rem;
             flex-wrap: wrap;
             margin-top: 2rem;
         }
@@ -955,68 +1114,104 @@
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.6rem;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            font-weight: 600;
+            gap: 0.55rem;
+            padding: 0.75rem 1.4rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            font-size: 0.92rem;
             text-decoration: none;
-            transition: all 0.2s;
+            transition: all 0.16s;
         }
 
         .btn-primary {
-            background-color: var(--accent);
-            color: var(--bg-color);
+            background-color: var(--text-main);
+            color: #ffffff;
         }
 
         .btn-primary:hover {
-            background-color: var(--accent-hover);
+            background-color: var(--accent);
         }
 
         .btn-secondary {
-            background-color: var(--card-bg);
+            background-color: var(--surface-bg);
             color: var(--text-main);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-strong);
         }
 
         .btn-secondary:hover {
             border-color: var(--accent);
+            color: var(--accent);
         }
 
         /* Footer */
         footer {
-            margin-top: 4rem;
-            padding: 2rem 0;
+            margin-top: 3.5rem;
+            padding: 1.85rem 0 2.5rem;
             border-top: 1px solid var(--border);
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            color: var(--text-soft);
+            font-size: 0.82rem;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        @media (max-width: 600px) {
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
         }
     </style>
 </head>
-<body>
+<body id="top">
+
+    <!-- Sticky Scroll Info Bar -->
+    <div class="sticky-bar" id="sticky-bar" aria-hidden="true">
+        <div class="sticky-bar-inner">
+            <div class="sticky-id">
+                <strong>Hybrid FLANN-SFANC ANC</strong>
+                <span class="sticky-meta">James Roberts &bull; PyTorch ONNX + Simulink</span>
+            </div>
+            <div class="sticky-links">
+                <a href="#simulator">Simulator</a>
+                <a href="#code">Code</a>
+                <a href="projects.html">All Projects</a>
+                <a href="#top" class="sticky-top-btn">Top &uarr;</a>
+            </div>
+        </div>
+        <div class="scroll-progress-track">
+            <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+        </div>
+    </div>
 
     <div class="container">
         <!-- Navigation Bar -->
         <nav>
-            <a href="index.html" class="logo">James Roberts</a>
+            <a href="index.html" class="logo">
+                <span class="logo-mark">JR</span>
+                James Roberts
+            </a>
             <a href="projects.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> All Projects</a>
         </nav>
 
         <!-- Project Header -->
-        <header class="project-header">
+        <header class="project-header" id="hero">
             <div class="badges">
-                <span class="badge-research"><i class="fa-solid fa-brain"></i> Current Research • ML & Acoustic DSP</span>
+                <span class="badge-research"><i class="fa-solid fa-brain"></i> Current Research &bull; ML &amp; Acoustic DSP</span>
                 <span class="badge-ml"><i class="fa-solid fa-wave-square"></i> PyTorch ONNX + Simulink</span>
-                <span class="badge-type">Nonlinear Control & Multi-Sensor Fusion</span>
+                <span class="badge-type">Nonlinear Control &amp; Multi-Sensor Fusion</span>
             </div>
             <h1>Hybrid FLANN-SFANC Machine Learning Active Noise Control</h1>
-            <p>A two-phase Selective Fixed-Filter Active Noise Control (SFANC) architecture coupling a PyTorch 1D-CNN regime classifier (`selector_net.onnx`) with a $3$-channel Functional Link Artificial Neural Network (FLANN) filter bank ($192$ weights/class), $15\text{ ms}$ linear cross-fading, and online Normalized Leaky FxNLMS fine-tuning.</p>
+            <p>A two-phase Selective Fixed-Filter Active Noise Control (SFANC) architecture coupling a PyTorch 1D-CNN regime classifier (<code>selector_net.onnx</code>) with a $3$-channel Functional Link Artificial Neural Network (FLANN) filter bank ($192$ weights/class), $15\text{ ms}$ linear cross-fading, and online Normalized Leaky FxNLMS fine-tuning.</p>
         </header>
 
         <!-- Metrics Banner -->
         <div class="metrics-grid">
             <div class="metric-card">
-                <div class="metric-label">Sample Rate & Frame</div>
+                <div class="metric-label">Sample Rate &amp; Frame</div>
                 <div class="metric-value">8 kHz / 2048</div>
                 <div class="metric-sub">$0.256\text{ s}$ CNN frame ($15\text{ ms}$ fade)</div>
             </div>
@@ -1027,7 +1222,7 @@
             </div>
             <div class="metric-card">
                 <div class="metric-label">Phase Stability Bound</div>
-                <div class="metric-value">$|\Delta\phi| < 90^\circ$</div>
+                <div class="metric-value">$|\Delta\phi| &lt; 90^\circ$</div>
                 <div class="metric-sub">Secondary path mismatch margin</div>
             </div>
             <div class="metric-card">
@@ -1039,7 +1234,7 @@
 
         <!-- Research Overview & Motivation -->
         <div class="section">
-            <h2><i class="fa-solid fa-microscope"></i> Research Scope & Motivation</h2>
+            <h2><i class="fa-solid fa-microscope"></i> Research Scope &amp; Motivation</h2>
             <div class="overview-grid">
                 <div class="cover-photo-frame">
                     <img src="images/anc-sfanc.jpg" alt="Hybrid FLANN-SFANC Active Noise Control Architecture">
@@ -1070,7 +1265,7 @@
                         <span class="step-num">STAGE 01</span>
                         <h3>Offline FLANN Filter Bank Optimization</h3>
                     </div>
-                    <p>In PyTorch (CUDA), four specialized nonlinear control filters ($4 \times 192$ weights) are trained via Adam through a differentiable nonlinear primary path $P(z)$ (including $0.08 d_{\text{lin}}^2 - 0.05\tanh(d_{\text{lin}})$ distortion) and a $\tanh$-saturating secondary loudspeaker path $S(z)$, exporting `flann_filter_bank.csv`.</p>
+                    <p>In PyTorch (CUDA), four specialized nonlinear control filters ($4 \times 192$ weights) are trained via Adam through a differentiable nonlinear primary path $P(z)$ (including $0.08 d_{\text{lin}}^2 - 0.05\tanh(d_{\text{lin}})$ distortion) and a $\tanh$-saturating secondary loudspeaker path $S(z)$, exporting <code>flann_filter_bank.csv</code>.</p>
                 </div>
 
                 <div class="workflow-step">
@@ -1078,7 +1273,7 @@
                         <span class="step-num">STAGE 02</span>
                         <h3>1D-CNN Acoustic Regime Classification</h3>
                     </div>
-                    <p>A 3-layer strided 1D CNN (`Selector`) ingests RMS-normalized $2048$-sample frames ($0.256\text{ s}$ at $8\text{ kHz}$). Exported as `selector_net.onnx`, it outputs class probabilities in Simulink to select the matching $192$-tap FLANN weight vector whenever the dominant noise profile shifts.</p>
+                    <p>A 3-layer strided 1D CNN (<code>Selector</code>) ingests RMS-normalized $2048$-sample frames ($0.256\text{ s}$ at $8\text{ kHz}$). Exported as <code>selector_net.onnx</code>, it outputs class probabilities in Simulink to select the matching $192$-tap FLANN weight vector whenever the dominant noise profile shifts.</p>
                 </div>
 
                 <div class="workflow-step">
@@ -1086,13 +1281,13 @@
                         <span class="step-num">STAGE 03</span>
                         <h3>15 ms Bumpless Linear Cross-Fade</h3>
                     </div>
-                    <p>Abruptly swapping FIR filter coefficients mid-stream creates audible clicks and transient spikes. When `HybridFLANNController` detects a new target weight vector from the CNN, it linearly interpolates $\mathbf{w}_{\text{curr}} = (1-\alpha)\mathbf{w}_{\text{start}} + \alpha\mathbf{w}_{\text{target}}$ over `fadeSamples = 120` ($15\text{ ms}$).</p>
+                    <p>Abruptly swapping FIR filter coefficients mid-stream creates audible clicks and transient spikes. When <code>HybridFLANNController</code> detects a new target weight vector from the CNN, it linearly interpolates $\mathbf{w}_{\text{curr}} = (1-\alpha)\mathbf{w}_{\text{start}} + \alpha\mathbf{w}_{\text{target}}$ over <code>fadeSamples = 120</code> ($15\text{ ms}$).</p>
                 </div>
 
                 <div class="workflow-step">
                     <div class="step-header">
                         <span class="step-num">STAGE 04</span>
-                        <h3>Online Leaky FxNLMS & Soft-Clipping</h3>
+                        <h3>Online Leaky FxNLMS &amp; Soft-Clipping</h3>
                     </div>
                     <p>Once the $15\text{ ms}$ cross-fade completes, online Normalized Leaky FxNLMS ($\mu = 0.025, \gamma = 10^{-5}$) continuously fine-tunes all $192$ weights against real-time frequency drift and secondary path perturbations, passing the control signal through $u_{\text{sat}} = u_{\max}\tanh(u/u_{\max})$ to prevent speaker clipping.</p>
                 </div>
@@ -1100,9 +1295,9 @@
         </div>
 
         <!-- Section 2: Interactive 40s Multi-Regime Acoustic Simulator with Web Audio -->
-        <div class="section">
-            <h2><i class="fa-solid fa-volume-high"></i> Interactive 40-Second Multi-Regime ANC & Audio Simulator</h2>
-            <p style="color: var(--text-muted);">Replicates your exact 4-regime Simulink `timeseries` test signal ($0\text{–}10\text{s}: 80\text{ Hz}$, $10\text{–}20\text{s}: 120\text{ Hz}$, $20\text{–}30\text{s}: 200\text{ Hz}$, $30\text{–}40\text{s}: \text{Band-Limited Broadband}$). Enable live audio output to hear the residual error mic $e(n)$ drop as FLANN-SFANC cancels both fundamental tones and nonlinear harmonics.</p>
+        <div class="section" id="simulator">
+            <h2><i class="fa-solid fa-volume-high"></i> Interactive 40-Second Multi-Regime ANC &amp; Audio Simulator</h2>
+            <p style="color: var(--text-muted);">Replicates the 4-regime Simulink <code>timeseries</code> test signal ($0\text{–}10\text{s}: 80\text{ Hz}$, $10\text{–}20\text{s}: 120\text{ Hz}$, $20\text{–}30\text{s}: 200\text{ Hz}$, $30\text{–}40\text{s}: \text{Band-Limited Broadband}$). Enable live audio output to hear the residual error mic $e(n)$ drop as FLANN-SFANC cancels both fundamental tones and nonlinear harmonics.</p>
 
             <div class="sim-grid">
                 <!-- Live Waveform & Web Audio Controls -->
@@ -1118,19 +1313,19 @@
                                 <i class="fa-solid fa-clock"></i> Auto-Run 40s Sequence
                             </button>
                         </div>
-                        <span style="font-family: 'Fira Code', monospace; font-size: 0.74rem; color: var(--amber);" id="sim-clock-readout">t = 0.0s / 40.0s</span>
+                        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--accent);" id="sim-clock-readout">t = 0.0s / 40.0s</span>
                     </div>
 
                     <div class="telemetry-bar">
-                        <span style="color: #94a3b8;">REGIME: <strong style="color: #f8fafc;" id="sim-regime-readout">R1 (80 Hz)</strong></span>
-                        <span style="color: var(--emerald);" id="sim-att-readout">ATTENUATION: -24.8 dB</span>
-                        <span style="color: var(--accent);" id="sim-stab-readout">STABILITY: CONVERGENT</span>
+                        <span style="color: var(--text-soft);">REGIME: <strong style="color: var(--text-main);" id="sim-regime-readout">R1 (80 Hz)</strong></span>
+                        <span style="color: var(--ok); font-weight: 600;" id="sim-att-readout">ATTENUATION: -24.8 dB</span>
+                        <span style="color: var(--accent); font-weight: 600;" id="sim-stab-readout">STABILITY: CONVERGENT</span>
                     </div>
                 </div>
 
                 <!-- Simulation Controls -->
                 <div class="sim-controls-box">
-                    <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">TEST SIGNAL REGIME (`multiNoiseSim`):</div>
+                    <div style="font-size: 0.74rem; color: var(--text-soft); font-family: 'IBM Plex Mono', monospace; text-transform: uppercase;">Test Signal Regime (multiNoiseSim):</div>
                     <div class="preset-row">
                         <button class="preset-btn regime-btn active" id="btn-reg-0" onclick="selectRegime(0)">R1: 80 Hz</button>
                         <button class="preset-btn regime-btn" id="btn-reg-1" onclick="selectRegime(1)">R2: 120 Hz</button>
@@ -1138,12 +1333,12 @@
                         <button class="preset-btn regime-btn" id="btn-reg-3" onclick="selectRegime(3)">R4: Broadband</button>
                     </div>
 
-                    <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">CONTROLLER MODE PRESETS:</div>
+                    <div style="font-size: 0.74rem; color: var(--text-soft); font-family: 'IBM Plex Mono', monospace; text-transform: uppercase;">Controller Mode Presets:</div>
                     <div class="preset-row">
                         <button class="preset-btn" id="btn-mode-off" onclick="setAncMode('off')">ANC Off</button>
                         <button class="preset-btn" id="btn-mode-linear" onclick="setAncMode('linear')">Linear FxLMS</button>
                         <button class="preset-btn active" id="btn-mode-hybrid" onclick="setAncMode('hybrid')">FLANN-SFANC</button>
-                        <button class="preset-btn warn-btn" id="btn-mode-unstable" onclick="setAncMode('unstable')">$\Delta\phi > 90^\circ$ Divergence</button>
+                        <button class="preset-btn warn-btn" id="btn-mode-unstable" onclick="setAncMode('unstable')">$\Delta\phi &gt; 90^\circ$ Divergence</button>
                     </div>
 
                     <div class="slider-group">
@@ -1164,20 +1359,20 @@
 
                     <div class="metrics-mini-grid">
                         <div class="mini-pill">
-                            <span style="color: var(--text-muted);">CNN SELECT:</span>
-                            <span style="color: var(--emerald);" id="out-conv">Class 1 (15ms Fade)</span>
+                            <span style="color: var(--text-soft);">CNN SELECT:</span>
+                            <span style="color: var(--ok); font-weight: 600;" id="out-conv">Class 1 (15ms)</span>
                         </div>
                         <div class="mini-pill">
-                            <span style="color: var(--text-muted);">HARMONICS:</span>
-                            <span style="color: var(--accent);" id="out-harm">sin(πx) & x² Cancelled</span>
+                            <span style="color: var(--text-soft);">HARMONICS:</span>
+                            <span style="color: var(--accent); font-weight: 600;" id="out-harm">Cancelled</span>
                         </div>
                         <div class="mini-pill">
-                            <span style="color: var(--text-muted);">PHASE MARGIN:</span>
-                            <span style="color: var(--emerald);" id="out-margin">+75° Safe</span>
+                            <span style="color: var(--text-soft);">PHASE MARGIN:</span>
+                            <span style="color: var(--ok); font-weight: 600;" id="out-margin">+75° Safe</span>
                         </div>
                         <div class="mini-pill">
-                            <span style="color: var(--text-muted);">RESIDUAL RMS:</span>
-                            <span style="color: var(--amber);" id="out-rms">0.058</span>
+                            <span style="color: var(--text-soft);">RESIDUAL RMS:</span>
+                            <span style="color: var(--text-main); font-weight: 600;" id="out-rms">0.058</span>
                         </div>
                     </div>
                 </div>
@@ -1186,12 +1381,12 @@
 
         <!-- Section 3: Hybrid Signal Flow Block Diagram -->
         <div class="section">
-            <h2><i class="fa-solid fa-diagram-project"></i> Signal Processing & Simulink Co-Simulation Pipeline</h2>
+            <h2><i class="fa-solid fa-diagram-project"></i> Signal Processing &amp; Simulink Co-Simulation Pipeline</h2>
             <p style="color: var(--text-muted);">End-to-end integration bridging Phase 1 offline PyTorch CUDA training with Phase 2 real-time Simulink execution ($F_s = 8000\text{ Hz}$).</p>
 
             <div class="block-diagram">
                 <div class="diag-col">
-                    <div class="diag-col-title"><i class="fa-solid fa-ear-listen"></i> Reference & FLANN Expansion</div>
+                    <div class="diag-col-title"><i class="fa-solid fa-ear-listen"></i> Reference &amp; FLANN Expansion</div>
                     <div class="diag-node">
                         <strong>Reference Sensor Input $x(n)$</strong>
                         Captures tonal ($80, 120, 200\text{ Hz}$) or broadband disturbance ahead of the acoustic plant.
@@ -1207,12 +1402,12 @@
                 <div class="diag-col">
                     <div class="diag-col-title"><i class="fa-solid fa-brain"></i> PyTorch ONNX Regime Selector</div>
                     <div class="diag-node">
-                        <strong>Strided 1D CNN (`selector_net.onnx`)</strong>
+                        <strong>Strided 1D CNN (selector_net.onnx)</strong>
                         3-layer Conv1d ($k=15, s=4$) with RMS frame normalization classifying the active noise regime.
                         <span class="diag-bus">ONNX Predict Block</span>
                     </div>
                     <div class="diag-node">
-                        <strong>Pre-Trained Filter Bank (`4 x 192`)</strong>
+                        <strong>Pre-Trained Filter Bank (4 &times; 192)</strong>
                         Selects target nonlinear weight vector and triggers a $120$-sample ($15\text{ ms}$) linear cross-fade.
                         <span class="diag-bus">flann_filter_bank.csv</span>
                     </div>
@@ -1236,7 +1431,7 @@
 
         <!-- Section 4: Mathematical Formulation -->
         <div class="section">
-            <h2><i class="fa-solid fa-square-root-variable"></i> Mathematical & Control Formulation</h2>
+            <h2><i class="fa-solid fa-square-root-variable"></i> Mathematical &amp; Control Formulation</h2>
             <div class="eq-grid">
                 <div class="eq-card">
                     <h3>1. 3-Channel FLANN Basis Expansion</h3>
@@ -1247,7 +1442,7 @@
                 </div>
 
                 <div class="eq-card">
-                    <h3>2. Cross-Fade & Leaky FxNLMS Update</h3>
+                    <h3>2. Cross-Fade &amp; Leaky FxNLMS Update</h3>
                     <div class="eq-math">
                         $$\mathbf{w}(n+1) = (1 - \gamma)\mathbf{w}(n) + \frac{\mu}{\|\mathbf{x}_f(n)\|_2^2 + 1.0}\, e(n)\,\mathbf{x}_f(n)$$
                     </div>
@@ -1255,36 +1450,36 @@
                 </div>
 
                 <div class="eq-card">
-                    <h3>3. Soft-Clipping & Phase Stability Margin</h3>
+                    <h3>3. Soft-Clipping &amp; Phase Stability Margin</h3>
                     <div class="eq-math">
-                        $$u_{\text{sat}}(n) = u_{\max}\tanh\!\left(\frac{u(n)}{u_{\max}}\right), \quad |\phi_S(\omega) - \phi_{\hat{S}}(\omega)| < 90^\circ$$
+                        $$u_{\text{sat}}(n) = u_{\max}\tanh\!\left(\frac{u(n)}{u_{\max}}\right), \quad |\phi_S(\omega) - \phi_{\hat{S}}(\omega)| &lt; 90^\circ$$
                     </div>
                     <p>Smoothly bounds loudspeaker drive within $u_{\max} = 6.0$ while maintaining secondary path phase error below $\pm 90^\circ$ so negative acoustic feedback remains strictly convergent.</p>
                 </div>
             </div>
         </div>
 
-        <!-- Section 5: Production Implementation Code (VS Code Python & MATLAB Themes) -->
-        <div class="section">
-            <h2><i class="fa-solid fa-code"></i> Production Code: Phase 1 PyTorch Training & Phase 2 Simulink Controller</h2>
-            <p style="color: var(--text-muted); margin-bottom: 1.25rem;">Inspect the exact Phase 1 PyTorch script used to optimize the $4 \times 192$ FLANN filter bank and train/export `selector_net.onnx`, alongside the real-time MATLAB Function block `HybridFLANNController.m` deployed in Simulink.</p>
+        <!-- Section 5: Production Implementation Code -->
+        <div class="section" id="code">
+            <h2><i class="fa-solid fa-code"></i> Production Code: Phase 1 PyTorch Training &amp; Phase 2 Simulink Controller</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.25rem;">Inspect the exact Phase 1 PyTorch script used to optimize the $4 \times 192$ FLANN filter bank and train/export <code>selector_net.onnx</code>, alongside the real-time MATLAB Function block <code>HybridFLANNController.m</code> deployed in Simulink.</p>
 
             <div class="eng-tabs">
                 <button class="eng-tab-btn active" onclick="switchEngTab('tab-pytorch', this)">
-                    <i class="fa-brands fa-python"></i> Phase 1: PyTorch FLANN & ONNX Selector
+                    <i class="fa-brands fa-python"></i> Phase 1: PyTorch FLANN &amp; ONNX Selector
                 </button>
                 <button class="eng-tab-btn" onclick="switchEngTab('tab-matlab', this)">
                     <i class="fa-solid fa-wave-square"></i> Phase 2: Simulink HybridFLANNController.m
                 </button>
             </div>
 
-            <!-- Tab 1: Real PyTorch Script (VS Code Dark+ Theme) -->
+            <!-- Tab 1: PyTorch Script -->
             <div id="tab-pytorch" class="eng-panel active">
                 <div class="code-window">
                     <div class="code-header">
                         <span class="editor-badge">
-                            <span class="lang-pill lang-py">Python • VS Code</span>
-                            <span>train_flann_sfanc.py — Phase 1 Offline FLANN Optimization & 1D-CNN ONNX Export</span>
+                            <span class="lang-pill lang-py">Python &bull; VS Code</span>
+                            <span>train_flann_sfanc.py — Phase 1 Offline FLANN Optimization &amp; 1D-CNN ONNX Export</span>
                         </span>
                         <button class="copy-code-btn" onclick="copyCodeBlock('code-py', this)">
                             <i class="fa-regular fa-copy"></i> Copy Code
@@ -1527,13 +1722,13 @@ print("\nPhase 1 Complete! Exported 'selector_net.onnx' (2048-sample) and 'flann
                 </div>
             </div>
 
-            <!-- Tab 2: Real MATLAB Function Block (MATLAB Dark Theme) -->
+            <!-- Tab 2: MATLAB Function Block -->
             <div id="tab-matlab" class="eng-panel">
                 <div class="code-window">
                     <div class="code-header">
                         <span class="editor-badge">
-                            <span class="lang-pill lang-mat">MATLAB • Simulink</span>
-                            <span>HybridFLANNController.m — Simulink Real-Time Cross-Fade & Leaky FxNLMS Block</span>
+                            <span class="lang-pill lang-mat">MATLAB &bull; Simulink</span>
+                            <span>HybridFLANNController.m — Simulink Real-Time Cross-Fade &amp; Leaky FxNLMS Block</span>
                         </span>
                         <button class="copy-code-btn" onclick="copyCodeBlock('code-mat', this)">
                             <i class="fa-regular fa-copy"></i> Copy Code
@@ -1598,7 +1793,7 @@ end</code></pre>
 
         <!-- Section 6: Research Progress & Validation Milestones -->
         <div class="section">
-            <h2><i class="fa-solid fa-list-check"></i> Research Progress & Validation Milestones</h2>
+            <h2><i class="fa-solid fa-list-check"></i> Research Progress &amp; Validation Milestones</h2>
             <p style="color: var(--text-muted);">Current development status across literature synthesis, neural selector training, Simulink plant co-simulation, and future architectural extensions.</p>
             <table class="spec-table">
                 <thead>
@@ -1612,20 +1807,20 @@ end</code></pre>
                 <tbody>
                     <tr>
                         <td><strong>WP1: Literature Review</strong></td>
-                        <td>ML in ANC Taxonomy & Stability Analysis</td>
+                        <td>ML in ANC Taxonomy &amp; Stability Analysis</td>
                         <td>Synthesized secondary-path $\pm 90^\circ$ phase bounds, non-linear primary path compensation, and mic-accelerometer sensor fusion.</td>
                         <td><span class="status-pill status-done">Completed</span></td>
                     </tr>
                     <tr>
                         <td><strong>WP2: Phase 1 Offline Training</strong></td>
-                        <td>4&times;192 FLANN Bank & `selector_net.onnx`</td>
+                        <td>4&times;192 FLANN Bank &amp; <code>selector_net.onnx</code></td>
                         <td>Trained 3-channel FLANN filters ($[x, \sin(\pi x), x^2]$) and 1D-CNN regime classifier in PyTorch (CUDA) across 4 acoustic classes.</td>
                         <td><span class="status-pill status-done">Completed</span></td>
                     </tr>
                     <tr>
                         <td><strong>WP3: Phase 2 Simulink Loop</strong></td>
-                        <td>`HybridFLANNController.m` & 40s Test</td>
-                        <td>Coupled ONNX selector with $15\text{ ms}$ ($120$-sample) linear cross-fade, Leaky FxNLMS ($\mu=0.025$), and 4-regime `timeseries` validation.</td>
+                        <td><code>HybridFLANNController.m</code> &amp; 40s Test</td>
+                        <td>Coupled ONNX selector with $15\text{ ms}$ ($120$-sample) linear cross-fade, Leaky FxNLMS ($\mu=0.025$), and 4-regime <code>timeseries</code> validation.</td>
                         <td><span class="status-pill status-active">In Progress</span></td>
                     </tr>
                     <tr>
@@ -1638,7 +1833,7 @@ end</code></pre>
             </table>
         </div>
 
-        <!-- Section 7: Future Directions — Alternative ML Paradigms in ANC -->
+        <!-- Section 7: Future Directions -->
         <div class="section">
             <h2><i class="fa-solid fa-compass"></i> Future Directions: Alternative Ways to Implement ML in ANC</h2>
             <p style="color: var(--text-muted);">While Hybrid FLANN-SFANC separates slow neural regime classification from fast sample-level adaptive filtering, several alternative ML paradigms offer distinct trade-offs in latency, generalization to unseen noise, and hardware compute:</p>
@@ -1646,7 +1841,7 @@ end</code></pre>
             <div class="future-grid">
                 <div class="future-card">
                     <div>
-                        <span class="future-tag">PARADIGM 01 • END-TO-END WAVEFORM SYNTHESIS</span>
+                        <span class="future-tag">PARADIGM 01 &bull; END-TO-END WAVEFORM SYNTHESIS</span>
                         <h3>Causal Deep ANC (CRN / TCN Direct Anti-Noise)</h3>
                         <p>Replaces the adaptive FIR filter entirely with a causal Convolutional Recurrent Network (CRN) or Temporal Convolutional Network (TCN) that directly synthesizes the anti-noise waveform $u(n)$ from $x(n)$ and $e(n)$ in the time or STFT domain.</p>
                     </div>
@@ -1655,8 +1850,8 @@ end</code></pre>
 
                 <div class="future-card">
                     <div>
-                        <span class="future-tag">PARADIGM 02 • META-ADAPTIVE CONTROL</span>
-                        <h3>Reinforcement Learning (RL) Step-Size & Leakage Tuning</h3>
+                        <span class="future-tag">PARADIGM 02 &bull; META-ADAPTIVE CONTROL</span>
+                        <h3>Reinforcement Learning (RL) Step-Size &amp; Leakage Tuning</h3>
                         <p>Uses a lightweight RL agent (e.g., PPO or DDPG) to dynamically modulate the FxNLMS step size $\mu(n)$ and leakage $\gamma(n)$ based on instantaneous error energy and secondary path mismatch, preventing divergence during sudden acoustic shocks.</p>
                     </div>
                     <div class="future-tradeoff">Trade-off: Preserves classical FxLMS stability guarantees while eliminating manual hyperparameter tuning across varying cabin states.</div>
@@ -1664,7 +1859,7 @@ end</code></pre>
 
                 <div class="future-card">
                     <div>
-                        <span class="future-tag">PARADIGM 03 • CONTINUOUS WEIGHT INTERPOLATION</span>
+                        <span class="future-tag">PARADIGM 03 &bull; CONTINUOUS WEIGHT INTERPOLATION</span>
                         <h3>Meta-SFANC / Hypernetwork Weight Generation</h3>
                         <p>Instead of discrete classification across $K=4$ fixed filter banks, a neural hypernetwork takes continuous spectral embeddings of the noise frame and outputs interpolated or synthesized filter weights $\mathbf{w}(\mathbf{z})$ for arbitrary unseen frequencies.</p>
                     </div>
@@ -1673,31 +1868,31 @@ end</code></pre>
 
                 <div class="future-card">
                     <div>
-                        <span class="future-tag">PARADIGM 04 • ONLINE SECONDARY PATH MODELING</span>
-                        <h3>Neural $\hat{S}(z)$ & Physics-Informed Acoustic Modeling</h3>
+                        <span class="future-tag">PARADIGM 04 &bull; ONLINE SECONDARY PATH MODELING</span>
+                        <h3>Neural $\hat{S}(z)$ &amp; Physics-Informed Acoustic Modeling</h3>
                         <p>Trains a compact neural network or Physics-Informed Neural Network (PINN) governed by the 3D acoustic wave equation to track time-varying secondary path shifts $\hat{S}(z)$ (caused by passenger movement or temperature changes) without injecting intrusive white-noise probe signals.</p>
                     </div>
-                    <div class="future-tradeoff">Trade-off: Protects the $|\Delta\phi| < 90^\circ$ phase margin in dynamic real-world cabins without audible calibration noise.</div>
+                    <div class="future-tradeoff">Trade-off: Protects the $|\Delta\phi| &lt; 90^\circ$ phase margin in dynamic real-world cabins without audible calibration noise.</div>
                 </div>
             </div>
         </div>
 
-        <!-- Section 8: Software Suite & Core Engineering Skills (2x2 Grid) -->
+        <!-- Section 8: Software Suite & Core Engineering Skills -->
         <div class="section">
-            <h2><i class="fa-solid fa-toolbox"></i> Software Suite & Core Engineering Skills</h2>
+            <h2><i class="fa-solid fa-toolbox"></i> Software Suite &amp; Core Engineering Skills</h2>
             <div class="skills-matrix">
                 <div class="skill-domain-card">
-                    <h3><i class="fa-solid fa-brain"></i> Machine Learning & Inference</h3>
+                    <h3><i class="fa-solid fa-brain"></i> Machine Learning &amp; Inference</h3>
                     <div class="skill-pill-group">
                         <span class="skill-pill">PyTorch (CUDA)</span>
-                        <span class="skill-pill">ONNX Runtime (`opset 11`)</span>
+                        <span class="skill-pill">ONNX Runtime (opset 11)</span>
                         <span class="skill-pill">Strided 1D-CNN Classification</span>
                         <span class="skill-pill">3-Channel FLANN Expansion</span>
                     </div>
                 </div>
 
                 <div class="skill-domain-card">
-                    <h3><i class="fa-solid fa-wave-square"></i> Acoustic DSP & Adaptive Control</h3>
+                    <h3><i class="fa-solid fa-wave-square"></i> Acoustic DSP &amp; Adaptive Control</h3>
                     <div class="skill-pill-group">
                         <span class="skill-pill">SFANC Filter Banks (4&times;192)</span>
                         <span class="skill-pill">Normalized Leaky FxNLMS</span>
@@ -1707,7 +1902,7 @@ end</code></pre>
                 </div>
 
                 <div class="skill-domain-card">
-                    <h3><i class="fa-solid fa-diagram-project"></i> Simulation & Co-Simulation</h3>
+                    <h3><i class="fa-solid fa-diagram-project"></i> Simulation &amp; Co-Simulation</h3>
                     <div class="skill-pill-group">
                         <span class="skill-pill">MATLAB</span>
                         <span class="skill-pill">Simulink</span>
@@ -1717,7 +1912,7 @@ end</code></pre>
                 </div>
 
                 <div class="skill-domain-card">
-                    <h3><i class="fa-solid fa-microchip"></i> Multi-Sensor & Causal Design</h3>
+                    <h3><i class="fa-solid fa-microchip"></i> Multi-Sensor &amp; Causal Design</h3>
                     <div class="skill-pill-group">
                         <span class="skill-pill">Mic + Accelerometer Fusion</span>
                         <span class="skill-pill">Causal FIR Filtering</span>
@@ -1737,7 +1932,7 @@ end</code></pre>
                 </div>
 
                 <div class="learned-card">
-                    <h3><i class="fa-solid fa-wave-square"></i> <span>Odd & Even Harmonic Cancellation via FLANN</span></h3>
+                    <h3><i class="fa-solid fa-wave-square"></i> <span>Odd &amp; Even Harmonic Cancellation via FLANN</span></h3>
                     <p>Combining $x(n)$, $\sin(\pi x(n))$, and $x^2(n)$ enables a single-layer adaptive filter to cancel both quadratic primary path distortion and soft-clipping speaker harmonics.</p>
                 </div>
 
@@ -1748,7 +1943,7 @@ end</code></pre>
 
                 <div class="learned-card">
                     <h3><i class="fa-solid fa-compass"></i> <span>Leaky FxNLMS Handles Frequency Drift</span></h3>
-                    <p>Following the cross-fade with online Leaky FxNLMS ($\mu = 0.025, \gamma = 10^{-5}$) allows the controller to track tonal frequency variations ($\pm 2–3\text{ Hz}$) outside the offline training grid.</p>
+                    <p>Following the cross-fade with online Leaky FxNLMS ($\mu = 0.025, \gamma = 10^{-5}$) allows the controller to track tonal frequency variations ($\pm 2\text{–}3\text{ Hz}$) outside the offline training grid.</p>
                 </div>
             </div>
         </div>
@@ -1765,11 +1960,30 @@ end</code></pre>
 
         <!-- Footer -->
         <footer>
-            <p>&copy; 2026 James Roberts. Built with HTML & CSS on GitHub Pages.</p>
+            <p>&copy; 2026 James Roberts</p>
+            <p>Lancaster, UK &bull; GitHub Pages</p>
         </footer>
     </div>
 
     <script>
+    // ---------- Sticky Scroll Info Bar & Progress ----------
+    const stickyBar = document.getElementById('sticky-bar');
+    const heroEl = document.getElementById('hero');
+    const progressFill = document.getElementById('scroll-progress-fill');
+
+    function handleScroll() {
+        const scrollY = window.scrollY;
+        const triggerPoint = heroEl.offsetTop + heroEl.offsetHeight - 60;
+        stickyBar.classList.toggle('visible', scrollY > triggerPoint);
+        stickyBar.setAttribute('aria-hidden', scrollY <= triggerPoint);
+
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+        progressFill.style.width = `${pct}%`;
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
     // ---------- VS CODE DARK+ & MATLAB SYNTAX HIGHLIGHTERS ----------
     function highlightPythonVSCode() {
         const el = document.getElementById('code-py');
@@ -1833,24 +2047,22 @@ end</code></pre>
     const ctx = canvas.getContext('2d');
 
     const REGIMES = [
-        { name: 'R1 (80 Hz)',        f0: 80,  isBroadband: false, clsLabel: 'Class 1 (15ms Fade)' },
-        { name: 'R2 (120 Hz)',       f0: 120, isBroadband: false, clsLabel: 'Class 2 (15ms Fade)' },
-        { name: 'R3 (200 Hz)',       f0: 200, isBroadband: false, clsLabel: 'Class 3 (15ms Fade)' },
-        { name: 'R4 (Broadband)',    f0: 0,   isBroadband: true,  clsLabel: 'Class 4 (15ms Fade)' }
+        { name: 'R1 (80 Hz)',     f0: 80,  isBroadband: false, clsLabel: 'Class 1 (15ms)' },
+        { name: 'R2 (120 Hz)',    f0: 120, isBroadband: false, clsLabel: 'Class 2 (15ms)' },
+        { name: 'R3 (200 Hz)',    f0: 200, isBroadband: false, clsLabel: 'Class 3 (15ms)' },
+        { name: 'R4 (Broadband)', f0: 0,   isBroadband: true,  clsLabel: 'Class 4 (15ms)' }
     ];
 
     let activeRegime = 0;
-    let ancMode = 'hybrid'; // 'off' | 'linear' | 'hybrid' | 'unstable'
+    let ancMode = 'hybrid';
     let nonlinPct = 35;
     let phaseErrDeg = 15;
     let phaseTick = 0;
 
-    // 40-second auto-cycle timer
     let autoCycle = false;
     let simSeconds = 0.0;
     let lastFrameTime = performance.now();
 
-    // Web Audio API Synthesizer State
     let audioCtx = null;
     let scriptNode = null;
     let masterGain = null;
@@ -1868,10 +2080,9 @@ end</code></pre>
         const fs = audioCtx.sampleRate;
 
         masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.14; // Safe comfortable listening volume
+        masterGain.gain.value = 0.14;
         masterGain.connect(audioCtx.destination);
 
-        // Real-time DSP sample generator matching multiNoiseSim & HybridFLANNController
         scriptNode = audioCtx.createScriptProcessor(1024, 0, 1);
         scriptNode.onaudioprocess = function(e) {
             const out = e.outputBuffer.getChannelData(0);
@@ -1889,11 +2100,8 @@ end</code></pre>
                     if (audioPhase1 > 2 * Math.PI) audioPhase1 -= 2 * Math.PI;
                     if (audioPhase2 > 2 * Math.PI) audioPhase2 -= 2 * Math.PI;
                     if (audioPhase3 > 2 * Math.PI) audioPhase3 -= 2 * Math.PI;
-
-                    // Fundamental + 2nd harmonic (matching x1, x2, x3 in MATLAB)
                     x = Math.sin(audioPhase1) + 0.3 * Math.sin(audioPhase2);
                 } else {
-                    // 8-tap moving average low-pass filtered white noise + 2.5*tanh(x/2.5)
                     noiseHistory[noiseIdx] = (Math.random() * 2 - 1) * 2.2;
                     noiseIdx = (noiseIdx + 1) & 7;
                     let sum = 0;
@@ -1902,11 +2110,9 @@ end</code></pre>
                     x = 2.5 * Math.tanh(filt / 2.5);
                 }
 
-                // Nonlinear primary path disturbance d(n) = x + alpha*(0.55*x^2 + 0.3*sin(pi*x))
                 const nlTerm = alpha * (0.55 * Math.sin(audioPhase2 || x * 2) + 0.3 * Math.sin(Math.PI * x));
                 const d = x + (reg.isBroadband ? alpha * 0.45 * Math.sin(Math.PI * x) : nlTerm);
 
-                // Anti-noise response y(n) by mode
                 let anti = 0;
                 if (ancMode === 'linear') {
                     const xDelayed = !reg.isBroadband
@@ -1923,7 +2129,6 @@ end</code></pre>
                 }
 
                 const err = d + anti;
-                // Soft limiter u_max = 6.0 scaled for audio card safety
                 out[i] = Math.max(-1.0, Math.min(1.0, err * 0.55));
             }
         };
@@ -2003,13 +2208,13 @@ end</code></pre>
         const marginEl = document.getElementById('out-margin');
         if (margin > 20) {
             marginEl.textContent = `+${margin}° Safe`;
-            marginEl.style.color = '#10b981';
+            marginEl.style.color = '#2e6f40';
         } else if (margin > 0) {
             marginEl.textContent = `+${margin}° Marginal`;
-            marginEl.style.color = '#f59e0b';
+            marginEl.style.color = '#c85a17';
         } else {
             marginEl.textContent = `${margin}° UNSTABLE`;
-            marginEl.style.color = '#f472b6';
+            marginEl.style.color = '#9f1239';
         }
 
         let residualRatio = 1.0;
@@ -2018,33 +2223,33 @@ end</code></pre>
             document.getElementById('out-conv').textContent = 'Bypassed';
             document.getElementById('out-harm').textContent = 'Uncancelled';
             document.getElementById('sim-stab-readout').textContent = 'STABILITY: BYPASSED';
-            document.getElementById('sim-stab-readout').style.color = '#94a3b8';
+            document.getElementById('sim-stab-readout').style.color = '#81786e';
         } else if (ancMode === 'unstable' || phaseErrDeg >= 90) {
             residualRatio = 1.65;
             document.getElementById('out-conv').textContent = 'Diverging';
             document.getElementById('out-harm').textContent = 'Amplified';
             document.getElementById('sim-stab-readout').textContent = 'STABILITY: DIVERGENT (>90°)';
-            document.getElementById('sim-stab-readout').style.color = '#f472b6';
+            document.getElementById('sim-stab-readout').style.color = '#9f1239';
         } else if (ancMode === 'linear') {
             const fundRem = Math.sqrt(Math.max(0.01, 2 - 2 * Math.cos(phiRad)));
             residualRatio = Math.min(1.1, 0.08 * fundRem + alpha * 0.65);
             document.getElementById('out-conv').textContent = '~180 ms (FxLMS)';
-            document.getElementById('out-harm').textContent = 'sin(πx) & x² Remain';
+            document.getElementById('out-harm').textContent = 'NL Remains';
             document.getElementById('sim-stab-readout').textContent = 'STABILITY: LINEAR ONLY';
-            document.getElementById('sim-stab-readout').style.color = '#38bdf8';
+            document.getElementById('sim-stab-readout').style.color = '#9e5f38';
         } else {
             const phaseFactor = Math.sin(phiRad * 0.5);
             residualRatio = Math.max(0.03, 0.04 + 0.35 * phaseFactor + 0.05 * alpha);
             document.getElementById('out-conv').textContent = REGIMES[activeRegime].clsLabel;
-            document.getElementById('out-harm').textContent = 'sin(πx) & x² Cancelled';
+            document.getElementById('out-harm').textContent = 'Cancelled';
             document.getElementById('sim-stab-readout').textContent = 'STABILITY: CONVERGENT';
-            document.getElementById('sim-stab-readout').style.color = '#10b981';
+            document.getElementById('sim-stab-readout').style.color = '#2e6f40';
         }
 
         const attDb = -20 * Math.log10(residualRatio);
         const attEl = document.getElementById('sim-att-readout');
         attEl.textContent = `ATTENUATION: ${attDb >= 0 ? '-' : '+'}${Math.abs(attDb).toFixed(1)} dB`;
-        attEl.style.color = attDb > 10 ? '#10b981' : (attDb > 0 ? '#f59e0b' : '#f472b6');
+        attEl.style.color = attDb > 10 ? '#2e6f40' : (attDb > 0 ? '#c85a17' : '#9f1239');
         document.getElementById('out-rms').textContent = (0.707 * residualRatio).toFixed(3);
     }
 
@@ -2066,8 +2271,8 @@ end</code></pre>
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // Background Grid
-        ctx.strokeStyle = '#131c31';
+        // Warm oscilloscope grid
+        ctx.strokeStyle = 'rgba(226, 221, 211, 0.08)';
         ctx.lineWidth = 1;
         for (let gx = 0; gx < canvas.width; gx += 26) {
             ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();
@@ -2077,7 +2282,7 @@ end</code></pre>
         }
 
         const midY = canvas.height / 2;
-        ctx.strokeStyle = '#26354d';
+        ctx.strokeStyle = 'rgba(226, 221, 211, 0.22)';
         ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(canvas.width, midY); ctx.stroke();
 
         const alpha = nonlinPct / 100.0;
@@ -2085,7 +2290,6 @@ end</code></pre>
         const reg = REGIMES[activeRegime];
         const freqScale = reg.isBroadband ? 1.0 : (reg.f0 / 80.0);
 
-        // Helper for deterministic visual wave per regime
         function evalDisturbance(x) {
             if (!reg.isBroadband) {
                 const t = (x * 0.028 * freqScale) + phaseTick * freqScale;
@@ -2099,7 +2303,7 @@ end</code></pre>
 
         // 1. Primary Disturbance d(n)
         ctx.beginPath();
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+        ctx.strokeStyle = 'rgba(230, 179, 148, 0.45)';
         ctx.lineWidth = 2;
         for (let x = 0; x < canvas.width; x++) {
             const d = evalDisturbance(x);
@@ -2109,9 +2313,10 @@ end</code></pre>
         ctx.stroke();
 
         // 2. Residual Error e(n) = d(n) - y(n)
+        const errColor = (ancMode === 'unstable' || phaseErrDeg >= 90) ? '#fb7185' : '#e87a35';
         ctx.beginPath();
-        ctx.strokeStyle = (ancMode === 'unstable' || phaseErrDeg >= 90) ? '#f472b6' : '#38bdf8';
-        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = errColor;
+        ctx.lineWidth = 2.4;
         for (let x = 0; x < canvas.width; x++) {
             const d = evalDisturbance(x);
             let anti = 0;
@@ -2138,10 +2343,10 @@ end</code></pre>
         ctx.stroke();
 
         // Legend Overlay
-        ctx.font = '11px Fira Code, monospace';
-        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px IBM Plex Mono, monospace';
+        ctx.fillStyle = '#e6b394';
         ctx.fillText(`--- Primary d(n): ${reg.name}`, 14, 22);
-        ctx.fillStyle = (ancMode === 'unstable' || phaseErrDeg >= 90) ? '#f472b6' : '#38bdf8';
+        ctx.fillStyle = errColor;
         ctx.fillText('___ Residual Error Mic e(n)', 14, 40);
 
         phaseTick += 0.05;
