@@ -11,7 +11,7 @@
     <!-- Google Fonts & Font Awesome Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- MathJax for Rendering LaTeX Math Equations -->
@@ -27,20 +27,24 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     
     <style>
-        /* Precision Dark Engineering Palette */
         :root {
-            --bg-color: #0b1120;
-            --card-bg: #162032;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-hover: #0284c7;
-            --emerald: #10b981;
-            --violet: #c084fc;
-            --amber: #f59e0b;
-            --coral: #f472b6;
-            --border: #26354d;
-            --code-bg: #060a13;
+            --bg-color: #f6f4ef;        /* Warm off-white */
+            --surface-bg: #ffffff;      /* Clean card surface */
+            --surface-subtle: #ede9e0;  /* Soft warm stone fill */
+            --text-main: #1f1c19;       /* Deep warm charcoal */
+            --text-muted: #5f5850;      /* Warm stone gray */
+            --text-soft: #81786e;       /* Muted caption gray */
+            --accent: #1b4d3e;          /* Deep forest green */
+            --accent-hover: #13382d;    /* Darker green on hover */
+            --accent-pastel: #a9c7bc;   /* Soft sage pastel */
+            --accent-pastel-ink: #2c5f4e;
+            --accent-tint: #eef5f2;     /* Subtle sage wash */
+            --border: #e2ddd3;          /* Hairline warm border */
+            --border-strong: #cec7b9;
+            --radius: 2px;              /* Crisp sharp corners */
+            --ok: #2e6f40;
+            --ok-tint: #eef5f0;
+            --code-bg: #1e1e1e;         /* VS Code Dark+ Editor */
         }
 
         * {
@@ -54,17 +58,130 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-color);
+            background-image:
+                linear-gradient(to right, rgba(120, 113, 108, 0.055) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(120, 113, 108, 0.055) 1px, transparent 1px);
+            background-size: 32px 32px;
             color: var(--text-main);
             line-height: 1.6;
-            padding: 0 1.5rem;
+            padding: 0 2rem;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
-            max-width: 950px;
+            max-width: 1320px;
             margin: 0 auto;
+        }
+
+        /* Sticky Scroll Info Bar */
+        .sticky-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background-color: rgba(246, 244, 239, 0.94);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-strong);
+            transform: translateY(-100%);
+            opacity: 0;
+            transition: transform 0.24s ease, opacity 0.24s ease;
+            pointer-events: none;
+        }
+
+        .sticky-bar.visible {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .sticky-bar-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0.7rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sticky-id {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.88rem;
+            white-space: nowrap;
+        }
+
+        .sticky-id strong {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .sticky-meta {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-soft);
+            padding-left: 0.75rem;
+            border-left: 1px solid var(--border-strong);
+        }
+
+        .sticky-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            font-size: 0.84rem;
+        }
+
+        .sticky-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+
+        .sticky-links a:hover {
+            color: var(--accent);
+        }
+
+        .sticky-top-btn {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-main);
+            background-color: var(--surface-bg);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            padding: 0.28rem 0.6rem;
+            text-decoration: none;
+        }
+
+        .sticky-top-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .scroll-progress-track {
+            width: 100%;
+            height: 2px;
+            background-color: transparent;
+        }
+
+        .scroll-progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--accent);
+            transition: width 0.08s linear;
+        }
+
+        @media (max-width: 780px) {
+            .sticky-meta { display: none; }
+            .sticky-bar-inner { padding: 0.65rem 1.25rem; }
+            .sticky-links { gap: 0.85rem; font-size: 0.8rem; }
+            body { padding: 0 1.25rem; }
         }
 
         /* Navigation */
@@ -72,25 +189,44 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 2rem 0;
+            padding: 1.75rem 0;
             border-bottom: 1px solid var(--border);
         }
 
         .logo {
             font-weight: 700;
-            font-size: 1.25rem;
-            color: var(--accent);
+            font-size: 1.12rem;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
             text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .logo-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            background-color: var(--text-main);
+            color: #ffffff;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border-radius: var(--radius);
         }
 
         .back-btn {
             color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+            font-weight: 500;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            transition: color 0.2s;
+            transition: color 0.15s;
         }
 
         .back-btn:hover {
@@ -99,125 +235,148 @@
 
         /* Header Badges & Title */
         .project-header {
-            padding: 3rem 0 2rem;
+            padding: 3.5rem 0 2.25rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2.25rem;
         }
 
         .badges {
             display: flex;
-            gap: 0.75rem;
+            gap: 0.5rem;
             align-items: center;
             flex-wrap: wrap;
             margin-bottom: 1rem;
         }
 
         .badge-control {
-            background-color: rgba(56, 189, 248, 0.14);
+            background-color: var(--accent-tint);
             color: var(--accent);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
+            border: 1px solid var(--accent-pastel);
+            padding: 0.22rem 0.65rem;
+            border-radius: var(--radius);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
             font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
         }
 
         .badge-hardware {
-            background-color: rgba(16, 185, 129, 0.14);
-            color: var(--emerald);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
-            font-weight: 600;
+            background-color: var(--surface-bg);
+            color: var(--accent-pastel-ink);
+            border: 1px solid var(--accent-pastel);
+            padding: 0.22rem 0.65rem;
+            border-radius: var(--radius);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 500;
         }
 
         .badge-type {
-            background-color: var(--card-bg);
+            background-color: var(--surface-subtle);
             color: var(--text-muted);
             border: 1px solid var(--border);
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
+            padding: 0.22rem 0.65rem;
+            border-radius: var(--radius);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
         }
 
         .project-header h1 {
-            font-size: 2.25rem;
+            font-size: clamp(2rem, 3.8vw, 2.75rem);
             font-weight: 700;
-            line-height: 1.3;
-            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            margin-bottom: 0.9rem;
+            max-width: 980px;
         }
 
         .project-header p {
             color: var(--text-muted);
-            font-size: 1.08rem;
+            font-size: 1.06rem;
+            max-width: 880px;
         }
 
         /* Key Metrics Banner */
         .metrics-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 1.25rem;
-            margin: 2rem 0;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 0 0 2.25rem;
         }
 
         .metric-card {
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(22, 32, 50, 0.7) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.28);
-            border-radius: 12px;
-            padding: 1.35rem;
+            background-color: var(--surface-bg);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.35rem;
         }
 
         .metric-label {
-            font-size: 0.78rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
             color: var(--accent);
             font-weight: 600;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.3rem;
         }
 
         .metric-value {
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             font-weight: 700;
             color: var(--text-main);
+            letter-spacing: -0.02em;
         }
 
         .metric-sub {
             font-size: 0.82rem;
-            color: var(--text-muted);
+            color: var(--text-soft);
+            margin-top: 0.2rem;
         }
 
         /* Content Sections */
         .section {
-            background-color: var(--card-bg);
+            background-color: var(--surface-bg);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 2rem;
+            border-radius: var(--radius);
+            padding: 2.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        @media (max-width: 640px) {
+            .section { padding: 1.35rem; }
         }
 
         .section h2 {
-            font-size: 1.35rem;
-            margin-bottom: 1.25rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            margin-bottom: 1.15rem;
             color: var(--text-main);
             display: flex;
             align-items: center;
             gap: 0.6rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
         }
 
         .section h2 i {
             color: var(--accent);
+            font-size: 1.05rem;
         }
 
         /* Physical Robot Hero Showcase */
         .hero-hardware-grid {
             display: grid;
-            grid-template-columns: 1.15fr 1fr;
-            gap: 1.75rem;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 2rem;
             align-items: center;
-            margin-top: 0.5rem;
+            margin-top: 0.75rem;
         }
 
-        @media (max-width: 740px) {
+        @media (max-width: 820px) {
             .hero-hardware-grid {
                 grid-template-columns: 1fr;
             }
@@ -225,12 +384,11 @@
 
         .hardware-photo-frame {
             width: 100%;
-            aspect-ratio: 16 / 11;
-            background-color: var(--code-bg);
+            aspect-ratio: 16 / 10;
+            background-color: var(--surface-subtle);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: var(--radius);
             overflow: hidden;
-            position: relative;
         }
 
         .hardware-photo-frame img {
@@ -240,205 +398,25 @@
             display: block;
         }
 
-        /* Interactive Diff-Amp & Mbed Control Simulator */
-        .sim-grid {
-            display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 1.75rem;
-            align-items: start;
-            margin-top: 1.25rem;
-        }
-
-        @media (max-width: 780px) {
-            .sim-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .canvas-box {
-            background-color: var(--code-bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 0.85rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-
-        #robot-track-canvas {
-            width: 100%;
-            height: 310px;
-            border-radius: 6px;
-            background-color: #080d19;
-            display: block;
-        }
-
-        .telemetry-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: rgba(22, 32, 50, 0.85);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 0.55rem 0.85rem;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.75rem;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .sim-controls-box {
-            background-color: rgba(6, 10, 19, 0.65);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.15rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.9rem;
-        }
-
-        .preset-row {
-            display: flex;
-            gap: 0.45rem;
-            flex-wrap: wrap;
-        }
-
-        .preset-btn {
-            background-color: var(--card-bg);
-            color: var(--text-muted);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 0.35rem 0.65rem;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.74rem;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-
-        .preset-btn:hover, .preset-btn.active {
-            border-color: var(--accent);
-            color: var(--accent);
-            background-color: rgba(56, 189, 248, 0.1);
-        }
-
-        .preset-btn.fire-btn {
-            border-color: rgba(245, 158, 11, 0.45);
-            color: var(--amber);
-        }
-
-        .preset-btn.fire-btn:hover {
-            background-color: rgba(245, 158, 11, 0.15);
-            border-color: var(--amber);
-        }
-
-        /* Diff-Amp Voltage Meter Bar */
-        .voltage-meter-wrap {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 0.65rem 0.75rem;
-        }
-
-        .voltage-meter-header {
-            display: flex;
-            justify-content: space-between;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.76rem;
-            margin-bottom: 0.4rem;
-        }
-
-        .voltage-track {
-            width: 100%;
-            height: 10px;
-            background-color: #0b1120;
-            border-radius: 999px;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid #334155;
-        }
-
-        .voltage-target-zone {
-            position: absolute;
-            left: 44%;
-            width: 12%;
-            height: 100%;
-            background-color: rgba(16, 185, 129, 0.35);
-            border-left: 1px solid var(--emerald);
-            border-right: 1px solid var(--emerald);
-        }
-
-        .voltage-marker {
-            position: absolute;
-            top: 0;
-            width: 4px;
-            height: 100%;
-            background-color: var(--accent);
-            transition: left 0.06s linear;
-        }
-
-        .slider-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-        }
-
-        .slider-label-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.82rem;
-        }
-
-        .slider-label-row span:first-child {
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
-        .slider-label-row span:last-child {
-            font-family: 'Fira Code', monospace;
-            color: var(--accent);
-        }
-
-        .sim-controls-box input[type="range"] {
-            width: 100%;
-            accent-color: var(--accent);
-            cursor: pointer;
-        }
-
-        .pwm-readout-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.6rem;
-        }
-
-        .pwm-pill {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 0.45rem 0.65rem;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.75rem;
-            display: flex;
-            justify-content: space-between;
-        }
-
         /* System Block Diagram */
         .block-diagram {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
+            gap: 1.15rem;
             margin-top: 1rem;
         }
 
-        @media (max-width: 720px) {
+        @media (max-width: 820px) {
             .block-diagram {
                 grid-template-columns: 1fr;
             }
         }
 
         .diag-col {
-            background-color: rgba(6, 10, 19, 0.6);
+            background-color: var(--bg-color);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-top: 2px solid var(--accent);
+            border-radius: var(--radius);
             padding: 1.15rem;
             display: flex;
             flex-direction: column;
@@ -446,21 +424,22 @@
         }
 
         .diag-col-title {
-            font-size: 0.8rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: var(--accent);
-            font-weight: 700;
+            font-weight: 600;
             border-bottom: 1px solid var(--border);
-            padding-bottom: 0.4rem;
+            padding-bottom: 0.45rem;
         }
 
         .diag-node {
-            background-color: var(--card-bg);
+            background-color: var(--surface-bg);
             border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 0.75rem;
-            font-size: 0.85rem;
+            border-radius: var(--radius);
+            padding: 0.85rem;
+            font-size: 0.86rem;
             color: var(--text-muted);
         }
 
@@ -471,14 +450,15 @@
         }
 
         .diag-bus {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.72rem;
-            color: var(--emerald);
-            background: rgba(16, 185, 129, 0.12);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-pastel-ink);
+            background: var(--accent-tint);
+            border: 1px solid var(--accent-pastel);
             padding: 2px 6px;
-            border-radius: 4px;
+            border-radius: var(--radius);
             display: inline-block;
-            margin-top: 0.35rem;
+            margin-top: 0.4rem;
         }
 
         /* Interactive Engineering Tabs */
@@ -492,15 +472,15 @@
         }
 
         .eng-tab-btn {
-            background: rgba(6, 10, 19, 0.65);
-            border: 1px solid var(--border);
+            background: var(--bg-color);
+            border: 1px solid var(--border-strong);
             color: var(--text-muted);
-            padding: 0.6rem 1.1rem;
-            font-size: 0.95rem;
+            padding: 0.55rem 1.05rem;
+            font-size: 0.88rem;
             font-weight: 600;
             cursor: pointer;
-            border-radius: 8px;
-            transition: all 0.2s;
+            border-radius: var(--radius);
+            transition: all 0.15s;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
@@ -512,99 +492,95 @@
         }
 
         .eng-tab-btn.active {
-            color: var(--bg-color);
-            background-color: var(--accent);
-            border-color: var(--accent);
+            color: #ffffff;
+            background-color: var(--text-main);
+            border-color: var(--text-main);
         }
 
         .eng-panel {
             display: none;
-            animation: fadeIn 0.25s ease;
         }
 
         .eng-panel.active {
             display: block;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Precision Dark Code Window */
+        /* VS Code Dark+ Code Window */
         .code-window {
             background-color: var(--code-bg);
-            border: 1px solid #1e293b;
-            border-radius: 8px;
+            border: 1px solid #333333;
+            border-radius: var(--radius);
             overflow: hidden;
             margin-top: 1rem;
         }
 
         .code-header {
-            background-color: #162032;
-            padding: 0.65rem 1rem;
-            border-bottom: 1px solid #334155;
+            background-color: #252526;
+            padding: 0.6rem 1rem;
+            border-bottom: 1px solid #3c3c3c;
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-family: 'Fira Code', monospace;
-            font-size: 0.8rem;
-            color: var(--text-main);
+            font-size: 0.78rem;
+            color: #cccccc;
             gap: 1rem;
             flex-wrap: wrap;
         }
 
         .copy-code-btn {
-            background-color: rgba(56, 189, 248, 0.14);
-            color: var(--accent);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            padding: 0.3rem 0.7rem;
-            border-radius: 5px;
+            background-color: #333333;
+            color: #d4d4d4;
+            border: 1px solid #4a4a4a;
+            padding: 0.28rem 0.68rem;
+            border-radius: var(--radius);
             font-family: 'Inter', sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            transition: all 0.2s;
+            transition: all 0.15s;
         }
 
         .copy-code-btn:hover {
             background-color: var(--accent);
-            color: var(--bg-color);
+            border-color: var(--accent);
+            color: #ffffff;
         }
 
         .code-window pre {
             padding: 1.25rem;
-            max-height: 500px;
+            max-height: 520px;
             overflow: auto;
             font-family: 'Fira Code', monospace;
             font-size: 0.8rem;
             line-height: 1.55;
-            color: #e2e8f0;
+            color: #d4d4d4;
+            background-color: var(--code-bg);
         }
 
-        /* Precision Dark Syntax Token Colors */
-        .ino-preproc { color: #c084fc; font-weight: 600; }
-        .ino-type    { color: #38bdf8; font-weight: 600; }
-        .ino-keyword { color: #f472b6; font-weight: 600; }
-        .ino-func    { color: #fbbf24; font-weight: 500; }
-        .ino-const   { color: #2dd4bf; }
-        .ino-string  { color: #34d399; }
-        .ino-number  { color: #fb923c; }
-        .ino-comment { color: #64748b; font-style: italic; }
+        /* VS Code Dark+ Syntax Tokens */
+        .ino-preproc { color: #c586c0; font-weight: 600; }
+        .ino-type    { color: #4ec9b0; font-weight: 600; }
+        .ino-keyword { color: #569cd6; font-weight: 600; }
+        .ino-func    { color: #dcdcaa; }
+        .ino-const   { color: #9cdcfe; }
+        .ino-string  { color: #ce9178; }
+        .ino-number  { color: #b5cea8; }
+        .ino-comment { color: #6a9955; font-style: italic; }
 
         /* Design Split Grid */
         .design-split {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
+            gap: 1.75rem;
             align-items: start;
             margin-top: 0.5rem;
         }
 
-        @media (max-width: 720px) {
+        @media (max-width: 780px) {
             .design-split {
                 grid-template-columns: 1fr;
             }
@@ -619,16 +595,17 @@
 
         .design-list li {
             position: relative;
-            padding-left: 1.5rem;
+            padding-left: 1.25rem;
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 0.94rem;
         }
 
         .design-list li::before {
-            content: "▸";
+            content: "—";
             position: absolute;
             left: 0;
             color: var(--accent);
+            font-weight: 700;
         }
 
         .design-list strong {
@@ -637,9 +614,9 @@
 
         /* Media Card & Image Container */
         .media-card {
-            background-color: rgba(6, 10, 19, 0.7);
+            background-color: var(--bg-color);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: var(--radius);
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -648,7 +625,7 @@
         .media-thumb {
             width: 100%;
             aspect-ratio: 16 / 10;
-            background-color: var(--code-bg);
+            background-color: var(--surface-subtle);
             border-bottom: 1px solid var(--border);
             overflow: hidden;
         }
@@ -661,17 +638,18 @@
         }
 
         .media-info {
-            padding: 1rem;
+            padding: 1.1rem 1.2rem;
         }
 
         .media-info h3 {
-            font-size: 0.95rem;
+            font-size: 0.96rem;
+            font-weight: 700;
             color: var(--text-main);
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.3rem;
         }
 
         .media-info p {
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             color: var(--text-muted);
         }
 
@@ -690,9 +668,13 @@
         }
 
         .spec-table th {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
             color: var(--accent);
             font-weight: 600;
-            background-color: rgba(6, 10, 19, 0.55);
+            background-color: var(--bg-color);
         }
 
         .spec-table td {
@@ -703,97 +685,103 @@
             color: var(--text-main);
         }
 
-        /* Strict 2x2 Software & Skills Grid */
+        .spec-table tr.selected-row {
+            background-color: var(--accent-tint);
+        }
+
+        /* 2x2 Software & Skills Grid */
         .skills-matrix {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 1.25rem;
+            gap: 1.15rem;
             margin-top: 1rem;
         }
 
-        @media (max-width: 680px) {
+        @media (max-width: 720px) {
             .skills-matrix {
                 grid-template-columns: 1fr;
             }
         }
 
         .skill-domain-card {
-            background-color: rgba(6, 10, 19, 0.6);
+            background-color: var(--bg-color);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: var(--radius);
             padding: 1.25rem;
         }
 
         .skill-domain-card h3 {
-            font-size: 1rem;
-            color: var(--accent);
+            font-size: 0.98rem;
+            color: var(--text-main);
             margin-bottom: 0.75rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
+        .skill-domain-card h3 i {
+            color: var(--accent);
+        }
+
         .skill-pill-group {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.45rem;
+            gap: 0.4rem;
         }
 
         .skill-pill {
-            background-color: rgba(56, 189, 248, 0.1);
-            color: var(--text-main);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            font-size: 0.8rem;
-            padding: 0.25rem 0.6rem;
-            border-radius: 5px;
-            font-family: 'Fira Code', monospace;
+            background-color: var(--surface-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 0.76rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: var(--radius);
+            font-family: 'IBM Plex Mono', monospace;
         }
 
         /* Key Engineering Takeaways (6-Card Grid) */
         .learned-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.25rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.15rem;
             margin-top: 1rem;
         }
 
         .learned-card {
-            background-color: rgba(6, 10, 19, 0.6);
+            background-color: var(--bg-color);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: var(--radius);
             padding: 1.25rem;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
-            min-width: 0;
         }
 
         .learned-card h3 {
-            font-size: 1rem;
-            color: var(--accent);
-            margin-bottom: 0.65rem;
+            font-size: 0.98rem;
+            color: var(--text-main);
+            margin-bottom: 0.55rem;
             display: flex;
             align-items: flex-start;
-            gap: 0.6rem;
-            line-height: 1.4;
+            gap: 0.55rem;
+            line-height: 1.38;
         }
 
         .learned-card h3 i {
+            color: var(--accent);
             margin-top: 0.2rem;
             flex-shrink: 0;
         }
 
         .learned-card p {
-            font-size: 0.9rem;
+            font-size: 0.89rem;
             color: var(--text-muted);
-            overflow-wrap: break-word;
-            word-wrap: break-word;
         }
 
         /* Action Buttons */
         .actions {
             display: flex;
-            gap: 1rem;
+            gap: 0.85rem;
             flex-wrap: wrap;
             margin-top: 2rem;
         }
@@ -801,55 +789,91 @@
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.6rem;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            font-weight: 600;
+            gap: 0.55rem;
+            padding: 0.75rem 1.4rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            font-size: 0.92rem;
             text-decoration: none;
-            transition: all 0.2s;
+            transition: all 0.16s;
         }
 
         .btn-primary {
-            background-color: var(--accent);
-            color: var(--bg-color);
+            background-color: var(--text-main);
+            color: #ffffff;
         }
 
         .btn-primary:hover {
-            background-color: var(--accent-hover);
+            background-color: var(--accent);
         }
 
         .btn-secondary {
-            background-color: var(--card-bg);
+            background-color: var(--surface-bg);
             color: var(--text-main);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-strong);
         }
 
         .btn-secondary:hover {
             border-color: var(--accent);
+            color: var(--accent);
         }
 
         /* Footer */
         footer {
-            margin-top: 4rem;
-            padding: 2rem 0;
+            margin-top: 3.5rem;
+            padding: 1.85rem 0 2.5rem;
             border-top: 1px solid var(--border);
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            color: var(--text-soft);
+            font-size: 0.82rem;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        @media (max-width: 600px) {
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
         }
     </style>
 </head>
-<body>
+<body id="top">
+
+    <!-- Sticky Scroll Info Bar -->
+    <div class="sticky-bar" id="sticky-bar" aria-hidden="true">
+        <div class="sticky-bar-inner">
+            <div class="sticky-id">
+                <strong>Rat Mobile (ENG204)</strong>
+                <span class="sticky-meta">James Roberts &bull; STM32 Nucleo-F303RE</span>
+            </div>
+            <div class="sticky-links">
+                <a href="#architecture">Architecture</a>
+                <a href="#deep-dive">Firmware &amp; CAD</a>
+                <a href="projects.html">All Projects</a>
+                <a href="#top" class="sticky-top-btn">Top &uarr;</a>
+            </div>
+        </div>
+        <div class="scroll-progress-track">
+            <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+        </div>
+    </div>
 
     <div class="container">
         <!-- Navigation Bar -->
         <nav>
-            <a href="index.html" class="logo">James Roberts</a>
+            <a href="index.html" class="logo">
+                <span class="logo-mark">JR</span>
+                James Roberts
+            </a>
             <a href="projects.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> All Projects</a>
         </nav>
 
         <!-- Project Header -->
-        <header class="project-header">
+        <header class="project-header" id="hero">
             <div class="badges">
                 <span class="badge-control"><i class="fa-solid fa-wave-square"></i> Analog Signal Conditioning & Mbed C++</span>
                 <span class="badge-hardware"><i class="fa-solid fa-robot"></i> Lancaster University ENGR204</span>
@@ -864,7 +888,7 @@
             <div class="metric-card">
                 <div class="metric-label">Microcontroller</div>
                 <div class="metric-value">Nucleo-F303RE</div>
-                <div class="metric-sub">ARM Mbed OS C++ (`500 Hz` PWM)</div>
+                <div class="metric-sub">ARM Mbed OS C++ (500 Hz PWM)</div>
             </div>
             <div class="metric-card">
                 <div class="metric-label">Optical Sensing</div>
@@ -897,90 +921,15 @@
                         Developed for the ENGR204 robotics challenge at Lancaster University. Leading the <strong>Electronic Design, Assembly & Testing</strong> sub-team alongside Alexander Lonsdale, we integrated custom soldered sensor boards and motor control electronics onto a rigid aluminum chassis engineered by the Mechanical sub-team.
                     </p>
                     <ul class="design-list">
-                        <li><strong>Autonomous Track Navigation:</strong> Tracks a continuous course using an analog LDR differential amplifier, stopping automatically via a front-mounted micro-switch (`killswitch`) at the end wall.</li>
+                        <li><strong>Autonomous Track Navigation:</strong> Tracks a continuous course using an analog LDR differential amplifier, stopping automatically via a front-mounted micro-switch (<code>killswitch</code>) at the end wall.</li>
                         <li><strong>Dual-Zone Projectile Delivery:</strong> Upon wall contact, a servo-actuated release triggers two independently calibrated 3D-printed catapults ("The Rat-O-Pult") into Zone 1 ($0.5\text{ m}$) and Zone 2 ($1.5\text{ m}$).</li>
                     </ul>
                 </div>
             </div>
         </div>
 
-        <!-- Section 1: Interactive Diff-Amp & Mbed Steering Simulator -->
-        <div class="section">
-            <h2><i class="fa-solid fa-sliders"></i> Interactive Diff-Amp & Mbed Steering Simulator</h2>
-            <p style="color: var(--text-muted);">Simulates the exact control logic running on the Nucleo-F303RE: the $7611$ differential amplifier outputs $0.1\text{ V}–3.3\text{ V}$ centered at $1.56\text{ V}$ on the line, driving pulse-width steering intervals (`timeSleep`) until the front bumper `killswitch` triggers the dual-catapult servo.</p>
-
-            <div class="sim-grid">
-                <!-- Live Track & Catapult Canvas -->
-                <div class="canvas-box">
-                    <canvas id="robot-track-canvas" width="520" height="310"></canvas>
-                    
-                    <div class="telemetry-bar">
-                        <span style="color: var(--accent);" id="sim-volt-readout">DIFF-AMP: 1.56 V</span>
-                        <span style="color: var(--amber);" id="sim-state-readout">MODE: STRAIGHT</span>
-                        <span style="color: var(--emerald);" id="sim-timer-readout">TIME: 0.0 s</span>
-                    </div>
-                </div>
-
-                <!-- Control Parameters & Voltage Meter -->
-                <div class="sim-controls-box">
-                    <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">SIMULATION CONTROLS:</div>
-                    <div class="preset-row">
-                        <button class="preset-btn active" onclick="resetSimRun(false)">Restart Course</button>
-                        <button class="preset-btn fire-btn" onclick="jumpToWallAndFire()"><i class="fa-solid fa-bullseye"></i> Test Wall & Catapults</button>
-                    </div>
-
-                    <!-- Live Diff-Amp Output Bar -->
-                    <div class="voltage-meter-wrap">
-                        <div class="voltage-meter-header">
-                            <span style="color: var(--text-muted);">7611 Op-Amp Output (`rec1`)</span>
-                            <span style="color: var(--emerald);" id="meter-volts">1.56 V (Target: 1.55–1.57V)</span>
-                        </div>
-                        <div class="voltage-track">
-                            <div class="voltage-target-zone" title="Target Deadband: 1.55V - 1.57V"></div>
-                            <div class="voltage-marker" id="voltage-marker" style="left: 47.3%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="slider-group">
-                        <div class="slider-label-row">
-                            <span>Motor Duty Cycle (`basePWM`)</span>
-                            <span id="val-pwm">1.00 (100%)</span>
-                        </div>
-                        <input type="range" id="slider-pwm" min="0.50" max="1.00" step="0.05" value="1.00" oninput="updateSimParams()">
-                    </div>
-
-                    <div class="slider-group">
-                        <div class="slider-label-row">
-                            <span>Cycle Pulse Interval (`timeSleep`)</span>
-                            <span id="val-sleep">5 ms</span>
-                        </div>
-                        <input type="range" id="slider-sleep" min="2" max="15" step="1" value="5" oninput="updateSimParams()">
-                    </div>
-
-                    <div class="pwm-readout-grid">
-                        <div class="pwm-pill">
-                            <span style="color: var(--text-muted);">MOTOR A (R):</span>
-                            <span style="color: var(--accent);" id="out-motA">1.00</span>
-                        </div>
-                        <div class="pwm-pill">
-                            <span style="color: var(--text-muted);">MOTOR B (L):</span>
-                            <span style="color: var(--accent);" id="out-motB">1.00</span>
-                        </div>
-                        <div class="pwm-pill">
-                            <span style="color: var(--text-muted);">KILLSWITCH (`A5`):</span>
-                            <span style="color: var(--emerald);" id="out-kill">0 (OPEN)</span>
-                        </div>
-                        <div class="pwm-pill">
-                            <span style="color: var(--text-muted);">SERVO (`D5`):</span>
-                            <span style="color: var(--amber);" id="out-servo">0.20 (ARMED)</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Section 2: Electronic & Mechatronic System Architecture -->
-        <div class="section">
+        <!-- Section 1: Electronic & Mechatronic System Architecture -->
+        <div class="section" id="architecture">
             <h2><i class="fa-solid fa-diagram-project"></i> Electronic & Control System Architecture</h2>
             <p style="color: var(--text-muted);">Signal conditioning, power rail isolation, and actuation topology engineered for the STM32 Nucleo-F303RE.</p>
 
@@ -1003,11 +952,11 @@
                     <div class="diag-col-title"><i class="fa-solid fa-microchip"></i> Processing & Triggers</div>
                     <div class="diag-node">
                         <strong>STM32 Nucleo-F303RE (Mbed OS)</strong>
-                        Samples diff-amp voltage and executes pulsed differential steering loops (`timeSleep = 5 ms`).
+                        Samples diff-amp voltage and executes pulsed differential steering loops (<code>timeSleep = 5 ms</code>).
                         <span class="diag-bus">500 Hz PWM (0.002s Period)</span>
                     </div>
                     <div class="diag-node">
-                        <strong>Front Wall Micro-Switch (`killswitch`)</strong>
+                        <strong>Front Wall Micro-Switch (<code>killswitch</code>)</strong>
                         Hardware contact switch halting drive motors upon reaching the end wall before firing.
                         <span class="diag-bus">AnalogIn A5 Trigger</span>
                     </div>
@@ -1017,20 +966,20 @@
                     <div class="diag-col-title"><i class="fa-solid fa-gears"></i> Drive & Catapult Actuation</div>
                     <div class="diag-node">
                         <strong>L298N Dual H-Bridge Motor Driver</strong>
-                        Drives geared DC wheels (`motorA_PWM D10`, `motorB_PWM D11`) from a $6\text{ V}$ lead-acid battery.
+                        Drives geared DC wheels (<code>motorA_PWM D10</code>, <code>motorB_PWM D11</code>) from a $6\text{ V}$ lead-acid battery.
                         <span class="diag-bus">Star Common Ground</span>
                     </div>
                     <div class="diag-node">
                         <strong>Servo-Triggered Dual Catapults</strong>
-                        Bolted servo (`D5`) rotates from `0.99` to `0.2` after a $1.75\text{ s}$ settle delay to launch both balls.
+                        Bolted servo (<code>D5</code>) rotates from <code>0.99</code> to <code>0.2</code> after a $1.75\text{ s}$ settle delay to launch both balls.
                         <span class="diag-bus">PWM D5 + 4x AA Rail</span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Section 3: Engineering Deep-Dive (Code, Electronics/Optics, Mechanical/Catapult) -->
-        <div class="section">
+        <!-- Section 2: Engineering Deep-Dive (Code, Electronics/Optics, Mechanical/Catapult) -->
+        <div class="section" id="deep-dive">
             <h2><i class="fa-solid fa-layer-group"></i> Engineering Deep-Dive: Firmware, Electronics & Mechanical Design</h2>
             <p style="color: var(--text-muted); margin-bottom: 1.25rem;">Inspect the production Mbed OS C++ firmware, the $7611$ op-amp & ray-traced light shield design, and the SolidWorks chassis & catapult selection matrix.</p>
 
@@ -1130,7 +1079,7 @@ int main()
                             <li><strong>Calibrated Wheatstone Bridge & $7611$ Op-Amp:</strong> Replaced default handbook values with $22\text{ k}\Omega$ bridge resistors, $56\text{ k}\Omega$ input resistors, $100\text{ k}\Omega$ feedback, and $100\text{ }\mu\text{F}$ shunt/bypass capacitors, achieving a clean $0.1\text{ V}–3.3\text{ V}$ swing centered at $1.56\text{ V}$.</li>
                             <li><strong>Soldered Veroboard Reliability:</strong> Transferred the breadboard prototype onto soldered stripboard with dedicated $5\text{ V}$ LED illumination rails ($100\text{ }\Omega$ current limiting) to prevent vibration-induced disconnects.</li>
                             <li><strong>Ray-Traced Optical Light Shield:</strong> Simulated LED reflection angles in an optical ray-tracer to design an angled black foam light shield ($120 \times 32\text{ mm}$) isolating ambient room light from the LDR grooves.</li>
-                            <li><strong>Oscilloscope Grounding & Rail Fix:</strong> Diagnosed a non-responsive L298N driver via oscilloscope probing—resolving it by tying a common ground between the $6\text{ V}$ lead-acid motor battery and the $4\times\text{AA}$ Nucleo supply, and routing power cleanly rather than back-powering `E5V`.</li>
+                            <li><strong>Oscilloscope Grounding & Rail Fix:</strong> Diagnosed a non-responsive L298N driver via oscilloscope probing—resolving it by tying a common ground between the $6\text{ V}$ lead-acid motor battery and the $4\times\text{AA}$ Nucleo supply, and routing power cleanly rather than back-powering <code>E5V</code>.</li>
                         </ul>
                     </div>
                     <div class="media-card">
@@ -1170,7 +1119,7 @@ int main()
             </div>
         </div>
 
-        <!-- Section 4: Firing Mechanism Decision Matrix & Final Trials Table -->
+        <!-- Section 3: Firing Mechanism Decision Matrix & Final Trials Table -->
         <div class="section">
             <h2><i class="fa-solid fa-table-list"></i> Firing Mechanism Decision Matrix & Final Trial Results</h2>
             <p style="color: var(--text-muted);">Weighted engineering trade-off matrix used to down-select the projectile launcher prior to final testing week.</p>
@@ -1196,7 +1145,7 @@ int main()
                         <td>9</td>
                         <td>0.750 (High bore friction)</td>
                     </tr>
-                    <tr style="background-color: rgba(56, 189, 248, 0.08);">
+                    <tr class="selected-row">
                         <td><strong>Elastic Catapult ("Rat-O-Pult")</strong></td>
                         <td><strong>9</strong></td>
                         <td><strong>6</strong></td>
@@ -1245,7 +1194,7 @@ int main()
             </table>
         </div>
 
-        <!-- Section 5: Software Suite & Core Engineering Skills (2x2 Grid) -->
+        <!-- Section 4: Software Suite & Core Engineering Skills (2x2 Grid) -->
         <div class="section">
             <h2><i class="fa-solid fa-toolbox"></i> Software Suite & Core Engineering Skills</h2>
             <p style="color: var(--text-muted); margin-bottom: 1rem;">Cross-disciplinary engineering tools applied across analog electronics, embedded firmware, CAD/CAM fabrication, and ballistic modeling.</p>
@@ -1296,13 +1245,13 @@ int main()
             </div>
         </div>
 
-        <!-- Section 6: Key Engineering Takeaways & Retrospective -->
+        <!-- Section 5: Key Engineering Takeaways & Retrospective -->
         <div class="section">
             <h2><i class="fa-solid fa-lightbulb"></i> Key Engineering Takeaways & Retrospective</h2>
             <div class="learned-grid">
                 <div class="learned-card">
                     <h3><i class="fa-solid fa-bolt"></i> <span>Common Grounding & Rail Integrity</span></h3>
-                    <p>Resolved erratic L298N motor driver behavior using an oscilloscope by tying the $6\text{ V}$ lead-acid battery ground to the Nucleo's battery ground and avoiding back-powering the `E5V` pin.</p>
+                    <p>Resolved erratic L298N motor driver behavior using an oscilloscope by tying the $6\text{ V}$ lead-acid battery ground to the Nucleo's battery ground and avoiding back-powering the <code>E5V</code> pin.</p>
                 </div>
 
                 <div class="learned-card">
@@ -1322,7 +1271,7 @@ int main()
 
                 <div class="learned-card">
                     <h3><i class="fa-solid fa-gauge-high"></i> <span>Reliability-First Control Strategy</span></h3>
-                    <p>Locking in a deterministic pulsed-steering script (`3m 50s` run time) ahead of testing week guaranteed full-track reliability while freeing sub-team capacity to perfect the dual catapults.</p>
+                    <p>Locking in a deterministic pulsed-steering script (<code>3m 50s</code> run time) ahead of testing week guaranteed full-track reliability while freeing sub-team capacity to perfect the dual catapults.</p>
                 </div>
 
                 <div class="learned-card">
@@ -1344,12 +1293,31 @@ int main()
 
         <!-- Footer -->
         <footer>
-            <p>&copy; 2026 James Roberts. Built with HTML & CSS on GitHub Pages.</p>
+            <p>&copy; 2026 James Roberts</p>
+            <p>Lancaster, UK &bull; GitHub Pages</p>
         </footer>
     </div>
 
     <script>
-    // Precision Dark Mbed C++ Syntax Highlighter
+    // ---------- Sticky Scroll Info Bar & Progress ----------
+    const stickyBar = document.getElementById('sticky-bar');
+    const heroEl = document.getElementById('hero');
+    const progressFill = document.getElementById('scroll-progress-fill');
+
+    function handleScroll() {
+        const scrollY = window.scrollY;
+        const triggerPoint = heroEl.offsetTop + heroEl.offsetHeight - 60;
+        stickyBar.classList.toggle('visible', scrollY > triggerPoint);
+        stickyBar.setAttribute('aria-hidden', scrollY <= triggerPoint);
+
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+        progressFill.style.width = `${pct}%`;
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    // VS Code Dark+ Mbed C++ Syntax Highlighter
     function highlightArduinoCode() {
         const codeEl = document.getElementById('firmware-source');
         let text = codeEl.textContent;
@@ -1390,293 +1358,7 @@ int main()
         });
     }
 
-    // ---------- INTERACTIVE RAT MOBILE DIFF-AMP & CATAPULT SIMULATOR ----------
-    const canvas = document.getElementById('robot-track-canvas');
-    const ctx = canvas.getContext('2d');
-
-    let basePWM = 1.00;
-    let timeSleep = 5;
-    let simTime = 0;
-
-    // Open competition course leading to the end barrier wall and Zone 1 & Zone 2 targets
-    const waypoints = [
-        { x: 45,  y: 255 },
-        { x: 145, y: 255 },
-        { x: 185, y: 215 },
-        { x: 185, y: 95  },
-        { x: 235, y: 60  },
-        { x: 315, y: 60  },
-        { x: 350, y: 105 },
-        { x: 350, y: 205 },
-        { x: 385, y: 235 },
-        { x: 425, y: 235 } // End wall position
-    ];
-
-    // Dense interpolated polyline for smooth optical sensor sampling
-    const trackPath = [];
-    for (let i = 0; i < waypoints.length - 1; i++) {
-        const p0 = waypoints[i];
-        const p1 = waypoints[i + 1];
-        const dist = Math.hypot(p1.x - p0.x, p1.y - p0.y);
-        const steps = Math.max(10, Math.floor(dist / 2));
-        for (let s = 0; s < steps; s++) {
-            const t = s / steps;
-            trackPath.push({
-                x: p0.x + (p1.x - p0.x) * t,
-                y: p0.y + (p1.y - p0.y) * t
-            });
-        }
-    }
-
-    let robot = {
-        x: waypoints[0].x,
-        y: waypoints[0].y,
-        angle: 0,
-        stoppedAtWall: false,
-        fireProgress: 0
-    };
-
-    let balls = [];
-
-    function updateSimParams() {
-        basePWM = parseFloat(document.getElementById('slider-pwm').value);
-        timeSleep = parseInt(document.getElementById('slider-sleep').value);
-        document.getElementById('val-pwm').textContent = `${basePWM.toFixed(2)} (${Math.round(basePWM * 100)}%)`;
-        document.getElementById('val-sleep').textContent = `${timeSleep} ms`;
-    }
-
-    function resetSimRun(atWall) {
-        simTime = 0;
-        balls = [];
-        robot.fireProgress = 0;
-        if (atWall) {
-            robot.x = 408;
-            robot.y = 235;
-            robot.angle = 0;
-            robot.stoppedAtWall = true;
-            launchPingPongBalls();
-        } else {
-            robot.x = waypoints[0].x;
-            robot.y = waypoints[0].y;
-            robot.angle = 0;
-            robot.stoppedAtWall = false;
-        }
-    }
-
-    function jumpToWallAndFire() {
-        resetSimRun(true);
-    }
-
-    function launchPingPongBalls() {
-        balls = [
-            { x: robot.x + 8, y: robot.y - 6, vx: 1.35, vy: -2.4, targetX: 462, targetY: 235, color: '#f8fafc', landed: false },
-            { x: robot.x + 8, y: robot.y + 6, vx: 2.15, vy: -3.2, targetX: 498, targetY: 235, color: '#f59e0b', landed: false }
-        ];
-    }
-
-    function stepRobot() {
-        if (robot.stoppedAtWall) {
-            robot.fireProgress = Math.min(1, robot.fireProgress + 0.03);
-            balls.forEach(b => {
-                if (!b.landed) {
-                    b.x += b.vx;
-                    b.y += b.vy;
-                    b.vy += 0.14; // Gravity
-                    if (b.x >= b.targetX) {
-                        b.x = b.targetX;
-                        b.y = b.targetY;
-                        b.landed = true;
-                    }
-                }
-            });
-
-            document.getElementById('sim-volt-readout').textContent = `DIFF-AMP: 1.56 V`;
-            document.getElementById('sim-state-readout').textContent = `MODE: FIRING CATAPULTS`;
-            document.getElementById('sim-state-readout').style.color = '#f59e0b';
-            document.getElementById('out-motA').textContent = '0.00';
-            document.getElementById('out-motB').textContent = '0.00';
-            document.getElementById('out-kill').textContent = '1 (WALL)';
-            document.getElementById('out-kill').style.color = '#f59e0b';
-            document.getElementById('out-servo').textContent = robot.fireProgress < 0.7 ? '0.99 (FIRE)' : '0.20 (DONE)';
-            return;
-        }
-
-        simTime += 0.04;
-
-        // Forward sensor head position
-        const sx = robot.x + Math.cos(robot.angle) * 18;
-        const sy = robot.y + Math.sin(robot.angle) * 18;
-
-        // Find nearest track point ahead of robot to compute signed lateral offset
-        let minDist = 99999;
-        let closestIdx = 0;
-        for (let i = 0; i < trackPath.length; i++) {
-            const d = Math.hypot(sx - trackPath[i].x, sy - trackPath[i].y);
-            if (d < minDist) {
-                minDist = d;
-                closestIdx = i;
-            }
-        }
-
-        const lookIdx = Math.min(trackPath.length - 1, closestIdx + 6);
-        const targetPt = trackPath[lookIdx];
-        const dx = targetPt.x - sx;
-        const dy = targetPt.y - sy;
-
-        // Signed cross-track error mapped to 7611 Diff-Amp voltage (1.56V center)
-        const perpX = -Math.sin(robot.angle);
-        const perpY =  Math.cos(robot.angle);
-        const lateralOffset = dx * perpX + dy * perpY;
-
-        // Map lateral offset into 0.1V - 3.3V range around 1.56V
-        const rec1 = Math.max(0.1, Math.min(3.3, 1.56 - lateralOffset * 0.035));
-
-        let motA = 0, motB = 0, modeLabel = 'STRAIGHT', modeColor = '#10b981';
-
-        if (rec1 > 1.55 && rec1 < 1.57) {
-            motA = basePWM;
-            motB = basePWM;
-            modeLabel = 'STRAIGHT';
-            modeColor = '#10b981';
-        } else if (rec1 >= 1.57) {
-            motA = basePWM;
-            motB = 0;
-            modeLabel = 'LEFT TURN';
-            modeColor = '#38bdf8';
-        } else {
-            motA = 0;
-            motB = basePWM;
-            modeLabel = 'RIGHT TURN';
-            modeColor = '#c084fc';
-        }
-
-        // Differential wheel kinematics scaled by basePWM and cycle interval
-        const pulseScale = 1.65 * (0.75 + (timeSleep / 25));
-        const vR = motA * pulseScale;
-        const vL = motB * pulseScale;
-        const v = (vR + vL) * 0.5;
-        const omega = (vL - vR) / 22.0;
-
-        robot.angle += omega;
-        robot.x += Math.cos(robot.angle) * v;
-        robot.y += Math.sin(robot.angle) * v;
-
-        // Check front wall killswitch contact (x >= 408)
-        if (robot.x >= 408 && Math.abs(robot.y - 235) < 28) {
-            robot.x = 408;
-            robot.stoppedAtWall = true;
-            launchPingPongBalls();
-        }
-
-        // Update UI Telemetry
-        const pct = ((rec1 - 0.1) / 3.2) * 100;
-        document.getElementById('voltage-marker').style.left = `${Math.max(0, Math.min(98, pct))}%`;
-        document.getElementById('meter-volts').textContent = `${rec1.toFixed(2)} V (Target: 1.55–1.57V)`;
-        document.getElementById('sim-volt-readout').textContent = `DIFF-AMP: ${rec1.toFixed(2)} V`;
-        document.getElementById('sim-state-readout').textContent = `MODE: ${modeLabel}`;
-        document.getElementById('sim-state-readout').style.color = modeColor;
-        document.getElementById('sim-timer-readout').textContent = `TIME: ${simTime.toFixed(1)} s`;
-
-        document.getElementById('out-motA').textContent = motA.toFixed(2);
-        document.getElementById('out-motB').textContent = motB.toFixed(2);
-        document.getElementById('out-kill').textContent = '0 (OPEN)';
-        document.getElementById('out-kill').style.color = '#10b981';
-        document.getElementById('out-servo').textContent = '0.20 (ARMED)';
-    }
-
-    function drawSim() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        // Engineering Grid
-        ctx.strokeStyle = '#131c31';
-        ctx.lineWidth = 1;
-        for (let gx = 0; gx < canvas.width; gx += 26) {
-            ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();
-        }
-        for (let gy = 0; gy < canvas.height; gy += 26) {
-            ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke();
-        }
-
-        // Track Surface & Black Line
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-        waypoints.forEach((pt, idx) => {
-            if (idx === 0) ctx.moveTo(pt.x, pt.y);
-            else ctx.lineTo(pt.x, pt.y);
-        });
-        ctx.strokeStyle = '#1e293b';
-        ctx.lineWidth = 22;
-        ctx.stroke();
-
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 4;
-        ctx.stroke();
-
-        // Barrier Wall & Zone 1 / Zone 2 Targets
-        ctx.fillStyle = '#64748b';
-        ctx.fillRect(428, 200, 6, 70);
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '10px Fira Code, monospace';
-        ctx.fillText('WALL', 420, 193);
-
-        // Target Zones
-        ctx.strokeStyle = '#10b981';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(448, 215, 28, 40);
-        ctx.fillStyle = '#10b981';
-        ctx.fillText('Z1', 456, 209);
-
-        ctx.strokeStyle = '#f59e0b';
-        ctx.strokeRect(484, 215, 28, 40);
-        ctx.fillStyle = '#f59e0b';
-        ctx.fillText('Z2', 492, 209);
-
-        // Draw Rat Mobile Aluminum Chassis
-        ctx.save();
-        ctx.translate(robot.x, robot.y);
-        ctx.rotate(robot.angle);
-
-        // Wheels
-        ctx.fillStyle = '#94a3b8';
-        ctx.fillRect(-10, -16, 13, 4);
-        ctx.fillRect(-10,  12, 13, 4);
-
-        // Bent Aluminum Sheet Chassis
-        ctx.fillStyle = '#162032';
-        ctx.strokeStyle = '#cbd5e1';
-        ctx.lineWidth = 1.8;
-        ctx.fillRect(-15, -13, 30, 26);
-        ctx.strokeRect(-15, -13, 30, 26);
-
-        // Dual Rat-O-Pult Arms (Blue/White)
-        ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(-6, -8, 14, 5);
-        ctx.fillRect(-6,  3, 14, 5);
-
-        // Front Foam Light Shield & Micro-Switch
-        ctx.fillStyle = '#10b981';
-        ctx.fillRect(15, -6, 4, 12);
-
-        ctx.restore();
-
-        // Draw Launched Ping-Pong Balls
-        balls.forEach(b => {
-            ctx.beginPath();
-            ctx.arc(b.x, b.y, 4.5, 0, Math.PI * 2);
-            ctx.fillStyle = b.color;
-            ctx.fill();
-        });
-    }
-
-    function loop() {
-        stepRobot();
-        drawSim();
-        requestAnimationFrame(loop);
-    }
-
     highlightArduinoCode();
-    loop();
     </script>
 
 </body>
