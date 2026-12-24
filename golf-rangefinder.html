@@ -11,7 +11,7 @@
     <!-- Google Fonts & Font Awesome Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- MathJax for Rendering LaTeX Math Equations -->
@@ -28,18 +28,25 @@
     
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-hover: #0284c7;
-            --emerald: #34d399;
-            --gold: #f59e0b;
-            --border: #334155;
-            --code-bg: #020617;
+            --bg-color: #f6f4ef;        /* Warm off-white */
+            --surface-bg: #ffffff;      /* Clean card surface */
+            --surface-subtle: #ede9e0;  /* Soft warm stone fill */
+            --text-main: #1f1c19;       /* Deep warm charcoal */
+            --text-muted: #5f5850;      /* Warm stone gray */
+            --text-soft: #81786e;       /* Muted caption gray */
+            --accent: #1b4d3e;          /* Deep forest green */
+            --accent-hover: #13382d;    /* Darker green on hover */
+            --accent-pastel: #a9c7bc;   /* Soft sage pastel */
+            --accent-pastel-ink: #2c5f4e;
+            --accent-tint: #eef5f2;     /* Subtle sage wash */
+            --border: #e2ddd3;          /* Hairline warm border */
+            --border-strong: #cec7b9;
+            --radius: 2px;              /* Crisp sharp corners */
+            --ok: #2e6f40;
+            --ok-tint: #eef5f0;
+            --code-bg: #1e1e1e;         /* VS Code Dark+ Editor */
 
-            /* Masters Theme RGB565 -> Hex Conversions */
+            /* Masters Theme RGB565 -> Hex Conversions (TFT Hardware Screen) */
             --masters-bg: #002410;
             --masters-header: #004818;
             --masters-gold: #e8d810;
@@ -60,17 +67,130 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-color);
+            background-image:
+                linear-gradient(to right, rgba(120, 113, 108, 0.055) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(120, 113, 108, 0.055) 1px, transparent 1px);
+            background-size: 32px 32px;
             color: var(--text-main);
             line-height: 1.6;
-            padding: 0 1.5rem;
+            padding: 0 2rem;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
-            max-width: 950px;
+            max-width: 1320px;
             margin: 0 auto;
+        }
+
+        /* Sticky Scroll Info Bar */
+        .sticky-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background-color: rgba(246, 244, 239, 0.94);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-strong);
+            transform: translateY(-100%);
+            opacity: 0;
+            transition: transform 0.24s ease, opacity 0.24s ease;
+            pointer-events: none;
+        }
+
+        .sticky-bar.visible {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .sticky-bar-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0.7rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sticky-id {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.88rem;
+            white-space: nowrap;
+        }
+
+        .sticky-id strong {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .sticky-meta {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-soft);
+            padding-left: 0.75rem;
+            border-left: 1px solid var(--border-strong);
+        }
+
+        .sticky-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            font-size: 0.84rem;
+        }
+
+        .sticky-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+
+        .sticky-links a:hover {
+            color: var(--accent);
+        }
+
+        .sticky-top-btn {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-main);
+            background-color: var(--surface-bg);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            padding: 0.28rem 0.6rem;
+            text-decoration: none;
+        }
+
+        .sticky-top-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .scroll-progress-track {
+            width: 100%;
+            height: 2px;
+            background-color: transparent;
+        }
+
+        .scroll-progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--accent);
+            transition: width 0.08s linear;
+        }
+
+        @media (max-width: 780px) {
+            .sticky-meta { display: none; }
+            .sticky-bar-inner { padding: 0.65rem 1.25rem; }
+            .sticky-links { gap: 0.85rem; font-size: 0.8rem; }
+            body { padding: 0 1.25rem; }
         }
 
         /* Navigation */
@@ -78,25 +198,44 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 2rem 0;
+            padding: 1.75rem 0;
             border-bottom: 1px solid var(--border);
         }
 
         .logo {
             font-weight: 700;
-            font-size: 1.25rem;
-            color: var(--accent);
+            font-size: 1.12rem;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
             text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .logo-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            background-color: var(--text-main);
+            color: #ffffff;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border-radius: var(--radius);
         }
 
         .back-btn {
             color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+            font-weight: 500;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            transition: color 0.2s;
+            transition: color 0.15s;
         }
 
         .back-btn:hover {
@@ -105,115 +244,137 @@
 
         /* Header Badges & Title */
         .project-header {
-            padding: 3rem 0 2rem;
+            padding: 3.5rem 0 2.25rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2.25rem;
         }
 
         .badges {
             display: flex;
-            gap: 0.75rem;
+            gap: 0.5rem;
             align-items: center;
             flex-wrap: wrap;
             margin-bottom: 1rem;
         }
 
         .badge-hardware {
-            background-color: rgba(56, 189, 248, 0.15);
+            background-color: var(--accent-tint);
             color: var(--accent);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
+            border: 1px solid var(--accent-pastel);
+            padding: 0.22rem 0.65rem;
+            border-radius: var(--radius);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
             font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
         }
 
         .badge-type {
-            background-color: var(--card-bg);
+            background-color: var(--surface-subtle);
             color: var(--text-muted);
             border: 1px solid var(--border);
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
+            padding: 0.22rem 0.65rem;
+            border-radius: var(--radius);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
         }
 
         .project-header h1 {
-            font-size: 2.25rem;
+            font-size: clamp(2rem, 3.8vw, 2.75rem);
             font-weight: 700;
-            line-height: 1.3;
-            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            margin-bottom: 0.9rem;
+            max-width: 980px;
         }
 
         .project-header p {
             color: var(--text-muted);
-            font-size: 1.1rem;
+            font-size: 1.06rem;
+            max-width: 880px;
         }
 
         /* Key Metrics Banner */
         .metrics-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 1.25rem;
-            margin: 2rem 0;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 0 0 2.25rem;
         }
 
         .metric-card {
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(30, 41, 59, 0.5) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            border-radius: 12px;
-            padding: 1.35rem;
+            background-color: var(--surface-bg);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.35rem;
         }
 
         .metric-label {
-            font-size: 0.78rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
             color: var(--accent);
             font-weight: 600;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.3rem;
         }
 
         .metric-value {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             font-weight: 700;
             color: var(--text-main);
+            letter-spacing: -0.02em;
         }
 
         .metric-sub {
             font-size: 0.82rem;
-            color: var(--text-muted);
+            color: var(--text-soft);
+            margin-top: 0.2rem;
         }
 
         /* Content Sections */
         .section {
-            background-color: var(--card-bg);
+            background-color: var(--surface-bg);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 2rem;
+            border-radius: var(--radius);
+            padding: 2.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        @media (max-width: 640px) {
+            .section { padding: 1.35rem; }
         }
 
         .section h2 {
-            font-size: 1.35rem;
-            margin-bottom: 1.25rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            margin-bottom: 1.15rem;
             color: var(--text-main);
             display: flex;
             align-items: center;
             gap: 0.6rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
         }
 
         .section h2 i {
             color: var(--accent);
+            font-size: 1.05rem;
         }
 
         /* Physical Prototype Hero Showcase */
         .hero-hardware-grid {
             display: grid;
-            grid-template-columns: 1.15fr 1fr;
-            gap: 1.75rem;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 2rem;
             align-items: center;
-            margin-top: 0.5rem;
+            margin-top: 0.75rem;
         }
 
-        @media (max-width: 740px) {
+        @media (max-width: 820px) {
             .hero-hardware-grid {
                 grid-template-columns: 1fr;
             }
@@ -221,18 +382,11 @@
 
         .hardware-photo-frame {
             width: 100%;
-            aspect-ratio: 16 / 11;
-            background-color: #020617;
+            aspect-ratio: 16 / 10;
+            background-color: var(--surface-subtle);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: var(--text-muted);
+            border-radius: var(--radius);
             overflow: hidden;
-            position: relative;
         }
 
         .hardware-photo-frame img {
@@ -251,7 +405,7 @@
             margin-top: 1.25rem;
         }
 
-        @media (max-width: 760px) {
+        @media (max-width: 780px) {
             .simulator-layout {
                 grid-template-columns: 1fr;
                 justify-items: center;
@@ -260,21 +414,21 @@
 
         .device-chassis {
             width: 284px;
-            background: linear-gradient(145deg, #1e293b, #0f172a);
-            border: 3px solid #475569;
-            border-radius: 24px;
+            background: linear-gradient(145deg, #2b2926, #1a1816);
+            border: 2px solid #403c37;
+            border-radius: 18px;
             padding: 16px 18px 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+            box-shadow: 0 18px 36px rgba(31, 28, 25, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.08);
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
         .chassis-label {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.65rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.62rem;
             letter-spacing: 0.14em;
-            color: var(--text-muted);
+            color: #a9c7bc;
             margin-bottom: 10px;
             text-transform: uppercase;
         }
@@ -284,8 +438,8 @@
             width: 240px;
             height: 320px;
             background-color: var(--masters-bg);
-            border: 2px solid #020617;
-            border-radius: 4px;
+            border: 2px solid #0e1411;
+            border-radius: 3px;
             position: relative;
             overflow: hidden;
             font-family: 'Inter', sans-serif;
@@ -293,234 +447,101 @@
             box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6);
         }
 
-        /* y: 0..55 Header */
         .tft-header {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 240px;
-            height: 55px;
+            top: 0; left: 0;
+            width: 240px; height: 55px;
             background-color: var(--masters-header);
         }
 
         .tft-course {
             position: absolute;
-            top: 9px;
-            left: 10px;
-            font-size: 11px;
-            font-weight: 700;
+            top: 9px; left: 10px;
+            font-size: 11px; font-weight: 700;
             letter-spacing: 0.03em;
             color: var(--masters-gold);
         }
 
         .tft-sync-badge {
             position: absolute;
-            top: 8px;
-            left: 140px;
-            width: 40px;
-            height: 16px;
+            top: 8px; left: 140px;
+            width: 40px; height: 16px;
             background-color: var(--masters-gold);
             color: var(--masters-header);
             border-radius: 3px;
             font-family: 'Fira Code', monospace;
-            font-size: 9px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            font-size: 9px; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
             opacity: 0;
             transition: opacity 0.12s ease;
         }
 
-        .tft-sync-badge.visible {
-            opacity: 1;
-        }
+        .tft-sync-badge.visible { opacity: 1; }
 
         .tft-hole-par {
             position: absolute;
-            top: 33px;
-            left: 10px;
-            font-size: 12px;
-            font-weight: 400;
+            top: 33px; left: 10px;
+            font-size: 12px; font-weight: 400;
             color: #ffffff;
         }
 
         .tft-gps-bars {
             position: absolute;
-            top: 34px;
-            left: 187px;
-            width: 16px;
-            height: 12px;
-            display: flex;
-            align-items: flex-end;
-            gap: 2px;
+            top: 34px; left: 187px;
+            width: 16px; height: 12px;
+            display: flex; align-items: flex-end; gap: 2px;
         }
 
-        .tft-bar {
-            width: 2px;
-            background-color: var(--masters-gold);
-        }
+        .tft-bar { width: 2px; background-color: var(--masters-gold); }
 
         .tft-gps-label {
             position: absolute;
-            top: 37px;
-            left: 209px;
+            top: 37px; left: 209px;
             font-family: 'Fira Code', monospace;
-            font-size: 8px;
-            font-weight: 700;
+            font-size: 8px; font-weight: 700;
             color: #ffffff;
         }
 
-        /* y: 60..115 Distance & Flag */
         .tft-yds-val {
             position: absolute;
-            top: 66px;
-            left: 7px;
-            font-size: 42px;
-            font-weight: 700;
-            line-height: 1;
+            top: 66px; left: 7px;
+            font-size: 42px; font-weight: 700; line-height: 1;
             color: #ffffff;
             letter-spacing: -0.02em;
         }
 
         .tft-yds-unit {
             position: absolute;
-            top: 84px;
-            left: 122px;
-            font-size: 12px;
-            font-weight: 600;
+            top: 84px; left: 122px;
+            font-size: 12px; font-weight: 600;
             color: var(--masters-gold);
         }
 
-        .tft-flag-svg {
-            position: absolute;
-            top: 60px;
-            left: 178px;
-        }
+        .tft-flag-svg { position: absolute; top: 60px; left: 178px; }
+        .tft-line-125 { position: absolute; top: 125px; left: 0; width: 240px; height: 1px; background-color: var(--masters-grid); }
+        .tft-lbl-brg { position: absolute; top: 130px; left: 15px; font-family: 'Fira Code', monospace; font-size: 8px; font-weight: 700; color: var(--masters-red); }
+        .tft-lbl-hdg { position: absolute; top: 130px; left: 130px; font-family: 'Fira Code', monospace; font-size: 8px; font-weight: 700; color: var(--masters-gold); }
+        .tft-val-brg { position: absolute; top: 143px; left: 15px; font-size: 20px; font-weight: 700; color: #ffffff; }
+        .tft-val-hdg { position: absolute; top: 143px; left: 130px; font-size: 20px; font-weight: 700; color: #ffffff; }
+        .tft-line-175 { position: absolute; top: 175px; left: 0; width: 240px; height: 1px; background-color: var(--masters-grid); }
+        .tft-lbl-target { position: absolute; top: 181px; left: 15px; font-family: 'Fira Code', monospace; font-size: 8px; color: var(--masters-muted); }
+        .tft-compass-svg { position: absolute; top: 182px; left: 82px; }
+        .tft-line-260 { position: absolute; top: 260px; left: 0; width: 240px; height: 1px; background-color: var(--masters-grid); }
 
-        /* y: 125 Gridline */
-        .tft-line-125 {
-            position: absolute;
-            top: 125px;
-            left: 0;
-            width: 240px;
-            height: 1px;
-            background-color: var(--masters-grid);
-        }
-
-        /* y: 130..170 Bearings */
-        .tft-lbl-brg {
-            position: absolute;
-            top: 130px;
-            left: 15px;
-            font-family: 'Fira Code', monospace;
-            font-size: 8px;
-            font-weight: 700;
-            color: var(--masters-red);
-        }
-
-        .tft-lbl-hdg {
-            position: absolute;
-            top: 130px;
-            left: 130px;
-            font-family: 'Fira Code', monospace;
-            font-size: 8px;
-            font-weight: 700;
-            color: var(--masters-gold);
-        }
-
-        .tft-val-brg {
-            position: absolute;
-            top: 143px;
-            left: 15px;
-            font-size: 20px;
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        .tft-val-hdg {
-            position: absolute;
-            top: 143px;
-            left: 130px;
-            font-size: 20px;
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        /* y: 175 Gridline */
-        .tft-line-175 {
-            position: absolute;
-            top: 175px;
-            left: 0;
-            width: 240px;
-            height: 1px;
-            background-color: var(--masters-grid);
-        }
-
-        /* y: 182..255 Compass Dial */
-        .tft-lbl-target {
-            position: absolute;
-            top: 181px;
-            left: 15px;
-            font-family: 'Fira Code', monospace;
-            font-size: 8px;
-            color: var(--masters-muted);
-        }
-
-        .tft-compass-svg {
-            position: absolute;
-            top: 182px;
-            left: 82px;
-        }
-
-        /* y: 260 Gridline */
-        .tft-line-260 {
-            position: absolute;
-            top: 260px;
-            left: 0;
-            width: 240px;
-            height: 1px;
-            background-color: var(--masters-grid);
-        }
-
-        /* y: 267..315 Caddie Recommendation Panel */
         .tft-caddie-panel {
             position: absolute;
-            top: 267px;
-            left: 10px;
-            width: 220px;
-            height: 48px;
+            top: 267px; left: 10px;
+            width: 220px; height: 48px;
             background-color: var(--masters-panel);
             border: 1px solid var(--masters-header);
             padding: 4px 9px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            display: flex; flex-direction: column; justify-content: space-between;
         }
 
-        .tft-caddie-title {
-            font-family: 'Fira Code', monospace;
-            font-size: 8px;
-            font-weight: 700;
-            color: var(--masters-gold);
-            line-height: 1;
-        }
+        .tft-caddie-title { font-family: 'Fira Code', monospace; font-size: 8px; font-weight: 700; color: var(--masters-gold); line-height: 1; }
+        .tft-caddie-turn { font-family: 'Fira Code', monospace; font-size: 8.5px; color: var(--masters-muted); line-height: 1; }
+        .tft-caddie-club { font-size: 12.5px; font-weight: 700; color: #ffffff; line-height: 1.1; }
 
-        .tft-caddie-turn {
-            font-family: 'Fira Code', monospace;
-            font-size: 8.5px;
-            color: var(--masters-muted);
-            line-height: 1;
-        }
-
-        .tft-caddie-club {
-            font-size: 12.5px;
-            font-weight: 700;
-            color: #ffffff;
-            line-height: 1.1;
-        }
-
-        /* Physical Tactile Buttons & Heading Slider */
         .tactile-buttons {
             display: flex;
             gap: 14px;
@@ -528,39 +549,22 @@
         }
 
         .hw-btn {
-            background-color: #334155;
-            color: var(--text-main);
-            border: 2px solid #64748b;
+            background-color: #36332f;
+            color: #f6f4ef;
+            border: 2px solid #57524c;
             border-radius: 50%;
-            width: 48px;
-            height: 48px;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.68rem;
-            font-weight: 700;
+            width: 48px; height: 48px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.68rem; font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 4px 0 #020617;
+            box-shadow: 0 3px 0 #141210;
             transition: transform 0.08s, box-shadow 0.08s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            line-height: 1.1;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1;
         }
 
-        .hw-btn:active {
-            transform: translateY(3px);
-            box-shadow: 0 1px 0 #020617;
-        }
-
-        .hw-btn span {
-            font-size: 0.55rem;
-            color: var(--text-muted);
-        }
-
-        .hw-btn.sync-btn {
-            border-color: var(--masters-gold);
-            color: var(--masters-gold);
-        }
+        .hw-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #141210; }
+        .hw-btn span { font-size: 0.55rem; color: #a9c7bc; }
+        .hw-btn.sync-btn { border-color: var(--masters-gold); color: var(--masters-gold); }
 
         .sim-controls-panel {
             display: flex;
@@ -569,18 +573,19 @@
         }
 
         .heading-slider-box {
-            background-color: rgba(15, 23, 42, 0.7);
+            background-color: var(--bg-color);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1rem 1.25rem;
+            border-left: 3px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 1.1rem 1.25rem;
         }
 
         .heading-slider-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.85rem;
-            margin-bottom: 0.5rem;
+            font-size: 0.88rem;
+            margin-bottom: 0.55rem;
         }
 
         .heading-slider-box input[type="range"] {
@@ -593,63 +598,58 @@
         .block-diagram {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
+            gap: 1.15rem;
             margin-top: 1rem;
         }
 
-        @media (max-width: 720px) {
-            .block-diagram {
-                grid-template-columns: 1fr;
-            }
+        @media (max-width: 820px) {
+            .block-diagram { grid-template-columns: 1fr; }
         }
 
         .diag-col {
-            background-color: rgba(15, 23, 42, 0.65);
+            background-color: var(--bg-color);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-top: 2px solid var(--accent);
+            border-radius: var(--radius);
             padding: 1.15rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
+            display: flex; flex-direction: column; gap: 0.75rem;
         }
 
         .diag-col-title {
-            font-size: 0.8rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: var(--accent);
-            font-weight: 700;
+            font-weight: 600;
             border-bottom: 1px solid var(--border);
-            padding-bottom: 0.4rem;
+            padding-bottom: 0.45rem;
         }
 
         .diag-node {
-            background-color: var(--card-bg);
-            border: 1px solid #475569;
-            border-radius: 6px;
-            padding: 0.75rem;
-            font-size: 0.85rem;
+            background-color: var(--surface-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 0.85rem;
+            font-size: 0.86rem;
             color: var(--text-muted);
         }
 
-        .diag-node strong {
-            display: block;
-            color: var(--text-main);
-            margin-bottom: 0.2rem;
-        }
+        .diag-node strong { display: block; color: var(--text-main); margin-bottom: 0.2rem; }
 
         .diag-bus {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.72rem;
-            color: var(--emerald);
-            background: rgba(16, 185, 129, 0.1);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-pastel-ink);
+            background: var(--accent-tint);
+            border: 1px solid var(--accent-pastel);
             padding: 2px 6px;
-            border-radius: 4px;
+            border-radius: var(--radius);
             display: inline-block;
-            margin-top: 0.35rem;
+            margin-top: 0.4rem;
         }
 
-        /* Interactive Engineering Tabs (Code / PCB / CAD) */
+        /* Interactive Engineering Tabs */
         .eng-tabs {
             display: flex;
             gap: 0.5rem;
@@ -660,87 +660,69 @@
         }
 
         .eng-tab-btn {
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--border);
+            background: var(--bg-color);
+            border: 1px solid var(--border-strong);
             color: var(--text-muted);
-            padding: 0.6rem 1.1rem;
-            font-size: 0.95rem;
+            padding: 0.55rem 1.05rem;
+            font-size: 0.88rem;
             font-weight: 600;
             cursor: pointer;
-            border-radius: 8px;
-            transition: all 0.2s;
+            border-radius: var(--radius);
+            transition: all 0.15s;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
         }
 
-        .eng-tab-btn:hover {
-            color: var(--text-main);
-            border-color: var(--accent);
-        }
+        .eng-tab-btn:hover { color: var(--text-main); border-color: var(--accent); }
+        .eng-tab-btn.active { color: #ffffff; background-color: var(--text-main); border-color: var(--text-main); }
 
-        .eng-tab-btn.active {
-            color: var(--bg-color);
-            background-color: var(--accent);
-            border-color: var(--accent);
-        }
+        .eng-panel { display: none; }
+        .eng-panel.active { display: block; }
 
-        .eng-panel {
-            display: none;
-            animation: fadeIn 0.25s ease;
-        }
-
-        .eng-panel.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Full Source Code Window + Arduino IDE Syntax Highlighting */
+        /* VS Code Dark+ Code Window */
         .code-window {
-            background-color: #0b111e;
-            border: 1px solid var(--border);
-            border-radius: 8px;
+            background-color: var(--code-bg);
+            border: 1px solid #333333;
+            border-radius: var(--radius);
             overflow: hidden;
             margin-top: 1rem;
         }
 
         .code-header {
-            background-color: #006468;
-            padding: 0.65rem 1rem;
-            border-bottom: 1px solid #004f52;
+            background-color: #252526;
+            padding: 0.6rem 1rem;
+            border-bottom: 1px solid #3c3c3c;
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-family: 'Fira Code', monospace;
-            font-size: 0.8rem;
-            color: #ffffff;
+            font-size: 0.78rem;
+            color: #cccccc;
             gap: 1rem;
             flex-wrap: wrap;
         }
 
         .copy-code-btn {
-            background-color: rgba(255, 255, 255, 0.15);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            padding: 0.3rem 0.7rem;
-            border-radius: 5px;
+            background-color: #333333;
+            color: #d4d4d4;
+            border: 1px solid #4a4a4a;
+            padding: 0.28rem 0.68rem;
+            border-radius: var(--radius);
             font-family: 'Inter', sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            transition: all 0.2s;
+            transition: all 0.15s;
         }
 
         .copy-code-btn:hover {
-            background-color: #ffffff;
-            color: #006468;
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
         }
 
         .code-window pre {
@@ -750,32 +732,31 @@
             font-family: 'Fira Code', monospace;
             font-size: 0.8rem;
             line-height: 1.55;
-            color: #e2e8f0;
+            color: #d4d4d4;
+            background-color: var(--code-bg);
         }
 
-        /* Arduino IDE Syntax Token Colors */
-        .ino-preproc { color: #728e00; font-weight: 600; }
-        .ino-type    { color: #00979d; font-weight: 600; }
-        .ino-keyword { color: #728e00; font-weight: 600; }
-        .ino-func    { color: #d35400; font-weight: 500; }
-        .ino-const   { color: #00979d; }
-        .ino-string  { color: #38bdf8; }
-        .ino-number  { color: #f59e0b; }
-        .ino-comment { color: #64748b; font-style: italic; }
+        /* VS Code Dark+ Syntax Tokens */
+        .ino-preproc { color: #c586c0; font-weight: 600; }
+        .ino-type    { color: #4ec9b0; font-weight: 600; }
+        .ino-keyword { color: #569cd6; font-weight: 600; }
+        .ino-func    { color: #dcdcaa; }
+        .ino-const   { color: #9cdcfe; }
+        .ino-string  { color: #ce9178; }
+        .ino-number  { color: #b5cea8; }
+        .ino-comment { color: #6a9955; font-style: italic; }
 
-        /* Design Split Grid (PCB & CAD Panels) */
+        /* Design Split Grid */
         .design-split {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
+            gap: 1.75rem;
             align-items: start;
             margin-top: 0.5rem;
         }
 
-        @media (max-width: 720px) {
-            .design-split {
-                grid-template-columns: 1fr;
-            }
+        @media (max-width: 820px) {
+            .design-split { grid-template-columns: 1fr; }
         }
 
         .cad-left-col {
@@ -788,32 +769,31 @@
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 0.85rem;
+            gap: 0.8rem;
         }
 
         .design-list li {
             position: relative;
-            padding-left: 1.5rem;
+            padding-left: 1.25rem;
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 0.93rem;
         }
 
         .design-list li::before {
-            content: "▸";
+            content: "—";
             position: absolute;
             left: 0;
             color: var(--accent);
+            font-weight: 700;
         }
 
-        .design-list strong {
-            color: var(--text-main);
-        }
+        .design-list strong { color: var(--text-main); }
 
-        /* Media Card & Interactive 3D Exploded STL Viewer */
+        /* Media Card & Clean Studio CAD Viewer */
         .media-card {
-            background-color: rgba(15, 23, 42, 0.7);
+            background-color: var(--bg-color);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: var(--radius);
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -822,7 +802,7 @@
         .media-frame {
             width: 100%;
             aspect-ratio: 16 / 10;
-            background-color: #020617;
+            background-color: var(--surface-subtle);
             border-bottom: 1px solid var(--border);
             overflow: hidden;
             position: relative;
@@ -845,7 +825,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            color: var(--text-muted);
+            color: var(--text-soft);
             padding: 1rem;
             text-align: center;
             font-size: 0.85rem;
@@ -860,10 +840,11 @@
 
         .media-placeholder code {
             color: var(--accent);
-            background: rgba(56, 189, 248, 0.1);
+            background: var(--accent-tint);
+            border: 1px solid var(--accent-pastel);
             padding: 0.15rem 0.45rem;
-            border-radius: 4px;
-            font-size: 0.8rem;
+            border-radius: var(--radius);
+            font-size: 0.76rem;
             margin-top: 0.35rem;
             display: inline-block;
         }
@@ -871,15 +852,13 @@
         #stl-viewer-container {
             width: 100%;
             height: 440px;
-            background-color: #062814;
-            border-bottom: 1px solid var(--border);
+            background: radial-gradient(circle at 50% 42%, #232a27 0%, #141816 100%);
+            border-bottom: 1px solid var(--border-strong);
             position: relative;
             cursor: grab;
         }
 
-        #stl-viewer-container:active {
-            cursor: grabbing;
-        }
+        #stl-viewer-container:active { cursor: grabbing; }
 
         #stl-loading-msg {
             position: absolute;
@@ -888,25 +867,24 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            color: #ffffff;
-            font-size: 0.85rem;
+            color: #d4d4d4;
+            font-size: 0.84rem;
             gap: 0.5rem;
             pointer-events: none;
             text-align: center;
             padding: 1rem;
             z-index: 5;
-            background: rgba(2, 6, 23, 0.65);
+            background: rgba(20, 24, 22, 0.75);
         }
 
         .explode-slider-bar {
             position: absolute;
             bottom: 44px;
-            left: 12px;
-            right: 12px;
+            left: 12px; right: 12px;
             z-index: 10;
-            background: rgba(15, 23, 42, 0.88);
-            border: 1px solid var(--border);
-            border-radius: 6px;
+            background: rgba(20, 24, 22, 0.88);
+            border: 1px solid #3c4641;
+            border-radius: var(--radius);
             padding: 6px 10px;
             display: flex;
             align-items: center;
@@ -915,23 +893,23 @@
         }
 
         .explode-slider-bar span.lbl {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: var(--accent);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: #a9c7bc;
             white-space: nowrap;
         }
 
         .explode-slider-bar input[type="range"] {
             width: 100%;
-            accent-color: var(--accent);
+            accent-color: #a9c7bc;
             cursor: pointer;
         }
 
         .explode-slider-bar span.pct {
-            font-family: 'Fira Code', monospace;
+            font-family: 'IBM Plex Mono', monospace;
             font-size: 0.7rem;
-            color: var(--text-main);
+            color: #f6f4ef;
             width: 34px;
             text-align: right;
         }
@@ -946,15 +924,15 @@
         }
 
         .stl-ctrl-btn {
-            background-color: rgba(15, 23, 42, 0.88);
-            color: var(--text-main);
-            border: 1px solid var(--border);
-            border-radius: 6px;
+            background-color: rgba(20, 24, 22, 0.88);
+            color: #e2e8e5;
+            border: 1px solid #3c4641;
+            border-radius: var(--radius);
             padding: 0.28rem 0.6rem;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.7rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.68rem;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.15s;
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
@@ -962,171 +940,146 @@
         }
 
         .stl-ctrl-btn:hover, .stl-ctrl-btn.active {
-            border-color: var(--accent);
-            color: var(--accent);
+            border-color: #a9c7bc;
+            background-color: #1b4d3e;
+            color: #ffffff;
         }
 
         .stl-hint-badge {
             position: absolute;
-            top: 10px;
-            left: 12px;
-            background-color: rgba(15, 23, 42, 0.82);
-            color: var(--text-muted);
-            border: 1px solid var(--border);
-            border-radius: 5px;
+            top: 10px; left: 12px;
+            background-color: rgba(20, 24, 22, 0.82);
+            color: #a9c7bc;
+            border: 1px solid #3c4641;
+            border-radius: var(--radius);
             padding: 0.2rem 0.55rem;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.68rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.66rem;
             pointer-events: none;
             z-index: 10;
         }
 
-        .media-info {
-            padding: 1rem;
-        }
+        .media-info { padding: 1.05rem 1.2rem; }
+        .media-info h3 { font-size: 0.96rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem; }
+        .media-info p { font-size: 0.85rem; color: var(--text-muted); }
 
-        .media-info h3 {
-            font-size: 0.95rem;
-            color: var(--text-main);
-            margin-bottom: 0.25rem;
-        }
-
-        .media-info p {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        /* Hardware Architecture & Power Tables */
+        /* Spec Table */
         .spec-table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 1rem;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
         }
 
         .spec-table th, .spec-table td {
-            padding: 0.8rem 1rem;
+            padding: 0.75rem 0.95rem;
             text-align: left;
             border-bottom: 1px solid var(--border);
         }
 
         .spec-table th {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
             color: var(--accent);
             font-weight: 600;
-            background-color: rgba(15, 23, 42, 0.5);
+            background-color: var(--bg-color);
         }
 
-        .spec-table td {
-            color: var(--text-muted);
-        }
+        .spec-table td { color: var(--text-muted); }
+        .spec-table td strong { color: var(--text-main); }
+        .spec-table tr.selected-row { background-color: var(--accent-tint); }
 
-        .spec-table td strong {
-            color: var(--text-main);
-        }
-
-        /* Multidisciplinary Skills Matrix (Strict 2x2 Grid) */
+        /* 2x2 Skills Matrix */
         .skills-matrix {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 1.25rem;
+            gap: 1.15rem;
             margin-top: 1rem;
         }
 
-        @media (max-width: 680px) {
-            .skills-matrix {
-                grid-template-columns: 1fr;
-            }
+        @media (max-width: 720px) {
+            .skills-matrix { grid-template-columns: 1fr; }
         }
 
         .skill-domain-card {
-            background-color: rgba(15, 23, 42, 0.6);
+            background-color: var(--bg-color);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: var(--radius);
             padding: 1.25rem;
         }
 
         .skill-domain-card h3 {
-            font-size: 1rem;
-            color: var(--accent);
+            font-size: 0.98rem;
+            color: var(--text-main);
             margin-bottom: 0.75rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
-        .skill-pill-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-        }
+        .skill-domain-card h3 i { color: var(--accent); }
+
+        .skill-pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
         .skill-pill {
-            background-color: rgba(56, 189, 248, 0.1);
-            color: var(--text-main);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            font-size: 0.8rem;
-            padding: 0.25rem 0.6rem;
-            border-radius: 5px;
-            font-family: 'Fira Code', monospace;
+            background-color: var(--surface-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 0.76rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: var(--radius);
+            font-family: 'IBM Plex Mono', monospace;
         }
 
         /* Learned Grid (6 Items) */
         .learned-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.25rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.15rem;
             margin-top: 1rem;
         }
 
         .learned-card {
-            background-color: rgba(15, 23, 42, 0.6);
+            background-color: var(--bg-color);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: var(--radius);
             padding: 1.25rem;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
-            min-width: 0;
         }
 
         .learned-card h3 {
-            font-size: 1rem;
-            color: var(--accent);
-            margin-bottom: 0.65rem;
+            font-size: 0.98rem;
+            color: var(--text-main);
+            margin-bottom: 0.55rem;
             display: flex;
             align-items: flex-start;
-            gap: 0.6rem;
-            line-height: 1.4;
+            gap: 0.55rem;
+            line-height: 1.38;
         }
 
-        .learned-card h3 i {
-            margin-top: 0.2rem;
-            flex-shrink: 0;
-        }
-
-        .learned-card p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            overflow-wrap: break-word;
-            word-wrap: break-word;
-        }
+        .learned-card h3 i { color: var(--accent); margin-top: 0.2rem; flex-shrink: 0; }
+        .learned-card p { font-size: 0.89rem; color: var(--text-muted); }
 
         .offset-code {
             display: inline-block;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.78rem;
-            color: var(--text-main);
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.2);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--accent-pastel-ink);
+            background: var(--accent-tint);
+            border: 1px solid var(--accent-pastel);
             padding: 0.15rem 0.45rem;
-            border-radius: 4px;
-            margin: 0.25rem 0;
+            border-radius: var(--radius);
+            margin: 0.3rem 0;
         }
 
         /* Action Buttons */
         .actions {
             display: flex;
-            gap: 1rem;
+            gap: 0.85rem;
             flex-wrap: wrap;
             margin-top: 2rem;
         }
@@ -1134,55 +1087,73 @@
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.6rem;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            font-weight: 600;
+            gap: 0.55rem;
+            padding: 0.75rem 1.4rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            font-size: 0.92rem;
             text-decoration: none;
-            transition: all 0.2s;
+            transition: all 0.16s;
         }
 
-        .btn-primary {
-            background-color: var(--accent);
-            color: var(--bg-color);
-        }
-
-        .btn-primary:hover {
-            background-color: var(--accent-hover);
-        }
-
-        .btn-secondary {
-            background-color: var(--card-bg);
-            color: var(--text-main);
-            border: 1px solid var(--border);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--accent);
-        }
+        .btn-primary { background-color: var(--text-main); color: #ffffff; }
+        .btn-primary:hover { background-color: var(--accent); }
+        .btn-secondary { background-color: var(--surface-bg); color: var(--text-main); border: 1px solid var(--border-strong); }
+        .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
         /* Footer */
         footer {
-            margin-top: 4rem;
-            padding: 2rem 0;
+            margin-top: 3.5rem;
+            padding: 1.85rem 0 2.5rem;
             border-top: 1px solid var(--border);
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            color: var(--text-soft);
+            font-size: 0.82rem;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        @media (max-width: 600px) {
+            footer { flex-direction: column; text-align: center; }
         }
     </style>
 </head>
-<body>
+<body id="top">
+
+    <!-- Sticky Scroll Info Bar -->
+    <div class="sticky-bar" id="sticky-bar" aria-hidden="true">
+        <div class="sticky-bar-inner">
+            <div class="sticky-id">
+                <strong>Embedded Golf Rangefinder</strong>
+                <span class="sticky-meta">James Roberts &bull; ATmega328P &bull; ST7789V</span>
+            </div>
+            <div class="sticky-links">
+                <a href="#simulator">UI Simulator</a>
+                <a href="#deep-dive">Firmware &amp; CAD</a>
+                <a href="projects.html">All Projects</a>
+                <a href="#top" class="sticky-top-btn">Top &uarr;</a>
+            </div>
+        </div>
+        <div class="scroll-progress-track">
+            <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+        </div>
+    </div>
 
     <div class="container">
         <!-- Navigation Bar -->
         <nav>
-            <a href="index.html" class="logo">James Roberts</a>
+            <a href="index.html" class="logo">
+                <span class="logo-mark">JR</span>
+                James Roberts
+            </a>
             <a href="projects.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> All Projects</a>
         </nav>
 
         <!-- Project Header -->
-        <header class="project-header">
+        <header class="project-header" id="hero">
             <div class="badges">
                 <span class="badge-hardware"><i class="fa-solid fa-microchip"></i> Full-Stack Hardware & Firmware</span>
                 <span class="badge-type">Embedded Systems</span>
@@ -1216,11 +1187,10 @@
             </div>
         </div>
 
-        <!-- Physical Prototype Showcase (Near Top) -->
+        <!-- Physical Prototype Showcase -->
         <div class="section">
             <h2><i class="fa-solid fa-camera"></i> Physical Prototype & Enclosure Build</h2>
             <div class="hero-hardware-grid">
-                <!-- Physical Rangefinder Photo (Matches Cover Card) -->
                 <div class="hardware-photo-frame">
                     <img src="images/rangefinder-physical.jpeg" alt="Assembled Handheld GPS Golf Rangefinder Prototype">
                 </div>
@@ -1239,24 +1209,20 @@
         </div>
 
         <!-- Section 1: Interactive Device UI Simulator -->
-        <div class="section">
+        <div class="section" id="simulator">
             <h2><i class="fa-solid fa-display"></i> Interactive ST7789V Firmware Simulator</h2>
-            <p style="color: var(--text-muted);">A pixel-accurate replica of the device's custom "Masters Theme" UI rendered on the $240 \times 320$ ST7789V display. Cycle through all <strong>18 holes</strong> (`H-` / `H+`) to test distances from $45\text{ yds}$ to $245\text{ yds}$ across every club recommendation, or rotate the heading slider to watch the target needle respond just like the real hardware.</p>
+            <p style="color: var(--text-muted);">A pixel-accurate replica of the device's custom "Masters Theme" UI rendered on the $240 \times 320$ ST7789V display. Cycle through all <strong>18 holes</strong> (<code>H-</code> / <code>H+</code>) to test distances from $45\text{ yds}$ to $245\text{ yds}$ across every club recommendation, or rotate the heading slider to watch the target needle respond just like the real hardware.</p>
 
             <div class="simulator-layout">
                 <!-- Virtual Handheld Hardware -->
                 <div class="device-chassis">
                     <div class="chassis-label">NANO // ST7789V // QMC5883P</div>
                     
-                    <!-- Exact 240x320 TFT Screen -->
                     <div class="st7789-screen">
-                        <!-- Header (y: 0..55) -->
                         <div class="tft-header">
                             <div class="tft-course">AUGUSTA NATIONAL</div>
                             <div class="tft-sync-badge" id="tft-sync">SYNC</div>
                             <div class="tft-hole-par" id="tft-hole-par">HOLE 12   |   PAR 3</div>
-                            
-                            <!-- 4-bar GPS strength indicator -->
                             <div class="tft-gps-bars">
                                 <div class="tft-bar" style="height: 3px;"></div>
                                 <div class="tft-bar" style="height: 6px;"></div>
@@ -1266,7 +1232,6 @@
                             <div class="tft-gps-label">GPS</div>
                         </div>
 
-                        <!-- Distance & Gold Flag (y: 60..115) -->
                         <div class="tft-yds-val" id="tft-yds">155</div>
                         <div class="tft-yds-unit">YDS</div>
 
@@ -1277,16 +1242,12 @@
                         </svg>
 
                         <div class="tft-line-125"></div>
-
-                        <!-- Target Bearing & Heading (y: 130..170) -->
                         <div class="tft-lbl-brg">TARGET BRG</div>
                         <div class="tft-lbl-hdg">YOUR HDG</div>
                         <div class="tft-val-brg" id="tft-brg">0</div>
                         <div class="tft-val-hdg" id="tft-hdg">0</div>
-
                         <div class="tft-line-175"></div>
 
-                        <!-- Compass Dial (Fixed N/E/S/W matching drawCompassLine in C++) -->
                         <div class="tft-lbl-target">TO FIXED TARGET</div>
                         <svg class="tft-compass-svg" width="76" height="76" viewBox="0 0 76 76">
                             <circle cx="38" cy="38" r="25" fill="none" stroke="#084820" stroke-width="1.5"/>
@@ -1294,14 +1255,12 @@
                             <text x="70" y="41" fill="#b8dcb8" font-family="Fira Code, monospace" font-size="8" text-anchor="middle">E</text>
                             <text x="38" y="74" fill="#b8dcb8" font-family="Fira Code, monospace" font-size="8" text-anchor="middle">S</text>
                             <text x="6" y="41" fill="#b8dcb8" font-family="Fira Code, monospace" font-size="8" text-anchor="middle">W</text>
-                            <!-- Dynamic Turn Angle Vector -->
                             <line id="tft-needle" x1="38" y1="38" x2="38" y2="16" stroke="#e8d810" stroke-width="2.2" stroke-linecap="round"/>
                             <circle cx="38" cy="38" r="3" fill="#084820"/>
                         </svg>
 
                         <div class="tft-line-260"></div>
 
-                        <!-- Caddie Recommendation Panel (y: 267..315) -->
                         <div class="tft-caddie-panel">
                             <div class="tft-caddie-title">CADDIE RECOMMENDATION</div>
                             <div class="tft-caddie-turn" id="tft-turn">ON TARGET 0 DEG</div>
@@ -1309,7 +1268,6 @@
                         </div>
                     </div>
 
-                    <!-- Physical Tactile Buttons (D5, A3, D4) -->
                     <div class="tactile-buttons">
                         <button class="hw-btn" onclick="simHoleDown()" title="Pin D5: Hole Down">H-<span>D5</span></button>
                         <button class="hw-btn sync-btn" onclick="simRefresh()" title="Pin A3: Force Sync">SYNC<span>A3</span></button>
@@ -1322,18 +1280,18 @@
                     <div class="heading-slider-box">
                         <div class="heading-slider-header">
                             <strong style="color: var(--accent);"><i class="fa-regular fa-compass"></i> Simulate Magnetometer Heading</strong>
-                            <span style="font-family: 'Fira Code', monospace; color: var(--text-main);" id="slider-hdg-readout">0°</span>
+                            <span style="font-family: 'IBM Plex Mono', monospace; color: var(--text-main);" id="slider-hdg-readout">0°</span>
                         </div>
                         <input type="range" min="0" max="359" value="0" id="hdg-slider" oninput="simSetHeading(this.value)">
-                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem;">Drag to rotate the QMC5883P compass heading relative to the target bearing (`turnAngle = targetBearing - heading`). Cycle Holes 1–18 to test all 10 club recommendations.</p>
+                        <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.4rem;">Drag to rotate the QMC5883P compass heading relative to the target bearing (<code>turnAngle = targetBearing - heading</code>). Cycle Holes 1–18 to test all 10 club recommendations.</p>
                     </div>
 
                     <h3 style="font-size: 1.05rem; color: var(--text-main);">How the Firmware Renders This Frame</h3>
                     <ul class="design-list">
-                        <li><strong>Full 18-Hole Club Range:</strong> Uses the exact 18-hole WGS84 green coordinate array (`courseHoles[18]`) from the firmware, evaluating distances from $45\text{ yds}$ to $245\text{ yds}$ across all 10 club brackets.</li>
-                        <li><strong>Dynamic Vector Navigation:</strong> Computes great-circle distance (`calculateDistanceYards`) and forward azimuth (`calculateTargetBearing`) to rotate the gold needle relative to your forward heading, outputting `TURN LEFT`, `ON TARGET` ($\pm 8^\circ$), or `TURN RIGHT`.</li>
-                        <li><strong>Automated Club Caddie:</strong> Evaluates `getClubRecommendation(yards)` from `DRIVER / 3-WOOD` ($>220\text{ yds}$) through every iron and wedge down to `LOB WEDGE / PUTT` ($\le 60\text{ yds}$).</li>
-                        <li><strong>Flicker-Free Dirty-Rectangle Redraws:</strong> Repaints only the dynamic numeric bounding boxes (`fillRect` over `COLOR_BG`) rather than clearing the full $240 \times 320$ display buffer.</li>
+                        <li><strong>Full 18-Hole Club Range:</strong> Uses the exact 18-hole WGS84 green coordinate array (<code>courseHoles[18]</code>) from the firmware, evaluating distances from $45\text{ yds}$ to $245\text{ yds}$ across all 10 club brackets.</li>
+                        <li><strong>Dynamic Vector Navigation:</strong> Computes great-circle distance (<code>calculateDistanceYards</code>) and forward azimuth (<code>calculateTargetBearing</code>) to rotate the gold needle relative to your forward heading, outputting <code>TURN LEFT</code>, <code>ON TARGET</code> ($\pm 8^\circ$), or <code>TURN RIGHT</code>.</li>
+                        <li><strong>Automated Club Caddie:</strong> Evaluates <code>getClubRecommendation(yards)</code> from <code>DRIVER / 3-WOOD</code> ($>220\text{ yds}$) through every iron and wedge down to <code>LOB WEDGE / PUTT</code> ($\le 60\text{ yds}$).</li>
+                        <li><strong>Flicker-Free Dirty-Rectangle Redraws:</strong> Repaints only the dynamic numeric bounding boxes (<code>fillRect</code> over <code>COLOR_BG</code>) rather than clearing the full $240 \times 320$ display buffer.</li>
                     </ul>
                 </div>
             </div>
@@ -1353,8 +1311,8 @@
                         <span class="diag-bus">5.0V Main / 3.3V Logic</span>
                     </div>
                     <div class="diag-node">
-                        <strong>3x Tactile Switches (`INPUT_PULLUP`)</strong>
-                        Hole Up (`D4`), Hole Down (`D5`), and Sync Refresh (`A3`) with $40\text{ ms}$ debounce.
+                        <strong>3x Tactile Switches (<code>INPUT_PULLUP</code>)</strong>
+                        Hole Up (<code>D4</code>), Hole Down (<code>D5</code>), and Sync Refresh (<code>A3</code>) with $40\text{ ms}$ debounce.
                         <span class="diag-bus">D4 / D5 / A3 GPIO</span>
                     </div>
                 </div>
@@ -1363,7 +1321,7 @@
                     <div class="diag-col-title"><i class="fa-solid fa-microchip"></i> Core Processing</div>
                     <div class="diag-node">
                         <strong>Arduino Nano (ATmega328P)</strong>
-                        Executes spherical trig (`atan2`, `asin`), hard-iron calibration, and UI state updates.
+                        Executes spherical trig (<code>atan2</code>, <code>asin</code>), hard-iron calibration, and UI state updates.
                         <span class="diag-bus">16 MHz AVR Core</span>
                     </div>
                     <div class="diag-node">
@@ -1376,8 +1334,8 @@
                 <div class="diag-col">
                     <div class="diag-col-title"><i class="fa-solid fa-satellite"></i> GNSS & TFT Display</div>
                     <div class="diag-node">
-                        <strong>UART GNSS Receiver (`TinyGPSPlus`)</strong>
-                        Streams NMEA location & satellite count (`getGPSBars` 1–4 signal bars).
+                        <strong>UART GNSS Receiver (<code>TinyGPSPlus</code>)</strong>
+                        Streams NMEA location & satellite count (<code>getGPSBars</code> 1–4 signal bars).
                         <span class="diag-bus">SoftwareSerial (RX D2 / TX D3)</span>
                     </div>
                     <div class="diag-node">
@@ -1390,11 +1348,10 @@
         </div>
 
         <!-- Section 3: Interactive Engineering Deep-Dive (Full Code, PCB, CAD) -->
-        <div class="section">
+        <div class="section" id="deep-dive">
             <h2><i class="fa-solid fa-layer-group"></i> Engineering Deep-Dive: Firmware, PCB & CAD</h2>
             <p style="color: var(--text-muted); margin-bottom: 1.25rem;">Inspect the complete production C++ firmware alongside the PCB layout and interactive 3D exploded SolidWorks assembly.</p>
 
-            <!-- Tab Controls -->
             <div class="eng-tabs">
                 <button class="eng-tab-btn active" onclick="switchEngTab('tab-code', this)">
                     <i class="fa-solid fa-code"></i> Full Embedded C++ Code
@@ -1407,15 +1364,15 @@
                 </button>
             </div>
 
-            <!-- Panel 1: Complete Embedded C++ Code (Arduino IDE Highlighted) -->
+            <!-- Panel 1: Complete Embedded C++ Code (VS Code Dark+ Highlighted) -->
             <div id="tab-code" class="eng-panel active">
                 <p style="color: var(--text-muted); font-size: 0.95rem;">
-                    Complete Arduino C++ source code driving the ST7789V TFT display, `TinyGPSPlus` NMEA parser, `Adafruit_QMC5883P` calibrated compass, spherical Haversine distance/bearing equations, and caddie club selector.
+                    Complete Arduino C++ source code driving the ST7789V TFT display, <code>TinyGPSPlus</code> NMEA parser, <code>Adafruit_QMC5883P</code> calibrated compass, spherical Haversine distance/bearing equations, and caddie club selector.
                 </p>
 
                 <div class="code-window">
                     <div class="code-header">
-                        <span><i class="fa-solid fa-file-code"></i> GolfRangefinder.ino — Arduino IDE Source (365 Lines)</span>
+                        <span><i class="fa-solid fa-file-code"></i> GolfRangefinder.ino — Arduino Source (365 Lines)</span>
                         <button class="copy-code-btn" id="copy-btn" onclick="copyFirmwareCode()">
                             <i class="fa-regular fa-copy"></i> Copy Code
                         </button>
@@ -1935,8 +1892,8 @@ void loop() {
                     <div>
                         <h3 style="font-size: 1.05rem; color: var(--text-main); margin-bottom: 0.75rem;">Circuit Architecture & Layout Strategy</h3>
                         <ul class="design-list">
-                            <li><strong>Multi-Bus Sensor Integration:</strong> Routed dedicated traces for 4-wire hardware SPI (`CS D10`, `DC D7`, `RST D8`), I2C magnetometer telemetry (`QMC5883P` at $50\text{ Hz}$), and `SoftwareSerial` UART (`D2/D3` at $9600\text{ baud}$).</li>
-                            <li><strong>Hard-Iron Magnetic Isolation:</strong> Kept high-current backlight (`D9`) and power traces away from the QMC5883P sensor package, paired with firmware hard-iron offset calibration.</li>
+                            <li><strong>Multi-Bus Sensor Integration:</strong> Routed dedicated traces for 4-wire hardware SPI (<code>CS D10</code>, <code>DC D7</code>, <code>RST D8</code>), I2C magnetometer telemetry (<code>QMC5883P</code> at $50\text{ Hz}$), and <code>SoftwareSerial</code> UART (<code>D2/D3</code> at $9600\text{ baud}$).</li>
+                            <li><strong>Hard-Iron Magnetic Isolation:</strong> Kept high-current backlight (<code>D9</code>) and power traces away from the QMC5883P sensor package, paired with firmware hard-iron offset calibration.</li>
                             <li><strong>Mixed-Voltage Level Shifting:</strong> Integrated resistive voltage dividers to safely step 5V ATmega328P SPI signals down to 3.3V logic for the ST7789V display controller.</li>
                             <li><strong>Power Distribution & BMS:</strong> Routed wide power traces ($20\text{ mil}$) for the TP4056 Li-Ion charger, physical power switch, and decoupling capacitors ($100\text{ nF}$ ceramic + $10\text{ }\mu\text{F}$ bulk) adjacent to IC power pins.</li>
                         </ul>
@@ -1964,14 +1921,13 @@ void loop() {
                         <div>
                             <h3 style="font-size: 1.05rem; color: var(--text-main); margin-bottom: 0.75rem;">SolidWorks Parametric Packaging</h3>
                             <ul class="design-list">
-                                <li><strong>Internal Tolerance Stack-Up:</strong> Modeled exact 3D step assemblies of the 2.0" ST7789V LCD bezel, USB-C charging port cutout, three tactile push-button plungers (`D4`, `D5`, `A3`), and Li-Ion pouch cell clearance.</li>
+                                <li><strong>Internal Tolerance Stack-Up:</strong> Modeled exact 3D step assemblies of the 2.0" ST7789V LCD bezel, USB-C charging port cutout, three tactile push-button plungers (<code>D4</code>, <code>D5</code>, <code>A3</code>), and Li-Ion pouch cell clearance.</li>
                                 <li><strong>Heat-Set Brass Threaded Inserts:</strong> Designed dedicated cylindrical bosses sized for M2.5 knurled brass inserts installed at $210^\circ\text{C}$, enabling repeated disassembly without stripping printed threads.</li>
                                 <li><strong>Compass & GNSS Alignment:</strong> Indexed the QMC5883P PCB mounting bosses orthogonally to the housing centerline (matched to the firmware's $+90^\circ$ alignment shift) with an unobstructed top sky view for the GNSS antenna.</li>
                                 <li><strong>Print Orientation & DFM:</strong> Engineered split-shell mating lips with $0.25\text{ mm}$ radial clearance for support-free FDM printing in PLA.</li>
                             </ul>
                         </div>
 
-                        <!-- Space for Static SolidWorks CAD Render Image -->
                         <div class="media-card">
                             <div class="media-frame">
                                 <img src="images/rangefinder-cad-exploded.png" alt="SolidWorks Full Assembly CAD Render" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -1987,16 +1943,15 @@ void loop() {
                         </div>
                     </div>
 
-                    <!-- Interactive 3D Exploded STL Viewer on Golf Course Backdrop -->
+                    <!-- Interactive 3D Exploded STL Viewer (Clean Technical CAD Studio) -->
                     <div class="media-card">
                         <div id="stl-viewer-container">
                             <span class="stl-hint-badge"><i class="fa-solid fa-rotate"></i> Drag: Orbit • Scroll: Zoom</span>
                             <div id="stl-loading-msg">
-                                <i class="fa-solid fa-spinner fa-spin" style="font-size: 1.5rem; color: var(--accent);"></i>
+                                <i class="fa-solid fa-spinner fa-spin" style="font-size: 1.5rem; color: #a9c7bc;"></i>
                                 <span>Loading 3D SolidWorks Assembly...</span>
                             </div>
                             
-                            <!-- Interactive Exploded View Slider -->
                             <div class="explode-slider-bar">
                                 <span class="lbl">EXPLODE</span>
                                 <input type="range" id="explode-slider" min="0" max="100" value="0">
@@ -2011,7 +1966,7 @@ void loop() {
                         </div>
                         <div class="media-info">
                             <h3>Interactive 3D Exploded Assembly</h3>
-                            <p>Drag the <strong>EXPLODE</strong> slider to separate the red PLA outer shell, ST7789V display, blue PCBs, GNSS module, compass, and Li-Ion battery.</p>
+                            <p>Drag the <strong>EXPLODE</strong> slider to separate the PLA outer shell, ST7789V display, carrier PCBs, GNSS module, compass, and Li-Ion battery.</p>
                         </div>
                     </div>
                 </div>
@@ -2034,7 +1989,7 @@ void loop() {
                 <tbody>
                     <tr>
                         <td><strong>ST7789V 2.0" IPS LCD</strong></td>
-                        <td>Backlight `D9` HIGH + active SPI partial redraws</td>
+                        <td>Backlight <code>D9</code> HIGH + active SPI partial redraws</td>
                         <td>$48\text{ mA}$</td>
                         <td>$43.2\%$</td>
                     </tr>
@@ -2058,11 +2013,11 @@ void loop() {
                     </tr>
                     <tr>
                         <td><strong>Boost Converter & Quiescent</strong></td>
-                        <td>Voltage regulation & `INPUT_PULLUP` losses</td>
+                        <td>Voltage regulation & <code>INPUT_PULLUP</code> losses</td>
                         <td>$5\text{ mA}$</td>
                         <td>$4.5\%$</td>
                     </tr>
-                    <tr style="background-color: rgba(56, 189, 248, 0.08);">
+                    <tr class="selected-row">
                         <td><strong>Total System Draw</strong></td>
                         <td><strong>Estimated Runtime: $(1200 \times 0.85) / 111 \approx 9.2\text{ Hours}$</strong></td>
                         <td><strong>$111\text{ mA}$</strong></td>
@@ -2126,7 +2081,7 @@ void loop() {
             </div>
         </div>
 
-        <!-- Section 6: Critical Engineering Insights (6-Item Balanced Grid) -->
+        <!-- Section 6: Critical Engineering Insights -->
         <div class="section">
             <h2><i class="fa-solid fa-lightbulb"></i> Key Engineering Takeaways</h2>
             <div class="learned-grid">
@@ -2152,7 +2107,7 @@ void loop() {
 
                 <div class="learned-card">
                     <h3><i class="fa-solid fa-satellite"></i> <span>Non-Blocking NMEA Stream Parsing</span></h3>
-                    <p>Continuously polled `gpsSerial.available()` in the main `loop()` so incoming $9600\text{ baud}$ NMEA sentences are never dropped during $50\text{ Hz}$ I2C compass reads or button polling.</p>
+                    <p>Continuously polled <code>gpsSerial.available()</code> in the main <code>loop()</code> so incoming $9600\text{ baud}$ NMEA sentences are never dropped during $50\text{ Hz}$ I2C compass reads or button polling.</p>
                 </div>
 
                 <div class="learned-card">
@@ -2174,20 +2129,36 @@ void loop() {
 
         <!-- Footer -->
         <footer>
-            <p>&copy; 2026 James Roberts. Built with HTML & CSS on GitHub Pages.</p>
+            <p>&copy; 2026 James Roberts</p>
+            <p>Lancaster, UK &bull; GitHub Pages</p>
         </footer>
     </div>
 
     <script>
-    // Arduino IDE Syntax Highlighter for the Firmware Code Block
+    // ---------- Sticky Scroll Info Bar & Progress ----------
+    const stickyBar = document.getElementById('sticky-bar');
+    const heroEl = document.getElementById('hero');
+    const progressFill = document.getElementById('scroll-progress-fill');
+
+    function handleScroll() {
+        const scrollY = window.scrollY;
+        const triggerPoint = heroEl.offsetTop + heroEl.offsetHeight - 60;
+        stickyBar.classList.toggle('visible', scrollY > triggerPoint);
+        stickyBar.setAttribute('aria-hidden', scrollY <= triggerPoint);
+
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+        progressFill.style.width = `${pct}%`;
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    // VS Code Dark+ Syntax Highlighter
     function highlightArduinoCode() {
         const codeEl = document.getElementById('firmware-source');
         let text = codeEl.textContent;
-
-        // Escape HTML characters
         text = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-        // Single-pass tokenizer so comments & strings never collide with keywords
         const tokenRegex = /(\/\/.*$)|("[^"\\]*(?:\\.[^"\\]*)*")|(&lt;[A-Za-z0-9_./]+&gt;)|(^\s*#[a-z]+)|\b(void|int|float|double|bool|char|const|struct)\b|\b(if|else|while|for|return)\b|\b(HIGH|LOW|INPUT_PULLUP|OUTPUT|PI|ST77XX_WHITE|QMC5883P_MODE_CONTINUOUS|QMC5883P_ODR_50HZ|QMC5883P_RANGE_8G)\b|\b(setup|loop|pinMode|digitalRead|digitalWrite|delay|begin|print|println|sin|cos|atan2|sqrt|fabs|round|init|setRotation|fillScreen|fillRect|drawFastHLine|drawFastVLine|fillTriangle|drawRect|fillRoundRect|drawCircle|drawLine|fillCircle|setFont|setTextColor|setCursor|available|encode|read|isValid|value|lat|lng|setMode|setODR|setRange|isDataReady|getRawMagnetic)\b|\b(\d+(?:\.\d+)?|0x[0-9A-Fa-f]+)\b/gm;
 
         text = text.replace(tokenRegex, (match, comment, str, header, preproc, type, kw, constant, func, num) => {
@@ -2206,7 +2177,6 @@ void loop() {
         codeEl.innerHTML = text;
     }
 
-    // Engineering Deep-Dive Tab Switcher
     function switchEngTab(panelId, clickedBtn) {
         document.querySelectorAll('.eng-panel').forEach(panel => panel.classList.remove('active'));
         document.querySelectorAll('.eng-tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -2217,7 +2187,6 @@ void loop() {
         }
     }
 
-    // Copy Clean Firmware Code to Clipboard
     function copyFirmwareCode() {
         const codeText = document.getElementById('firmware-source').textContent;
         navigator.clipboard.writeText(codeText).then(() => {
@@ -2229,29 +2198,28 @@ void loop() {
         });
     }
 
-    // Exact 18-Hole Green Coordinates + Varied Fairway Positions covering ALL 10 Club Brackets (45 yds to 245 yds)
     const courseHoles = [
-        { lat: 54.044854, lon: -2.803088, par: 4, pLat: 54.042710, pLon: -2.803088 }, // Hole 1: ~238 yds -> DRIVER / 3-WOOD
-        { lat: 54.045041, lon: -2.803078, par: 4, pLat: 54.043205, pLon: -2.804120 }, // Hole 2: ~208 yds -> 4-HYBRID / 4-IRON
-        { lat: 54.045191, lon: -2.803395, par: 3, pLat: 54.043650, pLon: -2.802200 }, // Hole 3: ~187 yds -> 5-IRON
-        { lat: 54.044964, lon: -2.803854, par: 5, pLat: 54.043520, pLon: -2.804700 }, // Hole 4: ~171 yds -> 6-IRON
-        { lat: 54.044392, lon: -2.803148, par: 4, pLat: 54.043120, pLon: -2.802100 }, // Hole 5: ~157 yds -> 7-IRON
-        { lat: 54.043930, lon: -2.803945, par: 4, pLat: 54.042810, pLon: -2.804850 }, // Hole 6: ~142 yds -> 8-IRON
-        { lat: 54.043171, lon: -2.803174, par: 3, pLat: 54.042150, pLon: -2.802300 }, // Hole 7: ~128 yds -> 9-IRON
-        { lat: 54.043545, lon: -2.802070, par: 5, pLat: 54.042650, pLon: -2.802700 }, // Hole 8: ~108 yds -> PITCHING WEDGE
-        { lat: 54.043189, lon: -2.804043, par: 4, pLat: 54.042550, pLon: -2.803400 }, // Hole 9: ~82 yds  -> GAP / SAND WEDGE
-        { lat: 54.045239, lon: -2.801687, par: 4, pLat: 54.044880, pLon: -2.801980 }, // Hole 10: ~45 yds -> LOB WEDGE / PUTT
-        { lat: 54.046266, lon: -2.801508, par: 4, pLat: 54.044120, pLon: -2.800500 }, // Hole 11: ~245 yds -> DRIVER / 3-WOOD
-        { lat: 54.048097, lon: -2.806541, par: 3, pLat: 54.046700, pLon: -2.806541 }, // Hole 12: ~155 yds -> 7-IRON
-        { lat: 54.044841, lon: -2.805492, par: 5, pLat: 54.043100, pLon: -2.806200 }, // Hole 13: ~198 yds -> 4-HYBRID / 4-IRON
-        { lat: 54.044874, lon: -2.803439, par: 4, pLat: 54.043550, pLon: -2.802500 }, // Hole 14: ~161 yds -> 7-IRON
-        { lat: 54.044594, lon: -2.802670, par: 5, pLat: 54.043400, pLon: -2.803300 }, // Hole 15: ~140 yds -> 8-IRON
-        { lat: 54.045257, lon: -2.802696, par: 3, pLat: 54.044350, pLon: -2.802100 }, // Hole 16: ~110 yds -> PITCHING WEDGE
-        { lat: 54.045562, lon: -2.803126, par: 4, pLat: 54.044900, pLon: -2.803600 }, // Hole 17: ~80 yds  -> GAP / SAND WEDGE
-        { lat: 54.046074, lon: -2.799906, par: 4, pLat: 54.045650, pLon: -2.799650 }  // Hole 18: ~50 yds  -> LOB WEDGE / PUTT
+        { lat: 54.044854, lon: -2.803088, par: 4, pLat: 54.042710, pLon: -2.803088 },
+        { lat: 54.045041, lon: -2.803078, par: 4, pLat: 54.043205, pLon: -2.804120 },
+        { lat: 54.045191, lon: -2.803395, par: 3, pLat: 54.043650, pLon: -2.802200 },
+        { lat: 54.044964, lon: -2.803854, par: 5, pLat: 54.043520, pLon: -2.804700 },
+        { lat: 54.044392, lon: -2.803148, par: 4, pLat: 54.043120, pLon: -2.802100 },
+        { lat: 54.043930, lon: -2.803945, par: 4, pLat: 54.042810, pLon: -2.804850 },
+        { lat: 54.043171, lon: -2.803174, par: 3, pLat: 54.042150, pLon: -2.802300 },
+        { lat: 54.043545, lon: -2.802070, par: 5, pLat: 54.042650, pLon: -2.802700 },
+        { lat: 54.043189, lon: -2.804043, par: 4, pLat: 54.042550, pLon: -2.803400 },
+        { lat: 54.045239, lon: -2.801687, par: 4, pLat: 54.044880, pLon: -2.801980 },
+        { lat: 54.046266, lon: -2.801508, par: 4, pLat: 54.044120, pLon: -2.800500 },
+        { lat: 54.048097, lon: -2.806541, par: 3, pLat: 54.046700, pLon: -2.806541 },
+        { lat: 54.044841, lon: -2.805492, par: 5, pLat: 54.043100, pLon: -2.806200 },
+        { lat: 54.044874, lon: -2.803439, par: 4, pLat: 54.043550, pLon: -2.802500 },
+        { lat: 54.044594, lon: -2.802670, par: 5, pLat: 54.043400, pLon: -2.803300 },
+        { lat: 54.045257, lon: -2.802696, par: 3, pLat: 54.044350, pLon: -2.802100 },
+        { lat: 54.045562, lon: -2.803126, par: 4, pLat: 54.044900, pLon: -2.803600 },
+        { lat: 54.046074, lon: -2.799906, par: 4, pLat: 54.045650, pLon: -2.799650 }
     ];
 
-    let simCurrentHole = 12; // Matches int currentHole = 12; in C++
+    let simCurrentHole = 12;
     let simHeading = 0;
 
     function degToRad(deg) { return deg * Math.PI / 180.0; }
@@ -2308,7 +2276,6 @@ void loop() {
             turnDir = turnAngle > 0 ? "TURN RIGHT" : "TURN LEFT";
         }
 
-        // Update Header & Readouts
         document.getElementById('tft-hole-par').textContent = `HOLE ${simCurrentHole}   |   PAR ${holeObj.par}`;
         document.getElementById('tft-yds').textContent = distYds;
         document.getElementById('tft-brg').textContent = brg;
@@ -2316,7 +2283,6 @@ void loop() {
         document.getElementById('tft-turn').textContent = `${turnDir} ${Math.round(Math.abs(turnAngle))} DEG`;
         document.getElementById('tft-club').textContent = getClubRecommendation(distYds);
 
-        // Rotate Target Needle (Exact drawCompassLine logic from GolfCode.txt)
         const angleRad = degToRad(turnAngle - 90.0);
         const edgeX = 38 + 22 * Math.cos(angleRad);
         const edgeY = 38 + 22 * Math.sin(angleRad);
@@ -2356,12 +2322,11 @@ void loop() {
         updateSimulator();
     }
 
-    // Initialize Simulator & Arduino IDE Syntax Highlighting
     highlightArduinoCode();
     updateSimulator();
     </script>
 
-    <!-- Three.js Multi-Part Exploded STL Assembly Loader with Golf Course Scene -->
+    <!-- Three.js Multi-Part Exploded STL Assembly Loader (Neutral CAD Studio Environment) -->
     <script type="module">
         import * as THREE from 'https://esm.sh/three@0.160.0';
         import { STLLoader } from 'https://esm.sh/three@0.160.0/examples/jsm/loaders/STLLoader.js';
@@ -2373,124 +2338,59 @@ void loop() {
         const explodePct = document.getElementById('explode-pct');
 
         const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x141816, 0.0012);
 
-        // Procedural Golf Course Sky Gradient Texture
-        const skyCanvas = document.createElement('canvas');
-        skyCanvas.width = 32;
-        skyCanvas.height = 512;
-        const skyCtx = skyCanvas.getContext('2d');
-        const skyGrad = skyCtx.createLinearGradient(0, 0, 0, 512);
-        skyGrad.addColorStop(0.0,  '#0c4a6e'); // Deep blue zenith
-        skyGrad.addColorStop(0.45, '#38bdf8'); // Crisp daylight sky
-        skyGrad.addColorStop(0.68, '#bae6fd'); // Soft horizon haze
-        skyGrad.addColorStop(0.74, '#15803d'); // Distant fairway tree line
-        skyGrad.addColorStop(1.0,  '#052e16'); // Rich Augusta green turf
-        skyCtx.fillStyle = skyGrad;
-        skyCtx.fillRect(0, 0, 32, 512);
-        scene.background = new THREE.CanvasTexture(skyCanvas);
-        scene.fog = new THREE.FogExp2(0x14532d, 0.00055);
-
-        const camera = new THREE.PerspectiveCamera(45, 16 / 10, 0.1, 8000);
-        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        const camera = new THREE.PerspectiveCamera(42, 16 / 10, 0.1, 8000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         container.appendChild(renderer.domElement);
 
-        // Daylight Sun & Sky Hemisphere Lighting
-        scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x14532d, 0.95));
-        
-        const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.35);
-        sunLight.position.set(160, 260, 220);
-        scene.add(sunLight);
+        // Clean Neutral CAD Studio Lighting
+        scene.add(new THREE.HemisphereLight(0xf6f4ef, 0x1e2421, 0.85));
 
-        const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.55);
-        fillLight.position.set(-180, -80, -140);
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+        keyLight.position.set(160, 240, 220);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0xa9c7bc, 0.6);
+        rimLight.position.set(-180, 120, -160);
+        scene.add(rimLight);
+
+        const fillLight = new THREE.DirectionalLight(0xd4d4d4, 0.35);
+        fillLight.position.set(-120, -100, 120);
         scene.add(fillLight);
 
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
         controls.dampingFactor = 0.06;
         controls.autoRotate = true;
-        controls.autoRotateSpeed = 1.1;
+        controls.autoRotateSpeed = 0.9;
 
-        // Golf Course Environment Group (Scaled dynamically to match STL dimensions)
-        const courseGroup = new THREE.Group();
-        scene.add(courseGroup);
+        // Subtle Engineering Reference Grid Floor
+        const studioGridGroup = new THREE.Group();
+        const gridHelper = new THREE.GridHelper(600, 30, 0x3b4d45, 0x222926);
+        studioGridGroup.add(gridHelper);
+        scene.add(studioGridGroup);
 
-        // Striped Fairway Canvas Texture
-        const turfCanvas = document.createElement('canvas');
-        turfCanvas.width = 256;
-        turfCanvas.height = 256;
-        const turfCtx = turfCanvas.getContext('2d');
-        turfCtx.fillStyle = '#15803d';
-        turfCtx.fillRect(0, 0, 256, 256);
-        turfCtx.fillStyle = '#16a34a';
-        for (let i = 0; i < 256; i += 32) {
-            turfCtx.fillRect(0, i, 256, 16);
-        }
-        const turfTex = new THREE.CanvasTexture(turfCanvas);
-        turfTex.wrapS = THREE.RepeatWrapping;
-        turfTex.wrapT = THREE.RepeatWrapping;
-        turfTex.repeat.set(24, 24);
-
-        const fairwayPlane = new THREE.Mesh(
-            new THREE.CircleGeometry(1800, 64),
-            new THREE.MeshStandardMaterial({ map: turfTex, roughness: 0.9 })
-        );
-        fairwayPlane.rotation.x = -Math.PI / 2;
-        courseGroup.add(fairwayPlane);
-
-        // Elevated Putting Green + Pin & Flag in Background
-        const puttingGreen = new THREE.Mesh(
-            new THREE.CircleGeometry(140, 48),
-            new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.75 })
-        );
-        puttingGreen.rotation.x = -Math.PI / 2;
-        puttingGreen.position.set(160, 1.5, -360);
-        courseGroup.add(puttingGreen);
-
-        const sandBunker = new THREE.Mesh(
-            new THREE.CircleGeometry(45, 32),
-            new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.95 })
-        );
-        sandBunker.rotation.x = -Math.PI / 2;
-        sandBunker.scale.set(1.5, 0.7, 1);
-        sandBunker.position.set(55, 1.0, -310);
-        courseGroup.add(sandBunker);
-
-        const flagPole = new THREE.Mesh(
-            new THREE.CylinderGeometry(1.2, 1.2, 75, 12),
-            new THREE.MeshStandardMaterial({ color: 0xffffff })
-        );
-        flagPole.position.set(160, 39, -360);
-        courseGroup.add(flagPole);
-
-        const flagCloth = new THREE.Mesh(
-            new THREE.ConeGeometry(10, 22, 4),
-            new THREE.MeshStandardMaterial({ color: 0xe8d810 })
-        );
-        flagCloth.rotation.z = -Math.PI / 2;
-        flagCloth.position.set(171, 70, -360);
-        courseGroup.add(flagCloth);
-
-        // Master Assembly Group: Stand vertically upright in portrait orientation with front face (+Y in SolidWorks) facing camera (+Z)
+        // Master Assembly Group
         const assemblyGroup = new THREE.Group();
         assemblyGroup.rotation.set(0, Math.PI / 2, Math.PI / 2);
         scene.add(assemblyGroup);
 
-        // 12 STL Components: Real-life red PLA enclosure, blue PCBs, black buttons, and front-to-back explosion along SolidWorks Y
+        // Realistic Engineering Materials for the 12 STL Components
         const assemblyParts = [
-            { file: 'ScreenCover.STL',  color: 0xdc2626, offset: [0, 65, 0] },   // Red PLA Screen Bezel
-            { file: 'TopOfCase.STL',    color: 0xdc2626, offset: [0, 42, 0] },   // Red PLA Top Shell
-            { file: 'Buttons.STL',      color: 0x1e293b, offset: [0, 30, 0] },   // Matte Black Tactile Buttons
-            { file: 'Screen.STL',       color: 0x0f172a, offset: [0, 20, 0] },   // ST7789V 2.0" IPS Display
-            { file: 'SupportBar1.STL',  color: 0x94a3b8, offset: [-16, 12, 0] }, // Screen Support Bar L
-            { file: 'SupportBar2.STL',  color: 0x94a3b8, offset: [16, 12, 0] },  // Screen Support Bar R
-            { file: 'GPSAntenna.STL',   color: 0xd97706, offset: [0, 12, 0] },   // Ceramic GPS Patch Antenna
-            { file: 'GPSBoard.STL',     color: 0x1d4ed8, offset: [0, 4, 0] },    // Blue GNSS Module PCB
-            { file: 'Compass.STL',      color: 0x1d4ed8, offset: [0, 4, 0] },    // Blue QMC5883P Compass PCB
-            { file: 'PCB.STL',          color: 0x1d4ed8, offset: [0, -8, 0] },   // Blue Custom Main Carrier PCB
-            { file: 'Battery.STL',      color: 0x475569, offset: [0, -24, 0] },  // 1200mAh Li-Ion Pouch Cell
-            { file: 'BottomOfCase.STL', color: 0xdc2626, offset: [0, -45, 0] }   // Red PLA Bottom Shell
+            { file: 'ScreenCover.STL',  color: 0xa62c2b, rough: 0.45, metal: 0.12, offset: [0, 65, 0] },   // Matte Crimson PLA Bezel
+            { file: 'TopOfCase.STL',    color: 0xa62c2b, rough: 0.48, metal: 0.12, offset: [0, 42, 0] },   // Matte Crimson PLA Top Shell
+            { file: 'Buttons.STL',      color: 0x262928, rough: 0.52, metal: 0.15, offset: [0, 30, 0] },   // Anodized / Matte Black Buttons
+            { file: 'Screen.STL',       color: 0x111514, rough: 0.18, metal: 0.35, offset: [0, 20, 0] },   // ST7789V Gloss Glass Display
+            { file: 'SupportBar1.STL',  color: 0x9ca3af, rough: 0.32, metal: 0.72, offset: [-16, 12, 0] }, // Brushed Aluminum Bar L
+            { file: 'SupportBar2.STL',  color: 0x9ca3af, rough: 0.32, metal: 0.72, offset: [16, 12, 0] },  // Brushed Aluminum Bar R
+            { file: 'GPSAntenna.STL',   color: 0xc28a38, rough: 0.35, metal: 0.45, offset: [0, 12, 0] },   // Ceramic GPS Patch Antenna
+            { file: 'GPSBoard.STL',     color: 0x1e4e68, rough: 0.42, metal: 0.25, offset: [0, 4, 0] },    // Solder-Mask Blue GNSS PCB
+            { file: 'Compass.STL',      color: 0x1e4e68, rough: 0.42, metal: 0.25, offset: [0, 4, 0] },    // Solder-Mask Blue Compass PCB
+            { file: 'PCB.STL',          color: 0x1b4d3e, rough: 0.42, metal: 0.25, offset: [0, -8, 0] },   // Deep Green Main Carrier PCB
+            { file: 'Battery.STL',      color: 0x6b7280, rough: 0.28, metal: 0.65, offset: [0, -24, 0] },  // Foil Li-Ion Pouch Cell
+            { file: 'BottomOfCase.STL', color: 0xa62c2b, rough: 0.48, metal: 0.12, offset: [0, -45, 0] }   // Matte Crimson PLA Bottom Shell
         ];
 
         const loader = new STLLoader();
@@ -2505,8 +2405,8 @@ void loop() {
                         geometry.computeVertexNormals();
                         const material = new THREE.MeshStandardMaterial({
                             color: part.color,
-                            metalness: 0.22,
-                            roughness: 0.42
+                            metalness: part.metal,
+                            roughness: part.rough
                         });
                         const mesh = new THREE.Mesh(geometry, material);
                         mesh.userData.explodeOffset = new THREE.Vector3(...part.offset);
@@ -2521,31 +2421,26 @@ void loop() {
         ).then(() => {
             if (loadedMeshes.length === 0) {
                 loadingMsg.innerHTML = `
-                    <i class="fa-solid fa-cube" style="font-size: 1.75rem; color: var(--accent);"></i>
-                    <span>Add your 12 STL files to:<br><code style="color: var(--accent);">models/</code></span>
+                    <i class="fa-solid fa-cube" style="font-size: 1.75rem; color: #a9c7bc;"></i>
+                    <span>Add your 12 STL files to:<br><code style="color: #a9c7bc;">models/</code></span>
                 `;
                 return;
             }
 
-            // Center the entire assembled model at the origin
             const box = new THREE.Box3().setFromObject(assemblyGroup);
             const center = box.getCenter(new THREE.Vector3());
             const size = box.getSize(new THREE.Vector3());
             assemblyGroup.position.sub(center);
 
             const maxDim = Math.max(size.x, size.y, size.z) || 80;
-
-            // Place the golf course turf cleanly beneath the vertical rangefinder
-            const courseScale = maxDim / 150;
-            courseGroup.scale.setScalar(courseScale);
-            courseGroup.position.y = -size.y * 0.65;
+            studioGridGroup.position.y = -size.y * 0.62;
+            studioGridGroup.scale.setScalar(maxDim / 180);
 
             camera.near = Math.max(0.01, maxDim * 0.01);
             camera.far = maxDim * 50;
             camera.updateProjectionMatrix();
 
-            // Position camera in front (+Z) and slightly elevated (+Y) to showcase vertical rangefinder + golf green behind it
-            defaultCamPos.set(maxDim * 0.42, maxDim * 0.35, maxDim * 1.55);
+            defaultCamPos.set(maxDim * 0.55, maxDim * 0.35, maxDim * 1.48);
             camera.position.copy(defaultCamPos);
             controls.target.set(0, 0, 0);
             controls.update();
@@ -2553,7 +2448,6 @@ void loop() {
             loadingMsg.style.display = 'none';
         });
 
-        // Explode Slider Event
         explodeSlider.addEventListener('input', (e) => {
             const factor = parseFloat(e.target.value) / 100.0;
             explodePct.textContent = `${e.target.value}%`;
