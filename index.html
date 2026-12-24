@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>James Roberts | Portfolio</title>
+    <title>James Roberts | Engineering Portfolio</title>
 
     <!-- Favicon / Tab Icon -->
     <link rel="icon" type="image/png" href="favicon.png">
 
-    <!-- Google Fonts & MathJax -->
+    <!-- Google Fonts & Font Awesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
+    <!-- MathJax -->
     <script>
         MathJax = {
             tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
@@ -24,15 +25,19 @@
 
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-hover: #0284c7;
-            --gold: #f59e0b;
-            --silver: #e2e8f0;
-            --border: #334155;
+            --bg-color: #f7f5f0;       /* Warm architectural off-white */
+            --surface-bg: #ffffff;     /* Crisp card surface */
+            --surface-subtle: #efece6; /* Soft secondary fill */
+            --text-main: #1c1917;      /* Deep warm charcoal */
+            --text-muted: #57534e;     /* Readable stone gray */
+            --text-soft: #78716c;
+            --accent: #d9480f;         /* International engineering orange */
+            --accent-hover: #b83b0b;
+            --accent-tint: #fff1eb;
+            --gold: #b45309;           /* Refined ochre-gold (no neon) */
+            --silver: #52525b;         /* Brushed slate-silver */
+            --border: #e4e0d8;         /* Hairline warm border */
+            --border-strong: #cfc9bd;
             --slider-progress: 0%;
         }
 
@@ -47,16 +52,17 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
             line-height: 1.6;
             padding: 0 1.5rem;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
-            max-width: 1000px;
+            max-width: 1080px;
             margin: 0 auto;
         }
 
@@ -65,22 +71,37 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 2rem 0;
+            padding: 1.75rem 0;
             border-bottom: 1px solid var(--border);
         }
 
         .logo {
             font-weight: 700;
-            font-size: 1.25rem;
-            color: var(--accent);
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
             text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent);
+            border-radius: 2px;
         }
 
         .nav-links a {
             color: var(--text-muted);
             text-decoration: none;
-            margin-left: 1.5rem;
-            transition: color 0.2s;
+            font-size: 0.92rem;
+            font-weight: 500;
+            margin-left: 1.75rem;
+            transition: color 0.15s ease;
         }
 
         .nav-links a:hover {
@@ -89,56 +110,99 @@
 
         /* Hero Section */
         .hero {
-            padding: 5rem 0 3rem;
+            padding: 4.5rem 0 3.25rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 3rem;
+        }
+
+        .hero-eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 0.85rem;
+            font-weight: 500;
         }
 
         .hero h1 {
-            font-size: 2.75rem;
+            font-size: clamp(2.1rem, 4.5vw, 3rem);
             font-weight: 700;
+            letter-spacing: -0.03em;
             margin-bottom: 1rem;
-            line-height: 1.2;
+            line-height: 1.12;
+            max-width: 780px;
+            color: var(--text-main);
         }
 
         .hero p {
-            font-size: 1.2rem;
+            font-size: 1.12rem;
             color: var(--text-muted);
-            max-width: 650px;
+            max-width: 640px;
             margin-bottom: 2rem;
+            font-weight: 400;
         }
 
         .cta-btn {
-            display: inline-block;
-            background-color: var(--accent);
-            color: var(--bg-color);
-            font-weight: 600;
-            padding: 0.75rem 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--text-main);
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.75rem 1.4rem;
             border-radius: 6px;
             text-decoration: none;
-            transition: background 0.2s;
+            transition: background-color 0.18s ease, transform 0.18s ease;
         }
 
         .cta-btn:hover {
-            background-color: var(--accent-hover);
+            background-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        /* Section Header */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1.25rem;
         }
 
         .section-title {
-            font-size: 1.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
         }
 
-        /* Smooth Continuous Carousel Slider */
+        .view-all-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: opacity 0.15s ease;
+        }
+
+        .view-all-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Smooth Continuous Carousel Slider — Reduced Edge Blur */
         .slider-viewport {
             width: 100%;
             overflow: hidden;
             position: relative;
-            padding: 1rem 0;
-            mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+            padding: 0.75rem 0 1.25rem;
+            mask-image: linear-gradient(to right, transparent 0%, black 1.5%, black 98.5%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 1.5%, black 98.5%, transparent 100%);
         }
 
         .slider-track {
             display: flex;
             gap: 1.5rem;
-            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
             cursor: grab;
         }
@@ -150,17 +214,18 @@
         .card-item {
             flex: 0 0 calc(33.333% - 1rem);
             min-width: 280px;
-            background-color: var(--card-bg);
+            background-color: var(--surface-bg);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 8px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
             text-decoration: none;
             color: inherit;
             user-select: none;
+            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
         }
 
         @media (max-width: 900px) {
@@ -176,44 +241,31 @@
         }
 
         .card-item:hover {
-            transform: translateY(-4px);
+            transform: translateY(-3px);
             border-color: var(--accent);
+            box-shadow: 0 10px 24px -10px rgba(28, 25, 23, 0.12);
         }
 
-        /* Tiered Card Borders: Gold (1-4), Silver (5-9), Regular (10-15) */
+        /* Clean Editorial Tier Accents (Top Bar Instead of Neon Glow) */
         .card-item.tier-gold {
-            border: 1.5px solid rgba(245, 158, 11, 0.58);
-            background: linear-gradient(180deg, rgba(245, 158, 11, 0.05) 0%, var(--card-bg) 38%);
-            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.08);
-        }
-
-        .card-item.tier-gold:hover {
-            border-color: var(--gold);
-            box-shadow: 0 6px 24px rgba(245, 158, 11, 0.16);
+            border-top: 3px solid var(--accent);
         }
 
         .card-item.tier-silver {
-            border: 1.5px solid rgba(226, 232, 240, 0.72);
-            background: linear-gradient(180deg, rgba(226, 232, 240, 0.08) 0%, var(--card-bg) 40%);
-            box-shadow: 0 4px 20px rgba(226, 232, 240, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-        }
-
-        .card-item.tier-silver:hover {
-            border-color: #ffffff;
-            box-shadow: 0 6px 24px rgba(226, 232, 240, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            border-top: 3px solid #71717a;
         }
 
         /* Card Photo Slot */
         .card-thumb {
             width: 100%;
             aspect-ratio: 16 / 9;
-            background-color: #0b1120;
+            background-color: var(--surface-subtle);
             border-bottom: 1px solid var(--border);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            color: var(--text-muted);
+            color: var(--text-soft);
             font-size: 0.76rem;
             text-align: center;
             overflow: hidden;
@@ -222,10 +274,6 @@
 
         .card-thumb.placeholder {
             padding: 0.75rem;
-        }
-
-        .tier-silver .card-thumb {
-            border-bottom-color: rgba(226, 232, 240, 0.28);
         }
 
         .card-thumb img {
@@ -238,29 +286,23 @@
         }
 
         .card-thumb i {
-            font-size: 1.55rem;
-            margin-bottom: 0.35rem;
-            opacity: 0.75;
-            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-soft);
         }
 
         .tier-gold .card-thumb i {
-            color: var(--gold);
-        }
-
-        .tier-silver .card-thumb i {
-            color: var(--silver);
-            opacity: 0.9;
+            color: var(--accent);
         }
 
         .card-thumb span {
-            font-family: monospace;
+            font-family: 'IBM Plex Mono', monospace;
             font-size: 0.72rem;
-            opacity: 0.85;
+            opacity: 0.9;
         }
 
         .card-body {
-            padding: 1.35rem 1.5rem 1.5rem;
+            padding: 1.3rem 1.35rem 1.35rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -268,48 +310,73 @@
         }
 
         .star-badge {
-            font-size: 0.82rem;
-            font-weight: 600;
-            display: block;
-            margin-bottom: 0.45rem;
-            color: var(--text-muted);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-soft);
         }
 
         .tier-gold .star-badge {
-            color: var(--gold);
+            color: var(--accent);
         }
 
         .tier-silver .star-badge {
             color: var(--silver);
-            text-shadow: 0 0 12px rgba(226, 232, 240, 0.25);
         }
 
         .card-item h3 {
             margin-bottom: 0.5rem;
-            font-size: 1.15rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
             color: var(--text-main);
-            line-height: 1.35;
+            line-height: 1.32;
         }
 
         .card-item p {
             color: var(--text-muted);
-            font-size: 0.88rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
             margin-bottom: 1.15rem;
         }
 
         .tags {
             display: flex;
-            gap: 0.4rem;
+            gap: 0.35rem;
             flex-wrap: wrap;
         }
 
         .tag {
-            background-color: rgba(56, 189, 248, 0.1);
-            color: var(--accent);
-            font-size: 0.76rem;
-            padding: 0.22rem 0.48rem;
+            background-color: var(--surface-subtle);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 0.72rem;
+            padding: 0.18rem 0.48rem;
             border-radius: 4px;
-            font-family: monospace;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .card-link-label {
+            margin-top: 1.1rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.83rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.15s ease;
+        }
+
+        .card-item:hover .card-link-label {
+            color: var(--accent);
         }
 
         /* Controls */
@@ -317,22 +384,22 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1.25rem;
-            margin-top: 2rem;
+            gap: 1rem;
+            margin-top: 1.5rem;
         }
 
         .range-container {
             width: 100%;
-            max-width: 350px;
+            max-width: 340px;
         }
 
         .range-slider {
             width: 100%;
             -webkit-appearance: none;
             appearance: none;
-            height: 6px;
-            border-radius: 3px;
-            background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--slider-progress), var(--border) var(--slider-progress), var(--border) 100%);
+            height: 4px;
+            border-radius: 2px;
+            background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--slider-progress), var(--border-strong) var(--slider-progress), var(--border-strong) 100%);
             outline: none;
             cursor: pointer;
         }
@@ -340,12 +407,22 @@
         .range-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 16px;
-            height: 16px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
             background: var(--accent);
+            border: 2px solid var(--bg-color);
             cursor: pointer;
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        }
+
+        .range-slider::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--bg-color);
+            cursor: pointer;
         }
 
         .dots-container {
@@ -356,27 +433,80 @@
         }
 
         .dot {
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
-            background-color: var(--border);
+            background-color: var(--border-strong);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s ease;
         }
 
         .dot.active {
             background-color: var(--accent);
-            transform: scale(1.4);
+            transform: scale(1.3);
+        }
+
+        /* Contact Section */
+        #contact {
+            margin-top: 5rem;
+            padding: 2.5rem;
+            background-color: var(--surface-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        #contact p {
+            color: var(--text-muted);
+            margin-top: 0.35rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-email {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.65rem 1.1rem;
+            background-color: var(--accent-tint);
+            border: 1px solid rgba(217, 72, 15, 0.25);
+            border-radius: 6px;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .contact-email:hover {
+            background-color: var(--accent);
+            color: #ffffff;
         }
 
         /* Footer */
         footer {
-            margin-top: 6rem;
-            padding: 2rem 0;
+            margin-top: 4rem;
+            padding: 2rem 0 2.5rem;
             border-top: 1px solid var(--border);
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            color: var(--text-soft);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            #contact {
+                padding: 1.75rem;
+            }
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
         }
     </style>
 </head>
@@ -395,29 +525,30 @@
 
         <!-- Hero -->
         <header class="hero">
-            <h1>Engineering & Computational Portfolio</h1>
-            <p>Specializing in fluid-structure interaction, transient CFD, embedded microcontrollers, machine learning control systems, and structural failure mechanics.</p>
+            <div class="hero-eyebrow">MEng Engineering &bull; Lancaster University</div>
+            <h1>Engineering &amp; Computational Portfolio</h1>
+            <p>Focused on fluid-structure interaction, transient CFD, embedded microcontrollers, machine learning control systems, and structural failure mechanics.</p>
             <a href="projects.html" class="cta-btn">Explore All Projects &rarr;</a>
         </header>
 
         <!-- Featured Projects Showcase Slider -->
         <main id="projects">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <div class="section-header">
                 <h2 class="section-title">Featured Showcase</h2>
-                <a href="projects.html" style="color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem;">View All (15) &rarr;</a>
+                <a href="projects.html" class="view-all-link">View All (15) &rarr;</a>
             </div>
 
             <div class="slider-viewport">
                 <div class="slider-track" id="slider-track">
                     
-                    <!-- 1. ANC (GOLD - Current Research) -->
+                    <!-- 1. ANC -->
                     <a href="anc-sfanc.html" class="card-item tier-gold">
                         <div class="card-thumb">
                             <img src="images/anc-sfanc.jpg" alt="Machine Learning in Active Noise Control" draggable="false">
                         </div>
                         <div class="card-body">
                             <div>
-                                <span class="star-badge"><i class="fa-solid fa-brain"></i> Current Research • ML & DSP</span>
+                                <span class="star-badge"><i class="fa-solid fa-brain"></i> Current Research &bull; ML &amp; DSP</span>
                                 <h3>Machine Learning in Active Noise Control</h3>
                                 <p>Hybrid SFANC architecture combining a PyTorch filter-selector network with nonlinear FLANN filter banks.</p>
                                 <div class="tags">
@@ -426,19 +557,19 @@
                                     <span class="tag">SFANC</span>
                                 </div>
                             </div>
-                            <div style="margin-top: 1rem; color: var(--accent); font-weight: 600; font-size: 0.85rem;">View ML Architecture &rarr;</div>
+                            <div class="card-link-label"><span>View ML Architecture</span><span>&rarr;</span></div>
                         </div>
                     </a>
 
-                    <!-- 2. Airbus (GOLD - Current Industry Consultancy) -->
+                    <!-- 2. Airbus -->
                     <a href="airbus-saf.html" class="card-item tier-gold">
                         <div class="card-thumb">
                             <img src="images/airbus-saf.jpg" alt="Airbus SAF Sustainability Taxonomy" draggable="false">
                         </div>
                         <div class="card-body">
                             <div>
-                                <span class="star-badge"><i class="fa-solid fa-plane-departure"></i> Current Industry Consultancy</span>
-                                <h3>Airbus SAF Sustainability Taxonomy & FT-SPK</h3>
+                                <span class="star-badge"><i class="fa-solid fa-plane-departure"></i> Industry Consultancy</span>
+                                <h3>Airbus SAF Sustainability Taxonomy &amp; FT-SPK</h3>
                                 <p>Life-cycle carbon intensity, feedstock ethics, and "rainbow" classification for Fischer-Tropsch SAF pathways.</p>
                                 <div class="tags">
                                     <span class="tag">Airbus</span>
@@ -446,11 +577,11 @@
                                     <span class="tag">LCA</span>
                                 </div>
                             </div>
-                            <div style="margin-top: 1rem; color: var(--accent); font-weight: 600; font-size: 0.85rem;">View Consultancy Brief &rarr;</div>
+                            <div class="card-link-label"><span>View Consultancy Brief</span><span>&rarr;</span></div>
                         </div>
                     </a>
 
-                    <!-- 3. VIV Dissertation (GOLD) -->
+                    <!-- 3. VIV Dissertation -->
                     <a href="viv-dissertation.html" class="card-item tier-gold">
                         <div class="card-thumb">
                             <img src="images/viv-dissertation.jpg" alt="VIV Energy Harvesting & Aerofoil Deflection" draggable="false">
@@ -458,7 +589,7 @@
                         <div class="card-body">
                             <div>
                                 <span class="star-badge"><i class="fa-solid fa-award"></i> First-Class MEng Project</span>
-                                <h3>VIV Energy Harvesting & Aerofoil Deflection</h3>
+                                <h3>VIV Energy Harvesting &amp; Aerofoil Deflection</h3>
                                 <p>Combined 2D CFD (ANSYS Fluent) and low-speed wind tunnel testing evaluating solid-state power capture.</p>
                                 <div class="tags">
                                     <span class="tag">ANSYS Fluent</span>
@@ -466,11 +597,11 @@
                                     <span class="tag">Wind Tunnel</span>
                                 </div>
                             </div>
-                            <div style="margin-top: 1rem; color: var(--accent); font-weight: 600; font-size: 0.85rem;">Read Case Study &rarr;</div>
+                            <div class="card-link-label"><span>Read Case Study</span><span>&rarr;</span></div>
                         </div>
                     </a>
 
-                    <!-- 4. Golf Rangefinder (GOLD) -->
+                    <!-- 4. Golf Rangefinder -->
                     <a href="golf-rangefinder.html" class="card-item tier-gold">
                         <div class="card-thumb">
                             <img src="images/rangefinder-physical.jpeg" alt="Handheld GPS Golf Rangefinder" draggable="false">
@@ -486,31 +617,31 @@
                                     <span class="tag">ST7789V</span>
                                 </div>
                             </div>
-                            <div style="margin-top: 1rem; color: var(--accent); font-weight: 600; font-size: 0.85rem;">View Hardware Build &rarr;</div>
+                            <div class="card-link-label"><span>View Hardware Build</span><span>&rarr;</span></div>
                         </div>
                     </a>
 
-                    <!-- 5. Private Pilot Licence (SILVER - Current Training) -->
+                    <!-- 5. Private Pilot Licence -->
                     <a href="ppl-flight.html" class="card-item tier-silver">
                         <div class="card-thumb">
                             <img src="images/ppl-flight.jpeg" alt="Private Pilot Licence Flight Training" draggable="false">
                         </div>
                         <div class="card-body">
                             <div>
-                                <span class="star-badge"><i class="fa-solid fa-compass"></i> Current Training • Aviation</span>
+                                <span class="star-badge"><i class="fa-solid fa-compass"></i> Training &bull; Aviation</span>
                                 <h3>Private Pilot Licence (PPL) Flight Training</h3>
                                 <p>Operating among commercial airliner traffic with high 3D spatial awareness, including sharing airspace with the RAF Red Arrows.</p>
                                 <div class="tags">
                                     <span class="tag">PPL</span>
-                                    <span class="tag">Airspace & ATC</span>
+                                    <span class="tag">Airspace &amp; ATC</span>
                                     <span class="tag">Spatial Awareness</span>
                                 </div>
                             </div>
-                            <div style="margin-top: 1rem; color: var(--accent); font-weight: 600; font-size: 0.85rem;">View Flight Log &rarr;</div>
+                            <div class="card-link-label"><span>View Flight Log</span><span>&rarr;</span></div>
                         </div>
                     </a>
 
-                    <!-- 6. ENGR7004 STM32 Thermal Control (SILVER - Placeholder Kept) -->
+                    <!-- 6. ENGR7004 STM32 Thermal Control -->
                     <a href="stm32-thermal.html" class="card-item tier-silver">
                         <div class="card-thumb placeholder">
                             <i class="fa-solid fa-temperature-half"></i>
@@ -518,7 +649,7 @@
                         </div>
                         <div class="card-body">
                             <div>
-                                <span class="star-badge"><i class="fa-solid fa-temperature-half"></i> Current Project • ENGR7004</span>
+                                <span class="star-badge"><i class="fa-solid fa-temperature-half"></i> Current Project &bull; ENGR7004</span>
                                 <h3>STM32 Closed-Loop Thermal Control</h3>
                                 <p>Real-time embedded PID temperature regulation, sensor feedback conditioning, and plant identification on STM32.</p>
                                 <div class="tags">
@@ -527,11 +658,11 @@
                                     <span class="tag">ENGR7004</span>
                                 </div>
                             </div>
-                            <div style="margin-top: 1rem; color: var(--accent); font-weight: 600; font-size: 0.85rem;">View Control System &rarr;</div>
+                            <div class="card-link-label"><span>View Control System</span><span>&rarr;</span></div>
                         </div>
                     </a>
 
-                    <!-- 7. ENGR7013 Machine Learning (SILVER - Placeholder Kept) -->
+                    <!-- 7. ENGR7013 Machine Learning -->
                     <a href="engr7013-ml.html" class="card-item tier-silver">
                         <div class="card-thumb placeholder">
                             <i class="fa-solid fa-network-wired"></i>
@@ -539,7 +670,7 @@
                         </div>
                         <div class="card-body">
                             <div>
-                                <span class="star-badge"><i class="fa-solid fa-network-wired"></i> Current Project • ENGR7013</span>
+                                <span class="star-badge"><i class="fa-solid fa-network-wired"></i> Current Project &bull; ENGR7013</span>
                                 <h3>Applied Engineering Machine Learning</h3>
                                 <p>Data-driven modeling, feature engineering, and supervised learning architectures for engineering systems.</p>
                                 <div class="tags">
@@ -548,11 +679,11 @@
                                     <span class="tag">ENGR7013</span>
                                 </div>
                             </div>
-                            <div style="margin-top: 1rem; color: var(--accent); font-weight: 600; font-size: 0.85rem;">View ML Project &rarr;</div>
+                            <div class="card-link-label"><span>View ML Project</span><span>&rarr;</span></div>
                         </div>
                     </a>
 
-                    <!-- 8. Autonomous Line-Following Robot (SILVER) -->
+                    <!-- 8. Autonomous Line-Following Robot -->
                     <a href="line-following-robot.html" class="card-item tier-silver">
                         <div class="card-thumb">
                             <img src="images/rat-mobile-final.jpeg" alt="Autonomous Line-Following & Catapult Robot" draggable="false">
@@ -560,7 +691,7 @@
                         <div class="card-body">
                             <div>
                                 <span class="star-badge"><i class="fa-solid fa-robot"></i> 1st Class Group Project</span>
-                                <h3>Autonomous Line-Following & Catapult Robot</h3>
+                                <h3>Autonomous Line-Following &amp; Catapult Robot</h3>
                                 <p>STM32 Nucleo vehicle with a 7611 op-amp LDR bridge, water-jet aluminum chassis, and dual ping-pong catapults.</p>
                                 <div class="tags">
                                     <span class="tag">C++ (Mbed)</span>
@@ -568,18 +699,18 @@
                                     <span class="tag">Op-Amp</span>
                                 </div>
                             </div>
-                            <div style="margin-top: 1rem; color: var(--accent); font-weight: 600; font-size: 0.85rem;">View Robotics Build &rarr;</div>
+                            <div class="card-link-label"><span>View Robotics Build</span><span>&rarr;</span></div>
                         </div>
                     </a>
 
-                    <!-- 9. Vibration Saw (SILVER) -->
+                    <!-- 9. Vibration Saw -->
                     <a href="vibration-saw.html" class="card-item tier-silver">
                         <div class="card-thumb">
                             <img src="images/vibration-saw.jpg" alt="Vibration Saw Dynamic Modeling" draggable="false">
                         </div>
                         <div class="card-body">
                             <div>
-                                <span class="star-badge"><i class="fa-solid fa-square-root-variable"></i> Group Project • Math Foundation</span>
+                                <span class="star-badge"><i class="fa-solid fa-square-root-variable"></i> Group Project &bull; Dynamics</span>
                                 <h3>Vibration Saw Dynamic Modeling</h3>
                                 <p>Formulated the governing equations of motion, harmonic forcing response, and vibration isolation math.</p>
                                 <div class="tags">
@@ -588,11 +719,11 @@
                                     <span class="tag">MATLAB</span>
                                 </div>
                             </div>
-                            <div style="margin-top: 1rem; color: var(--accent); font-weight: 600; font-size: 0.85rem;">View Mathematical Analysis &rarr;</div>
+                            <div class="card-link-label"><span>View Mathematical Analysis</span><span>&rarr;</span></div>
                         </div>
                     </a>
 
-                    <!-- 10. Aerofoil CFD (REGULAR) -->
+                    <!-- 10. Aerofoil CFD -->
                     <a href="naca0012-cfd.html" class="card-item">
                         <div class="card-thumb">
                             <img src="images/naca0012-cfd.jpg" alt="Turbulent NACA0012 Aerofoil CFD" draggable="false">
@@ -608,11 +739,11 @@
                                     <span class="tag">MATLAB</span>
                                 </div>
                             </div>
-                            <div style="margin-top: 1rem; color: var(--accent); font-weight: 600; font-size: 0.85rem;">View CFD Analysis &rarr;</div>
+                            <div class="card-link-label"><span>View CFD Analysis</span><span>&rarr;</span></div>
                         </div>
                     </a>
 
-                    <!-- 11. Turbojet Thermodynamics (REGULAR) -->
+                    <!-- 11. Turbojet Thermodynamics -->
                     <a href="sr30-turbojet.html" class="card-item">
                         <div class="card-thumb">
                             <img src="images/sr30-turbojet.jpg" alt="SR-30 Turbojet Thermodynamic Analysis" draggable="false">
@@ -621,18 +752,18 @@
                             <div>
                                 <span class="star-badge"><i class="fa-solid fa-fire-flame-curved"></i> 1st Class Exemplar Report</span>
                                 <h3>SR-30 Turbojet Thermodynamic Analysis</h3>
-                                <p>Ideal Brayton cycle $T$-$s$ & $P$-$v$ state modeling at $126.6\text{ N}$ peak thrust, yielding $\eta_{th} = 39.53\%$ and work ratio $0.632$.</p>
+                                <p>Ideal Brayton cycle $T$-$s$ &amp; $P$-$v$ state modeling at $126.6\text{ N}$ peak thrust, yielding $\eta_{th} = 39.53\%$ and work ratio $0.632$.</p>
                                 <div class="tags">
                                     <span class="tag">Brayton Cycle</span>
                                     <span class="tag">Thermodynamics</span>
                                     <span class="tag">MATLAB</span>
                                 </div>
                             </div>
-                            <div style="margin-top: 1rem; color: var(--accent); font-weight: 600; font-size: 0.85rem;">View Cycle Study &rarr;</div>
+                            <div class="card-link-label"><span>View Cycle Study</span><span>&rarr;</span></div>
                         </div>
                     </a>
 
-                    <!-- 12. Flow-Forming Defect Diagnostics (REGULAR) -->
+                    <!-- 12. Flow-Forming Defect Diagnostics -->
                     <a href="cryotank-flowform.html" class="card-item">
                         <div class="card-thumb">
                             <img src="images/cryotank-flowform.jpg" alt="Flow-Forming Defect Diagnostics" draggable="false">
@@ -648,11 +779,11 @@
                                     <span class="tag">Cryogenics</span>
                                 </div>
                             </div>
-                            <div style="margin-top: 1rem; color: var(--accent); font-weight: 600; font-size: 0.85rem;">Read Investigation &rarr;</div>
+                            <div class="card-link-label"><span>Read Investigation</span><span>&rarr;</span></div>
                         </div>
                     </a>
 
-                    <!-- 13. Cruise Control (REGULAR) -->
+                    <!-- 13. Cruise Control -->
                     <a href="cruise-control.html" class="card-item">
                         <div class="card-thumb">
                             <img src="images/cruise-control.jpg" alt="Closed-Loop Automotive Cruise Control" draggable="false">
@@ -668,11 +799,11 @@
                                     <span class="tag">MATLAB</span>
                                 </div>
                             </div>
-                            <div style="margin-top: 1rem; color: var(--accent); font-weight: 600; font-size: 0.85rem;">View Simulink Study &rarr;</div>
+                            <div class="card-link-label"><span>View Simulink Study</span><span>&rarr;</span></div>
                         </div>
                     </a>
 
-                    <!-- 14. Website Production (REGULAR) -->
+                    <!-- 14. Website Production -->
                     <a href="portfolio-site.html" class="card-item">
                         <div class="card-thumb">
                             <img src="images/portfolio-site.jpg" alt="Engineering Portfolio Website Production" draggable="false">
@@ -688,11 +819,11 @@
                                     <span class="tag">GitHub Pages</span>
                                 </div>
                             </div>
-                            <div style="margin-top: 1rem; color: var(--accent); font-weight: 600; font-size: 0.85rem;">View Architecture &rarr;</div>
+                            <div class="card-link-label"><span>View Architecture</span><span>&rarr;</span></div>
                         </div>
                     </a>
 
-                    <!-- 15. Lancaster A-Level Scholarship (REGULAR) -->
+                    <!-- 15. Lancaster A-Level Scholarship -->
                     <a href="lancaster-scholarship.html" class="card-item">
                         <div class="card-thumb">
                             <img src="images/lancaster-scholarship.jpg" alt="Lancaster University A-Level Scholarship" draggable="false">
@@ -708,7 +839,7 @@
                                     <span class="tag">Lancaster Univ.</span>
                                 </div>
                             </div>
-                            <div style="margin-top: 1rem; color: var(--accent); font-weight: 600; font-size: 0.85rem;">View Academic Record &rarr;</div>
+                            <div class="card-link-label"><span>View Academic Record</span><span>&rarr;</span></div>
                         </div>
                     </a>
 
@@ -725,15 +856,18 @@
         </main>
 
         <!-- Contact -->
-        <section id="contact" style="margin-top: 6rem;">
-            <h2 class="section-title">Contact</h2>
-            <p style="color: var(--text-muted); margin-top: 0.5rem;">Reach out for technical documentation, collaboration, or engineering inquiries.</p>
-            <p style="margin-top: 0.5rem;"><a href="mailto:your.email@example.com" style="color: var(--accent); text-decoration: none;">your.email@example.com</a></p>
+        <section id="contact">
+            <div>
+                <h2 class="section-title">Contact</h2>
+                <p>Reach out for technical documentation, collaboration, or engineering inquiries.</p>
+            </div>
+            <a href="mailto:your.email@example.com" class="contact-email">your.email@example.com</a>
         </section>
 
         <!-- Footer -->
         <footer>
-            <p>&copy; 2026 James Roberts. Built with HTML & CSS on GitHub Pages.</p>
+            <p>&copy; 2026 James Roberts</p>
+            <p>Built with HTML, CSS &amp; JS &bull; Hosted on GitHub Pages</p>
         </footer>
     </div>
 
@@ -803,7 +937,7 @@
     function dragEnd() {
         if (!isDragging) return;
         isDragging = false;
-        track.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+        track.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
         const movedBy = currentTranslate - prevTranslate;
         
         if (movedBy < -50 && currentIndex < maxIndex) {
